@@ -592,7 +592,7 @@
         </svg>
         <span>Power</span>
       </button>
-      <button id="ico-mep" class="ico-btn is-on" data-on="1" title="Show / Hide Firefighting, Fire Alarm & HVAC Vents">
+      <button id="ico-mep" class="ico-btn" data-on="0" title="Show / Hide Firefighting, Fire Alarm & HVAC Vents (Off by Default)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22c4-2 6-5.5 6-9.5 0-3-1.5-5.5-3.5-7.5-.5 2-1.5 3-2.5 3.5 0-2.5-1-5-3-6.5-1.5 2.5-3 5-3 8.5 0 4.5 2 8.5 6 11.5z"></path>
         </svg>
@@ -5670,6 +5670,7 @@
     buildDimensions(currentHeight);
     dimensionGroup.visible = false; // Keep all CAD dimensions OFF by default (toggle ON via top "Dims" icon!)
     buildMEP(currentHeight);
+    mepGroup.visible = false; // Keep Firefighting, Fire Alarm & HVAC OFF by default (toggle ON via top "Fire/AC" icon!)
     buildLighting(currentHeight);
     syncCeilingHeight(currentHeight);
     setAllLights3000k(true);
