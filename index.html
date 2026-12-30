@@ -54,6 +54,174 @@
       transition: background 0.15s;
     }
     button:hover { background: #334155; }
+    .walk-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #0f5c64, #1e569b);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 92, 100, 0.35);
+      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+    }
+    .walk-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #127079, #2464b3);
+    }
+    .walk-btn.active {
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      border-color: rgba(252, 165, 165, 0.55);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.38);
+    }
+    .walk-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    /* Floating Cinema Walkthrough Control Bar (shown at bottom during eye-level Walkthrough) */
+    #walkthrough-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 10px 16px 12px;
+      z-index: 20;
+      min-width: min(92vw, 660px);
+      max-width: 94vw;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.42);
+    }
+    #walkthrough-bar.visible { display: flex; }
+    .wt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wt-room-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: 0.03em;
+    }
+    .wt-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: wtPulse 1.6s infinite;
+    }
+    .wt-live-dot.paused {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+      animation: none;
+    }
+    @keyframes wtPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.82); }
+    }
+    .wt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wt-actions button {
+      flex: none;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .wt-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #wt-progress {
+      flex: 1;
+      width: 100%;
+      height: 5px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .wt-rooms {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .wt-chip {
+      flex: 1 1 auto;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wt-chip.active {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .wt-subhint {
+      font-size: 10.5px;
+      color: #94a3b8;
+      text-align: center;
+    }
+    /* Floating compact Walkthrough launch icon pill (always handy on bottom-right in 3D view!) */
+    #fab-walkthrough {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.36);
+      transition: transform 0.16s, background 0.16s;
+      flex: none;
+    }
+    #fab-walkthrough:hover {
+      background: linear-gradient(135deg, #0f5c64, #1e569b);
+      transform: translateY(-2px);
+    }
+    #fab-walkthrough.hidden { display: none; }
+    #fab-walkthrough svg { width: 17px; height: 17px; color: #38bdf8; }
+    #hud.wt-minimized > :not(h1):not(.walk-btn-wrap) { display: none; }
+    #hud.wt-minimized { min-width: 190px; padding: 10px 14px; }
     label {
       display: flex;
       align-items: center;
@@ -88,6 +256,15 @@
       <button id="btn-3d">3D View</button>
       <button id="btn-top">Top View</button>
       <button id="btn-doors">Close Doors</button>
+    </div>
+    <div class="walk-btn-wrap">
+      <button id="btn-walkthrough" class="walk-btn" title="Start realistic eye-level camera walkthrough">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 7l-7 5 7 5V7z"></path>
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+        </svg>
+        <span id="btn-walkthrough-label">Walkthrough Tour</span>
+      </button>
     </div>
     <label>
       Ceiling Height (<span id="val-height">2.7m</span>)
@@ -134,6 +311,42 @@
       <input id="toggle-details" type="checkbox" checked />
     </label>
     <div class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+  </div>
+
+  <!-- Quick-launch floating Walkthrough camera icon pill -->
+  <button id="fab-walkthrough" title="Start realistic eye-level Walkthrough">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 7l-7 5 7 5V7z"></path>
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+    </svg>
+    <span>Walkthrough</span>
+  </button>
+
+  <!-- Cinematic Eye-Level Walkthrough Control Bar -->
+  <div id="walkthrough-bar">
+    <div class="wt-top">
+      <div class="wt-room-badge">
+        <span id="wt-dot" class="wt-live-dot"></span>
+        <span id="wt-room-name">MAIN ENTRANCE &amp; RECEPTION</span>
+      </div>
+      <div class="wt-actions">
+        <button id="wt-play-pause" title="Pause / Resume">⏸ Pause</button>
+        <button id="wt-speed" title="Change walking speed">1.0×</button>
+        <button id="wt-exit" title="Exit Walkthrough">✕ Exit</button>
+      </div>
+    </div>
+    <div class="wt-progress-wrap">
+      <input id="wt-progress" type="range" min="0" max="1000" value="0" />
+    </div>
+    <div class="wt-rooms" id="wt-room-chips">
+      <button class="wt-chip active" data-t="0.00">Reception</button>
+      <button class="wt-chip" data-t="0.21">Meeting</button>
+      <button class="wt-chip" data-t="0.39">Director</button>
+      <button class="wt-chip" data-t="0.54">Workspace</button>
+      <button class="wt-chip" data-t="0.72">Managers</button>
+      <button class="wt-chip" data-t="0.86">Pantry</button>
+    </div>
+    <div class="wt-subhint">Drag anywhere to look around · WASD / Arrows to walk freely · Click any room to glide there</div>
   </div>
 
   <script type="module">
@@ -464,7 +677,16 @@
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // --- Office Carpet Mat Floor (exact building footprint) ---
+    // --- Office Carpet Mat Floor & One-Sided Downward Architectural Ceiling (exact building footprint) ---
+    let ceilingMesh = null;
+    const ceilingMat = new THREE.MeshStandardMaterial({
+      color: 0xf4f5f7,
+      emissive: 0xfff1dc,
+      emissiveIntensity: 0.28,
+      roughness: 0.90,
+      metalness: 0.0,
+      side: THREE.BackSide // 100% invisible from overhead 3D/Top View; solid realistic ceiling from inside eye-level Walkthrough!
+    });
     if (DATA.floor_polygon && DATA.floor_polygon.length >= 3) {
       const floorShape = new THREE.Shape();
       floorShape.moveTo(DATA.floor_polygon[0][0], -DATA.floor_polygon[0][1]);
@@ -478,6 +700,15 @@
         bevelEnabled: false
       });
       slabGeo.rotateX(-Math.PI / 2);
+
+      // Matching architectural gypsum ceiling slab at ceilingH (BackSide -> downward-facing normal only!)
+      const ceilGeo = new THREE.ShapeGeometry(floorShape);
+      ceilGeo.rotateX(-Math.PI / 2);
+      ceilingMesh = new THREE.Mesh(ceilGeo, ceilingMat);
+      ceilingMesh.position.y = 2.7;
+      ceilingMesh.castShadow = false;
+      ceilingMesh.receiveShadow = false;
+      scene.add(ceilingMesh);
 
       const carpetMat = new THREE.MeshStandardMaterial({
         map: carpetTex.map,
@@ -4187,6 +4418,7 @@
       fillLight.intensity = isOn ? 0.18 : 0.25;
       dirLight.intensity  = isOn ? 1.65 : 1.45;
       renderer.toneMappingExposure = isOn ? 1.12 : 0.98;
+      ceilingMat.emissiveIntensity = isOn ? 0.28 : 0.05;
       fWarmLed.color.setHex(isOn ? 0xffdf9e : 0x64748b);
       for (const lens of dynamicSpotLenses) {
         lens.material = isOn ? fSpot3000kOn : fSpot3000kOff;
@@ -4239,12 +4471,17 @@
     const lineMat = new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35 });
     detailGroup.add(new THREE.LineSegments(lineGeo, lineMat));
 
+    function syncCeilingHeight(h) {
+      if (ceilingMesh) ceilingMesh.position.y = h;
+    }
+
     let currentHeight = 2.7;
     let currentDoorAngle = 35;
     buildScene(currentHeight, currentDoorAngle);
     buildFullHeightCabinets(currentHeight);
     buildWallDesigns(currentHeight);
     buildLighting(currentHeight);
+    syncCeilingHeight(currentHeight);
     setAllLights3000k(true);
 
     // HUD Controls
@@ -4261,6 +4498,7 @@
       buildFullHeightCabinets(currentHeight);
       buildWallDesigns(currentHeight);
       buildLighting(currentHeight);
+      syncCeilingHeight(currentHeight);
       setAllLights3000k(allLightsOn);
     });
 
@@ -4293,14 +4531,302 @@
       detailGroup.visible = e.target.checked;
     });
     document.getElementById('btn-3d').addEventListener('click', () => {
+      if (wtActive) stopWalkthrough(false);
+      camera.fov = 45;
+      camera.updateProjectionMatrix();
       camera.position.set(12, 16, 14);
       controls.target.set(1, 0, 1);
       controls.update();
     });
     document.getElementById('btn-top').addEventListener('click', () => {
+      if (wtActive) stopWalkthrough(false);
+      camera.fov = 45;
+      camera.updateProjectionMatrix();
       camera.position.set(0.5, 31, 0.51);
       controls.target.set(1, 0, 1);
       controls.update();
+    });
+
+    // =========================================================================
+    // CINEMATIC EYE-LEVEL ARCHITECTURAL WALKTHROUGH ENGINE (STEADYCAM GIMBAL)
+    // - True 1.54m human eye-level path passing cleanly through open 1:1 CAD doorways
+    // - Twin centripetal Catmull-Rom curves (position + gaze) with exponential head-turn damping
+    // - Natural human walking cadence (subtle step bob + gentle breathing sway + room linger slowdowns)
+    // - Interactive drag-to-look-around + WASD/Arrow manual free-walk + room jump shortcuts
+    // =========================================================================
+    const WT_EYE_H = 1.54;
+    const wtKeyframes = [
+      // 1. Main Entrance & Reception Arrival
+      { room: 'MAIN ENTRANCE & RECEPTION', pos: [-7.35, WT_EYE_H,  3.26], look: [-1.45, 1.56,  3.36], pace: 0.72 },
+      { room: 'RECEPTION & BVS GLOBAL',    pos: [-5.35, WT_EYE_H,  3.30], look: [-1.43, 1.62,  3.36], pace: 0.55 },
+      { room: 'RECEPTION & BVS GLOBAL',    pos: [-3.95, WT_EYE_H,  3.52], look: [-1.43, 1.60,  3.45], pace: 0.45 },
+      { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-3.30, WT_EYE_H,  4.25], look: [-3.80, 1.44,  7.75], pace: 0.48 },
+      { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-1.95, WT_EYE_H,  5.35], look: [-3.40, 1.42,  7.20], pace: 0.72 },
+      // 2. Main Corridor into Meeting Room
+      { room: 'MEETING ROOM APPROACH',     pos: [-0.15, WT_EYE_H,  5.60], look: [ 0.66, 1.50,  6.70], pace: 0.85 },
+      { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 1.95, 1.38,  8.65], pace: 0.75 },
+      { room: 'MEETING ROOM',              pos: [ 0.82, WT_EYE_H,  7.42], look: [ 2.45, 1.28,  8.95], pace: 0.42 },
+      { room: 'MEETING ROOM',              pos: [ 0.92, WT_EYE_H,  7.38], look: [-0.35, 1.48,  8.05], pace: 0.42 },
+      { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 0.85, 1.48,  5.45], pace: 0.82 },
+      // 3. Director Room Executive Tour
+      { room: 'DIRECTOR ROOM',             pos: [ 0.65, WT_EYE_H,  5.52], look: [ 2.20, 1.48,  4.85], pace: 0.82 },
+      { room: 'DIRECTOR ROOM',             pos: [ 1.32, WT_EYE_H,  5.36], look: [ 3.30, 1.52,  3.25], pace: 0.68 },
+      { room: 'DIRECTOR ROOM',             pos: [ 2.30, WT_EYE_H,  4.30], look: [ 4.10, 1.52,  2.25], pace: 0.44 },
+      { room: 'DIRECTOR ROOM',             pos: [ 3.65, WT_EYE_H,  4.30], look: [ 5.65, 1.50,  2.55], pace: 0.44 },
+      { room: 'DIRECTOR ROOM',             pos: [ 2.20, WT_EYE_H,  4.65], look: [ 1.15, 1.50,  5.38], pace: 0.82 },
+      { room: 'DIRECTOR ROOM',             pos: [ 1.25, WT_EYE_H,  5.36], look: [ 0.37, 1.50,  4.60], pace: 0.85 },
+      // 4. Open Workspace Main Double-Swing Glass Entrance & 30-Seat Floor
+      { room: 'OPEN WORKSPACE ENTRANCE',   pos: [ 0.37, WT_EYE_H,  5.10], look: [ 0.37, 1.52,  2.10], pace: 0.72 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [ 0.37, WT_EYE_H,  4.10], look: [-0.60, 1.50, -1.80], pace: 0.85 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.76, WT_EYE_H,  0.80], look: [ 1.20, 1.40, -5.20], pace: 0.90 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.78, WT_EYE_H, -2.90], look: [-3.95, 1.66, -7.18], pace: 0.65 },
+      { room: 'OPEN WORKSPACE WALL',       pos: [-0.78, WT_EYE_H, -6.15], look: [-3.95, 1.66, -7.18], pace: 0.48 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.78, WT_EYE_H, -8.19], look: [ 2.60, 1.44, -8.19], pace: 0.82 },
+      // 5. East Glass Row: Manager Room 1, Manager Room 2 & Sports Room
+      { room: 'EAST EXECUTIVE CORRIDOR',   pos: [ 2.15, WT_EYE_H, -8.19], look: [ 3.80, 1.46, -6.00], pace: 0.95 },
+      { room: 'MANAGER ROOM 1',            pos: [ 3.76, WT_EYE_H, -6.20], look: [ 5.50, 1.46, -4.40], pace: 0.82 },
+      { room: 'MANAGER ROOM 1',            pos: [ 3.82, WT_EYE_H, -3.85], look: [ 5.85, 1.46, -4.55], pace: 0.68 },
+      { room: 'MANAGER ROOM 1',            pos: [ 4.72, WT_EYE_H, -4.25], look: [ 6.15, 1.48, -3.45], pace: 0.44 },
+      { room: 'MANAGER ROOM 2',            pos: [ 3.76, WT_EYE_H, -3.72], look: [ 5.65, 1.48, -2.55], pace: 0.72 },
+      { room: 'MANAGER ROOM 2',            pos: [ 3.76, WT_EYE_H, -1.65], look: [ 5.85, 1.48, -2.35], pace: 0.52 },
+      { room: 'SPORTS ROOM',               pos: [ 3.76, WT_EYE_H,  0.55], look: [ 5.55, 1.38,  0.85], pace: 0.58 },
+      // 6. South Open Aisle -> Pantry -> Smooth Return to Reception
+      { room: 'PANTRY APPROACH',           pos: [ 1.65, WT_EYE_H,  0.85], look: [-1.40, 1.42,  0.58], pace: 0.92 },
+      { room: 'PANTRY',                    pos: [-1.35, WT_EYE_H,  0.58], look: [-3.10, 1.34,  0.48], pace: 0.68 },
+      { room: 'PANTRY',                    pos: [-2.42, WT_EYE_H,  0.48], look: [-4.45, 1.32,  0.85], pace: 0.46 },
+      { room: 'PANTRY',                    pos: [-1.35, WT_EYE_H,  0.60], look: [ 0.25, 1.48,  3.80], pace: 0.85 },
+      { room: 'RETURN TO RECEPTION',       pos: [ 0.37, WT_EYE_H,  3.20], look: [ 0.37, 1.50,  5.00], pace: 0.92 },
+      { room: 'RETURN TO RECEPTION',       pos: [ 0.37, WT_EYE_H,  4.85], look: [-2.40, 1.54,  4.10], pace: 0.82 },
+      { room: 'RECEPTION & BVS GLOBAL',    pos: [-2.85, WT_EYE_H,  4.65], look: [-1.43, 1.62,  3.36], pace: 0.48 }
+    ];
+
+    const wtPosCurve  = new THREE.CatmullRomCurve3(wtKeyframes.map(k => new THREE.Vector3(...k.pos)),  false, 'centripetal', 0.5);
+    const wtLookCurve = new THREE.CatmullRomCurve3(wtKeyframes.map(k => new THREE.Vector3(...k.look)), false, 'centripetal', 0.5);
+    const wtTotalLen  = wtPosCurve.getLength(); // exact path length in meters
+
+    // Compute exact normalized spline arc-length u in [0..1] for every keyframe so room badges, pacing & jump chips align to the millimeter!
+    const wtKfU = [];
+    {
+      const samples = 600;
+      const pts = [];
+      for (let s = 0; s <= samples; s++) pts.push(wtPosCurve.getPointAt(s / samples));
+      let minIdx = 0;
+      for (let k = 0; k < wtKeyframes.length; k++) {
+        const kp = new THREE.Vector3(...wtKeyframes[k].pos);
+        let bestS = minIdx, bestD = Infinity;
+        const maxSearch = k === wtKeyframes.length - 1 ? samples : Math.min(samples, minIdx + Math.ceil(samples * 0.16));
+        for (let s = minIdx; s <= maxSearch; s++) {
+          const d = pts[s].distanceToSquared(kp);
+          if (d < bestD) { bestD = d; bestS = s; }
+        }
+        minIdx = bestS;
+        wtKfU.push(bestS / samples);
+      }
+    }
+
+    // UI Elements for Walkthrough
+    const hudEl         = document.getElementById('hud');
+    const btnWalk       = document.getElementById('btn-walkthrough');
+    const btnWalkLbl    = document.getElementById('btn-walkthrough-label');
+    const fabWalk       = document.getElementById('fab-walkthrough');
+    const wtBar         = document.getElementById('walkthrough-bar');
+    const wtDot         = document.getElementById('wt-dot');
+    const wtRoomName    = document.getElementById('wt-room-name');
+    const wtPlayPause   = document.getElementById('wt-play-pause');
+    const wtSpeedBtn    = document.getElementById('wt-speed');
+    const wtExitBtn     = document.getElementById('wt-exit');
+    const wtProgress    = document.getElementById('wt-progress');
+    const wtChips       = Array.from(document.querySelectorAll('.wt-chip'));
+    // Bind exact hero eye-level jump targets to each room chip (Reception, Meeting, Director, Workspace, Managers, Pantry)
+    const wtChipKfIdx   = [1, 7, 12, 20, 25, 31];
+    wtChips.forEach((chip, idx) => {
+      if (wtChipKfIdx[idx] !== undefined) chip.dataset.t = wtKfU[wtChipKfIdx[idx]].toFixed(4);
+    });
+
+    let wtActive        = false;
+    let wtPaused        = false;
+    let wtT             = 0;             // normalized spline progress [0..1]
+    let wtSpeedMult     = 1.0;
+    const wtSpeedSteps  = [0.7, 1.0, 1.5];
+    let wtSpeedIdx      = 1;
+    let wtStepPhase     = 0;
+    let wtElapsed       = 0;
+    let wtSavedDims     = true;
+    let wtSavedDoorDeg  = 35;
+    let wtSavedCamPos   = new THREE.Vector3(12, 16, 14);
+    let wtSavedTarget   = new THREE.Vector3(1, 0, 1);
+
+    // Smooth gimbal state & interactive look-around / manual free-walk offsets
+    const wtCurPos      = new THREE.Vector3();
+    const wtCurLook     = new THREE.Vector3();
+    let wtYawOffset     = 0;
+    let wtPitchOffset   = 0;
+    let wtDragging      = false;
+    let wtLastPtrX      = 0;
+    let wtLastPtrY      = 0;
+    let wtManualPos     = false;
+    const wtKeys        = {};
+
+    function getWtKeyframeAt(t) {
+      const u = Math.min(0.9999, Math.max(0, t));
+      let i0 = 0;
+      for (let i = 0; i < wtKfU.length - 1; i++) {
+        if (u >= wtKfU[i]) i0 = i; else break;
+      }
+      const i1 = Math.min(wtKeyframes.length - 1, i0 + 1);
+      const span = Math.max(0.0001, wtKfU[i1] - wtKfU[i0]);
+      const a = Math.min(1, Math.max(0, (u - wtKfU[i0]) / span));
+      return {
+        room: wtKeyframes[a < 0.5 ? i0 : i1].room,
+        pace: wtKeyframes[i0].pace * (1 - a) + wtKeyframes[i1].pace * a
+      };
+    }
+
+    function updateWtRoomChipUI(t) {
+      let activeIdx = 0;
+      wtChips.forEach((chip, idx) => {
+        const ct = parseFloat(chip.dataset.t);
+        if (t >= ct - 0.015) activeIdx = idx;
+      });
+      wtChips.forEach((chip, idx) => chip.classList.toggle('active', idx === activeIdx));
+    }
+
+    function startWalkthrough(startT = 0) {
+      if (wtActive) return;
+      wtActive = true;
+      wtPaused = false;
+      wtManualPos = false;
+      wtT = startT;
+      wtYawOffset = 0;
+      wtPitchOffset = 0;
+      wtStepPhase = 0;
+
+      // Save user's current 3D view state so Exit restores everything cleanly
+      wtSavedCamPos.copy(camera.position);
+      wtSavedTarget.copy(controls.target);
+      wtSavedDims = document.getElementById('toggle-dimensions').checked;
+      wtSavedDoorDeg = currentDoorAngle;
+
+      // Hide floating overhead room badges during eye-level immersion & smoothly open doors to 82° for clean passage
+      dimensionGroup.visible = false;
+      if (currentDoorAngle < 78) updateDoorAngles(82);
+
+      // Disable OrbitControls so steadycam gimbal owns the camera smoothly
+      controls.enabled = false;
+
+      // Initialize gimbal directly at the start waypoint
+      wtPosCurve.getPointAt(wtT, wtCurPos);
+      wtLookCurve.getPointAt(wtT, wtCurLook);
+      camera.position.copy(wtCurPos);
+      camera.lookAt(wtCurLook);
+
+      // Update UI
+      hudEl.classList.add('wt-minimized');
+      btnWalk.classList.add('active');
+      btnWalkLbl.textContent = 'Exit Walkthrough';
+      fabWalk.classList.add('hidden');
+      wtBar.classList.add('visible');
+      wtDot.classList.remove('paused');
+      wtPlayPause.textContent = '⏸ Pause';
+      wtProgress.value = Math.round(wtT * 1000);
+      updateWtRoomChipUI(wtT);
+    }
+
+    function stopWalkthrough(restoreCamera = true) {
+      if (!wtActive) return;
+      wtActive = false;
+      wtPaused = false;
+      wtManualPos = false;
+      wtDragging = false;
+
+      // Restore OrbitControls, 45° architectural perspective FOV, dimension badges & user's door angle
+      controls.enabled = true;
+      camera.fov = 45;
+      camera.updateProjectionMatrix();
+      dimensionGroup.visible = wtSavedDims;
+      updateDoorAngles(wtSavedDoorDeg);
+
+      if (restoreCamera) {
+        camera.position.copy(wtSavedCamPos);
+        controls.target.copy(wtSavedTarget);
+        controls.update();
+      }
+
+      // Restore HUD
+      hudEl.classList.remove('wt-minimized');
+      btnWalk.classList.remove('active');
+      btnWalkLbl.textContent = 'Walkthrough Tour';
+      fabWalk.classList.remove('hidden');
+      wtBar.classList.remove('visible');
+    }
+
+    function toggleWtPause(forceState = null) {
+      if (!wtActive) return;
+      wtPaused = forceState !== null ? forceState : !wtPaused;
+      wtDot.classList.toggle('paused', wtPaused);
+      wtPlayPause.textContent = wtPaused ? '▶ Resume' : '⏸ Pause';
+    }
+
+    function jumpWalkthroughTo(targetT) {
+      wtT = Math.min(0.998, Math.max(0, targetT));
+      wtManualPos = false;
+      wtYawOffset = 0;
+      wtPitchOffset = 0;
+      wtPosCurve.getPointAt(wtT, wtCurPos);
+      wtLookCurve.getPointAt(wtT, wtCurLook);
+      wtProgress.value = Math.round(wtT * 1000);
+      updateWtRoomChipUI(wtT);
+    }
+
+    btnWalk.addEventListener('click', () => wtActive ? stopWalkthrough(true) : startWalkthrough(0));
+    fabWalk.addEventListener('click', () => startWalkthrough(0));
+    wtExitBtn.addEventListener('click', () => stopWalkthrough(true));
+    wtPlayPause.addEventListener('click', () => {
+      if (wtPaused) wtManualPos = false;
+      toggleWtPause();
+    });
+    wtSpeedBtn.addEventListener('click', () => {
+      wtSpeedIdx = (wtSpeedIdx + 1) % wtSpeedSteps.length;
+      wtSpeedMult = wtSpeedSteps[wtSpeedIdx];
+      wtSpeedBtn.textContent = wtSpeedMult.toFixed(1) + '×';
+    });
+    wtProgress.addEventListener('input', (e) => {
+      jumpWalkthroughTo(parseInt(e.target.value, 10) / 1000);
+    });
+    wtChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        jumpWalkthroughTo(parseFloat(chip.dataset.t));
+        if (wtPaused) toggleWtPause(false);
+      });
+    });
+
+    // Interactive Mouse / Touch Drag-to-Look-Around during Walkthrough (feels like a real 360° camera operator!)
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (!wtActive) return;
+      wtDragging = true;
+      wtLastPtrX = e.clientX;
+      wtLastPtrY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!wtActive || !wtDragging) return;
+      const dx = e.clientX - wtLastPtrX;
+      const dy = e.clientY - wtLastPtrY;
+      wtLastPtrX = e.clientX;
+      wtLastPtrY = e.clientY;
+      wtYawOffset -= dx * 0.0042;
+      wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0032, -0.55, 0.55);
+    });
+    window.addEventListener('pointerup', () => { wtDragging = false; });
+
+    // Optional WASD / Arrow free-walk at human eye level while inside Walkthrough Mode
+    window.addEventListener('keydown', (e) => {
+      if (!wtActive) return;
+      if (e.key === 'Escape') { stopWalkthrough(true); return; }
+      if (e.key === ' ') { e.preventDefault(); toggleWtPause(); return; }
+      wtKeys[e.key.toLowerCase()] = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      wtKeys[e.key.toLowerCase()] = false;
     });
 
     window.addEventListener('resize', () => {
@@ -4309,9 +4835,102 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    const clock = new THREE.Clock();
+    const tmpPos = new THREE.Vector3();
+    const tmpLook = new THREE.Vector3();
+    const tmpDir = new THREE.Vector3();
+    const tmpRight = new THREE.Vector3();
+    const tmpUp = new THREE.Vector3(0, 1, 0);
+
     function animate() {
       requestAnimationFrame(animate);
-      controls.update();
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (wtActive) {
+        wtElapsed += dt;
+
+        // Smooth architectural cinema lens widening (45° -> 58° wide interior lens!)
+        if (Math.abs(camera.fov - 58) > 0.05) {
+          camera.fov += (58 - camera.fov) * (1 - Math.exp(-dt * 4.5));
+          camera.updateProjectionMatrix();
+        }
+
+        const kf = getWtKeyframeAt(wtT);
+        wtRoomName.textContent = kf.room;
+
+        // Check manual WASD / Arrow walking keys
+        const moveF = (wtKeys['w'] || wtKeys['arrowup'] ? 1 : 0) - (wtKeys['s'] || wtKeys['arrowdown'] ? 1 : 0);
+        const moveR = (wtKeys['d'] || wtKeys['arrowright'] ? 1 : 0) - (wtKeys['a'] || wtKeys['arrowleft'] ? 1 : 0);
+        const isManualMoving = (moveF !== 0 || moveR !== 0);
+
+        if (isManualMoving) {
+          wtManualPos = true;
+          if (!wtPaused) toggleWtPause(true);
+          camera.getWorldDirection(tmpDir);
+          tmpDir.y = 0;
+          if (tmpDir.lengthSq() > 0.0001) tmpDir.normalize();
+          tmpRight.crossVectors(tmpDir, tmpUp).normalize();
+          const walkSpd = 2.0 * wtSpeedMult * dt;
+          wtCurPos.addScaledVector(tmpDir, moveF * walkSpd);
+          wtCurPos.addScaledVector(tmpRight, moveR * walkSpd);
+          wtCurPos.y = WT_EYE_H;
+          wtStepPhase += dt * 7.8;
+        } else if (!wtPaused && !wtManualPos) {
+          // Natural human walking speed (~1.15 m/s strolling, easing smoothly in showcase rooms!)
+          const metersPerSec = 1.18 * kf.pace * wtSpeedMult;
+          wtT += (metersPerSec / wtTotalLen) * dt;
+          if (wtT >= 1.0) wtT -= 1.0; // Seamless loop!
+
+          wtPosCurve.getPointAt(wtT, tmpPos);
+          wtLookCurve.getPointAt(wtT, tmpLook);
+
+          // Critically-damped steadycam gimbal smoothing (eliminates any robotic snap!)
+          const posSmooth = 1 - Math.exp(-dt * 4.8);
+          const lookSmooth = 1 - Math.exp(-dt * 3.2);
+          wtCurPos.lerp(tmpPos, posSmooth);
+          wtCurLook.lerp(tmpLook, lookSmooth);
+
+          // Gently re-center user drag-look offset after releasing pointer so cinema framing resumes naturally
+          if (!wtDragging) {
+            const recenter = 1 - Math.exp(-dt * 1.4);
+            wtYawOffset *= (1 - recenter);
+            wtPitchOffset *= (1 - recenter);
+          }
+
+          // Natural human walking footstep cadence synced directly to local walking pace
+          wtStepPhase += dt * (4.8 + 4.0 * kf.pace) * wtSpeedMult;
+
+          wtProgress.value = Math.round(wtT * 1000);
+          updateWtRoomChipUI(wtT);
+        }
+
+        // Apply ultra-subtle realistic steadycam human head-bob & gentle breathing sway
+        const moveAmp = (wtPaused && !isManualMoving) ? 0.0 : (isManualMoving ? 0.015 : (0.012 * kf.pace));
+        const headBobY = Math.sin(wtStepPhase) * moveAmp + Math.sin(wtElapsed * 1.1) * 0.003;
+        const swayX = Math.cos(wtStepPhase * 0.5) * moveAmp * 0.35;
+
+        camera.position.set(wtCurPos.x + swayX, WT_EYE_H + headBobY, wtCurPos.z);
+
+        // Compute gaze vector with smooth interactive yaw/pitch look-around offset
+        if (wtManualPos) {
+          tmpDir.subVectors(wtCurLook, wtPosCurve.getPointAt(wtT, tmpPos)).normalize();
+        } else {
+          tmpDir.subVectors(wtCurLook, wtCurPos).normalize();
+        }
+        const baseYaw = Math.atan2(tmpDir.x, tmpDir.z);
+        const basePitch = Math.asin(THREE.MathUtils.clamp(tmpDir.y, -0.95, 0.95));
+        const finalYaw = baseYaw + wtYawOffset;
+        const finalPitch = THREE.MathUtils.clamp(basePitch + wtPitchOffset, -0.75, 0.65);
+
+        const lookDist = 3.0;
+        const finalLookX = camera.position.x + Math.sin(finalYaw) * Math.cos(finalPitch) * lookDist;
+        const finalLookY = camera.position.y + Math.sin(finalPitch) * lookDist;
+        const finalLookZ = camera.position.z + Math.cos(finalYaw) * Math.cos(finalPitch) * lookDist;
+        camera.lookAt(finalLookX, finalLookY, finalLookZ);
+      } else {
+        controls.update();
+      }
+
       renderer.render(scene, camera);
     }
     animate();
