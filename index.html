@@ -90,8 +90,8 @@
       <button id="btn-doors">Close Doors</button>
     </div>
     <label>
-      Wall Height (<span id="val-height">3.0m</span>)
-      <input id="wall-height" type="range" min="2.4" max="4.6" step="0.2" value="3.0" />
+      Ceiling Height (<span id="val-height">2.7m</span>)
+      <input id="wall-height" type="range" min="2.4" max="4.6" step="0.1" value="2.7" />
     </label>
     <label>
       Door Angle (<span id="val-door">35°</span>)
@@ -3797,7 +3797,7 @@
       // Pasted cleanly straight onto the bare Jotun textured wall (NO full-wall sticker!) with 12mm extruded acrylic depth + soft shadow
       const cncW = 4.45;
       const cncH = cncW * (720 / 2048);
-      const cncY = Math.min(1.86, ceilingH - 0.84);
+      const cncY = Math.min(1.78, ceilingH - 0.90);
       const cncZ = -7.180;
 
       // 1) Soft offset wall shadow cast behind every CNC-cut acrylic letter
@@ -3843,28 +3843,28 @@
         wallDesignGroup.add(hBar);
       }
 
-      // A) Sleek brushed-gold 3D CNC-cut corner brackets framing the central quote (leaving open Jotun texture around it!)
-      const bTopY = Math.min(2.58, ceilingH - 0.36);
-      const bBotY = 1.16;
-      addWestCncBracket(bTopY, -4.92, -0.36, -0.42, 0.018, 0.014, fDirBrass);  // Top-Left (South-Top) gold L-bracket
-      addWestCncBracket(bBotY, -9.44,  0.36,  0.42, 0.018, 0.014, fDirBrass);  // Bottom-Right (North-Bottom) gold L-bracket
+      // A) Sleek brushed-gold 3D CNC-cut corner brackets framing the central quote (leaving open limewash texture around it!)
+      const bTopY = Math.min(2.50, ceilingH - 0.22);
+      const bBotY = 1.12;
+      addWestCncBracket(bTopY, -4.92, -0.34, -0.42, 0.018, 0.014, fDirBrass);  // Top-Left (South-Top) gold L-bracket
+      addWestCncBracket(bBotY, -9.44,  0.34,  0.42, 0.018, 0.014, fDirBrass);  // Bottom-Right (North-Bottom) gold L-bracket
 
       // B) LEFT FLANK (South zone z = -3.05 .. -4.65): Modern staggered 3D CNC-cut diagonal architectural strips + hollow gold diamond
-      const diagAngle = THREE.MathUtils.degToRad(36); // Sweeps upward left-to-right cleanly across the Jotun texture wall!
-      const flankMidY = Math.min(1.66, ceilingH - 0.98);
-      addWestCncStrip(flankMidY + 0.04, -3.76, 1.56, 0.078, 0.016, diagAngle, cncBlueStripMat);
-      addWestCncStrip(flankMidY - 0.12, -3.98, 1.32, 0.058, 0.016, diagAngle, cncTealStripMat);
-      addWestCncStrip(flankMidY + 0.19, -3.86, 1.72, 0.024, 0.018, diagAngle, fDirBrass);
-      addWestCncStrip(flankMidY - 0.27, -4.16, 1.00, 0.042, 0.014, diagAngle, cncCharcoalStripMat);
+      const diagAngle = THREE.MathUtils.degToRad(36); // Sweeps upward left-to-right cleanly across the limewash wall!
+      const flankMidY = Math.min(1.62, ceilingH - 1.06);
+      addWestCncStrip(flankMidY + 0.04, -3.76, 1.50, 0.078, 0.016, diagAngle, cncBlueStripMat);
+      addWestCncStrip(flankMidY - 0.12, -3.98, 1.28, 0.058, 0.016, diagAngle, cncTealStripMat);
+      addWestCncStrip(flankMidY + 0.19, -3.86, 1.66, 0.024, 0.018, diagAngle, fDirBrass);
+      addWestCncStrip(flankMidY - 0.26, -4.16, 0.96, 0.042, 0.014, diagAngle, cncCharcoalStripMat);
       // Horizontal grounding accent strips below left diagonal cluster (cleanly above chair height)
-      addWestCncStrip(1.04, -3.86, 1.44, 0.020, 0.014, 0, fDirBrass);
-      addWestCncStrip(0.98, -3.66, 0.98, 0.030, 0.014, 0, cncTealStripMat);
+      addWestCncStrip(1.02, -3.86, 1.44, 0.020, 0.014, 0, fDirBrass);
+      addWestCncStrip(0.96, -3.66, 0.98, 0.030, 0.014, 0, cncTealStripMat);
       // Modern hollow 3D brushed-gold geometric diamond element in upper-South corner (clean separation!)
       {
         const dg = new THREE.Group();
-        dg.position.set(-4.045 + 0.008, Math.min(2.44, ceilingH - 0.44), -3.30);
+        dg.position.set(-4.045 + 0.008, Math.min(2.36, ceilingH - 0.36), -3.30);
         dg.rotation.x = Math.PI / 4;
-        const dSize = 0.34, dBar = 0.020, dDep = 0.016;
+        const dSize = 0.32, dBar = 0.020, dDep = 0.016;
         for (const s of [-1, 1]) {
           const hb = new THREE.Mesh(new THREE.BoxGeometry(dDep, dBar, dSize + dBar), fDirBrass);
           hb.position.y = s * (dSize / 2); hb.castShadow = true; dg.add(hb);
@@ -3875,17 +3875,17 @@
       }
 
       // C) RIGHT FLANK (North zone z = -9.75 .. -11.35): Balanced 3D CNC-cut diagonal strips cleanly separated from BVS double-chevron corner element
-      addWestCncStrip(flankMidY - 0.06, -10.38, 1.54, 0.078, 0.016, diagAngle, cncTealStripMat);
-      addWestCncStrip(flankMidY + 0.10, -10.18, 1.30, 0.058, 0.016, diagAngle, cncBlueStripMat);
-      addWestCncStrip(flankMidY - 0.21, -10.28, 1.70, 0.024, 0.018, diagAngle, fDirBrass);
-      addWestCncStrip(flankMidY + 0.24, -10.58, 0.96, 0.042, 0.014, diagAngle, cncCharcoalStripMat);
+      addWestCncStrip(flankMidY - 0.06, -10.38, 1.48, 0.078, 0.016, diagAngle, cncTealStripMat);
+      addWestCncStrip(flankMidY + 0.10, -10.18, 1.26, 0.058, 0.016, diagAngle, cncBlueStripMat);
+      addWestCncStrip(flankMidY - 0.20, -10.28, 1.64, 0.024, 0.018, diagAngle, fDirBrass);
+      addWestCncStrip(flankMidY + 0.23, -10.58, 0.94, 0.042, 0.014, diagAngle, cncCharcoalStripMat);
       // Matching horizontal grounding accent strips below right diagonal cluster
-      addWestCncStrip(1.04, -10.36, 1.44, 0.020, 0.014, 0, fDirBrass);
-      addWestCncStrip(0.98, -10.56, 0.98, 0.030, 0.014, 0, cncBlueStripMat);
+      addWestCncStrip(1.02, -10.36, 1.44, 0.020, 0.014, 0, fDirBrass);
+      addWestCncStrip(0.96, -10.56, 0.98, 0.030, 0.014, 0, cncBlueStripMat);
       // Crisp 3D CNC-cut BVS double-chevron architectural accent tucked cleanly in upper-North corner (zero overlap with strips!)
-      addWestCncBracket(Math.min(2.74, ceilingH - 0.22), -11.28, -0.34,  0.34, 0.032, 0.016, cncTealStripMat);
-      addWestCncBracket(Math.min(2.62, ceilingH - 0.34), -11.16, -0.34,  0.34, 0.032, 0.016, cncBlueStripMat);
-      addWestCncBracket(Math.min(2.50, ceilingH - 0.46), -11.04, -0.22,  0.22, 0.016, 0.016, fDirBrass);
+      addWestCncBracket(Math.min(2.56, ceilingH - 0.16), -11.28, -0.32,  0.32, 0.030, 0.016, cncTealStripMat);
+      addWestCncBracket(Math.min(2.44, ceilingH - 0.28), -11.16, -0.32,  0.32, 0.030, 0.016, cncBlueStripMat);
+      addWestCncBracket(Math.min(2.32, ceilingH - 0.40), -11.04, -0.20,  0.20, 0.016, 0.016, fDirBrass);
 
       // Abstract Modern Colorful Wall Art Poster 0.0mm flush on Playing Area South solid wall (exact face z=1.935 -> center z=1.923)
       addFramedPoster(wallDesignGroup, 5.45, 1.62, 1.911, 1.15, 0.85, Math.PI, (ctx, W, H) => {
@@ -4239,7 +4239,7 @@
     const lineMat = new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35 });
     detailGroup.add(new THREE.LineSegments(lineGeo, lineMat));
 
-    let currentHeight = 3.0;
+    let currentHeight = 2.7;
     let currentDoorAngle = 35;
     buildScene(currentHeight, currentDoorAngle);
     buildFullHeightCabinets(currentHeight);
