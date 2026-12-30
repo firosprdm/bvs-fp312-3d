@@ -214,32 +214,92 @@
       border-color: rgba(252, 165, 165, 0.65);
     }
 
-    /* Compact Sliders Popover (Ceiling Height & Door Angle) */
+    /* Compact Sliders Popover (Ceiling Height, Light Color Temp & Door Angle) */
     #sliders-popover {
       pointer-events: auto;
       display: none;
       flex-direction: column;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.92);
+      gap: 9px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.93);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(148, 163, 184, 0.28);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.42);
-      min-width: 260px;
-      max-width: 92vw;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.44);
+      width: min(92vw, 304px);
     }
     #sliders-popover.open { display: flex; }
     .slider-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       font-size: 12px;
       color: #e2e8f0;
     }
     .slider-row input[type="range"] { width: 124px; accent-color: #38bdf8; }
+    .kelvin-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .kelvin-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffd79a;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 8px #ffd79a;
+      flex-shrink: 0;
+    }
+    .kelvin-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffab4a 0%, #ffd79a 18%, #fff1dc 44%, #f4f8ff 72%, #c9e2ff 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .kelvin-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .kelvin-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .k-preset {
+      padding: 4px 2px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .k-preset:hover { background: #334155; color: #f8fafc; }
+    .k-preset.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #ffffff;
+    }
     .pop-btn {
       padding: 7px 12px;
       border-radius: 8px;
@@ -540,7 +600,7 @@
         </svg>
         <span>PCs</span>
       </button>
-      <button id="ico-dims" class="ico-btn is-on" data-on="1" title="Show / Hide Room Dimensions">
+      <button id="ico-dims" class="ico-btn" data-on="0" title="Show / Hide All Wall, Door & Room Dimensions (Off by Default)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 6H3"></path>
           <path d="M21 18H3"></path>
@@ -561,7 +621,7 @@
       <div class="dock-sep"></div>
 
       <!-- Sliders & Pin -->
-      <button id="ico-sliders" class="ico-btn" title="Ceiling Height & Door Angle Sliders">
+      <button id="ico-sliders" class="ico-btn" title="Ceiling Height, Light Color Temp & Door Angle Sliders">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" y1="21" x2="4" y2="14"></line>
           <line x1="4" y1="10" x2="4" y2="3"></line>
@@ -584,11 +644,24 @@
       </button>
     </div>
 
-    <!-- Compact Sliders Popover (Ceiling Height + Door Angle + Open/Close Doors) -->
+    <!-- Compact Sliders Popover (Ceiling Height + Light Color Temp + Door Angle + Open/Close Doors) -->
     <div id="sliders-popover">
       <div class="slider-row">
         <span>Ceiling Height (<strong id="val-height">2.7m</strong>)</span>
         <input id="wall-height" type="range" min="2.4" max="4.6" step="0.1" value="2.7" />
+      </div>
+      <div class="kelvin-block">
+        <div class="slider-row">
+          <span>Light Color (<strong id="val-kelvin">3000K Warm</strong>)</span>
+          <span id="kelvin-swatch" class="kelvin-swatch"></span>
+        </div>
+        <input id="light-kelvin" class="kelvin-range" type="range" min="2700" max="6500" step="100" value="3000" />
+        <div class="kelvin-presets">
+          <button type="button" class="k-preset active" data-k="3000">3000K</button>
+          <button type="button" class="k-preset" data-k="4000">4000K</button>
+          <button type="button" class="k-preset" data-k="5000">5000K</button>
+          <button type="button" class="k-preset" data-k="6500">6500K</button>
+        </div>
       </div>
       <div class="slider-row">
         <span>Door Angle (<strong id="val-door">35°</strong>)</span>
@@ -3382,22 +3455,23 @@
     createPlant(-1.72, 8.35, 1.12);
 
     // =========================================================================
-    // TOGGLEABLE 3D CAD DIMENSIONS & ROOM LABELS (100% Audited Real 1:1 FP-312.dwg Scale)
+    // TOGGLEABLE FULL 3D CAD DIMENSIONS: ALL WALLS, DOORS, GLASS, CURTAIN WALLS, HEIGHTS & ROOM SIZES
+    // (100% Audited Real 1:1 FP-312.dwg Scale — Kept OFF by Default; Toggle via Top "Dims" Icon!)
     // =========================================================================
-    function createDimensionBadge(title, dimText, x, y, z, scaleW = 2.2) {
+    function createDimensionBadge(title, dimText, x, y, z, scaleW = 2.1, borderHex = 'rgba(56, 189, 248, 0.82)', accentHex = '#38bdf8') {
       const canvas = document.createElement('canvas');
       canvas.width = 512;
-      canvas.height = 160;
+      canvas.height = 152;
       const ctx = canvas.getContext('2d');
 
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.80)';
-      ctx.lineWidth = 4;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
+      ctx.strokeStyle = borderHex;
+      ctx.lineWidth = 5;
       const r = 24;
       ctx.beginPath();
       ctx.moveTo(r, 8); ctx.lineTo(504 - r, 8); ctx.quadraticCurveTo(504, 8, 504, r + 8);
-      ctx.lineTo(504, 152 - r); ctx.quadraticCurveTo(504, 152, 504 - r, 152);
-      ctx.lineTo(r, 152); ctx.quadraticCurveTo(8, 152, 8, 152 - r);
+      ctx.lineTo(504, 144 - r); ctx.quadraticCurveTo(504, 144, 504 - r, 144);
+      ctx.lineTo(r, 144); ctx.quadraticCurveTo(8, 144, 8, 144 - r);
       ctx.lineTo(8, r + 8); ctx.quadraticCurveTo(8, 8, r, 8);
       ctx.closePath();
       ctx.fill();
@@ -3405,13 +3479,13 @@
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 34px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(title, 256, dimText ? 66 : 92, 470);
+      ctx.font = 'bold 33px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(title, 256, dimText ? 62 : 88, 468);
 
       if (dimText) {
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText(dimText, 256, 118, 470);
+        ctx.fillStyle = accentHex;
+        ctx.font = '600 31px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(dimText, 256, 114, 468);
       }
 
       const tex = new THREE.CanvasTexture(canvas);
@@ -3419,45 +3493,237 @@
       const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
       const sprite = new THREE.Sprite(mat);
       sprite.position.set(x, y, z);
-      sprite.scale.set(scaleW, scaleW * (160 / 512), 1);
+      sprite.scale.set(scaleW, scaleW * (152 / 512), 1);
       sprite.renderOrder = 999;
       dimensionGroup.add(sprite);
     }
 
-    function addDimLine(p1, p2, label) {
-      const y = 0.08;
-      const mat = new THREE.LineBasicMaterial({ color: 0x0284c7 });
-      const pts = [new THREE.Vector3(p1[0], y, p1[1]), new THREE.Vector3(p2[0], y, p2[1])];
+    // Crisp compact CAD measurement pill for individual walls, doors, glass partitions & curtain walls
+    function createCompactDimPill(text, x, y, z, borderColor = '#34d399', textColor = '#ecfdf5', scaleW = 1.15) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 360;
+      canvas.height = 76;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 4;
+      const r = 18;
+      ctx.beginPath();
+      ctx.moveTo(r, 6); ctx.lineTo(354 - r, 6); ctx.quadraticCurveTo(354, 6, 354, r + 6);
+      ctx.lineTo(354, 70 - r); ctx.quadraticCurveTo(354, 70, 354 - r, 70);
+      ctx.lineTo(r, 70); ctx.quadraticCurveTo(6, 70, 6, 70 - r);
+      ctx.lineTo(6, r + 6); ctx.quadraticCurveTo(6, 6, r, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = textColor;
+      ctx.font = 'bold 31px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(text, 180, 39, 330);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.position.set(x, y, z);
+      sprite.scale.set(scaleW, scaleW * (76 / 360), 1);
+      sprite.renderOrder = 998;
+      dimensionGroup.add(sprite);
+    }
+
+    function addDimLine(p1, p2, label, opts = {}) {
+      const y = opts.y !== undefined ? opts.y : 0.08;
+      const lineColor = opts.lineColor !== undefined ? opts.lineColor : 0x0284c7;
+      const tickHalf = opts.tickHalf !== undefined ? opts.tickHalf : 0.22;
+      const mat = new THREE.LineBasicMaterial({ color: lineColor });
       const dx = p2[0] - p1[0], dz = p2[1] - p1[1];
       const len = Math.hypot(dx, dz) || 1;
-      const nx = (-dz / len) * 0.22, nz = (dx / len) * 0.22;
-      const tick1 = [new THREE.Vector3(p1[0] - nx, y, p1[1] - nz), new THREE.Vector3(p1[0] + nx, y, p1[1] + nz)];
-      const tick2 = [new THREE.Vector3(p2[0] - nx, y, p2[1] - nz), new THREE.Vector3(p2[0] + nx, y, p2[1] + nz)];
-      for (const seg of [pts, tick1, tick2]) {
+      const nx = (-dz / len) * tickHalf, nz = (dx / len) * tickHalf;
+      const segs = [
+        [new THREE.Vector3(p1[0], y, p1[1]), new THREE.Vector3(p2[0], y, p2[1])],
+        [new THREE.Vector3(p1[0] - nx, y, p1[1] - nz), new THREE.Vector3(p1[0] + nx, y, p1[1] + nz)],
+        [new THREE.Vector3(p2[0] - nx, y, p2[1] - nz), new THREE.Vector3(p2[0] + nx, y, p2[1] + nz)]
+      ];
+      for (const seg of segs) {
         const g = new THREE.BufferGeometry().setFromPoints(seg);
         dimensionGroup.add(new THREE.Line(g, mat));
       }
-      createDimensionBadge(label, '', (p1[0] + p2[0]) / 2, 0.55, (p1[1] + p2[1]) / 2, 2.0);
+      const mx = (p1[0] + p2[0]) / 2 + (opts.offX || 0);
+      const mz = (p1[1] + p2[1]) / 2 + (opts.offZ || 0);
+      const labelY = opts.labelY !== undefined ? opts.labelY : (y + 0.35);
+      if (opts.compact) {
+        createCompactDimPill(label, mx, labelY, mz, opts.borderColor || '#34d399', opts.textColor || '#ecfdf5', opts.scaleW || 1.15);
+      } else {
+        createDimensionBadge(label, opts.sub || '', mx, labelY, mz, opts.scaleW || 2.0);
+      }
     }
 
-    // 100% Audited Real 1:1 Interior Room Dimensions (verified against FP-312.dwg & 3D wall faces)
-    createDimensionBadge('MANAGER ROOM 1', '2.86m × 3.58m',  6.00, 2.65, -4.72, 2.1);
-    createDimensionBadge('MANAGER ROOM 2', '2.56m × 3.03m',  5.78, 2.65, -1.98, 2.0);
-    createDimensionBadge('SPORTS ROOM',    '2.55m × 2.64m',  5.45, 2.65,  0.66, 1.9);
-    createDimensionBadge('DIRECTOR ROOM',  '4.50m × 5.18m',  3.45, 2.65,  4.29, 2.3);
-    createDimensionBadge('MEETING ROOM',   '4.68m × 3.99m',  1.95, 2.65,  8.80, 2.2);
-    createDimensionBadge('PANTRY',         '2.65m × 3.25m', -2.75, 2.65,  0.43, 1.9);
-    createDimensionBadge('SERVER ROOM',    '1.65m × 1.46m', -3.25, 2.65, -2.04, 1.6);
-    createDimensionBadge('PHONE BOOTH',    '0.95m × 1.45m', -1.82, 2.65, -2.04, 1.5);
-    createDimensionBadge('TOILET',         '1.53m × 1.95m', -7.11, 2.65,  1.01, 1.6);
-    createDimensionBadge('OPEN WORKSPACE (30 SEATS)', '8.26m × 13.44m', 0.40, 2.85, -6.25, 2.7);
-    createDimensionBadge('RECEPTION / LOUNGE', '5.08m × 5.81m', -3.75, 2.65, 5.20, 2.3);
+    function addVerticalHeightDim(x, z, yBottom, yTop, label) {
+      const mat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+      const tick = 0.16;
+      const segs = [
+        [new THREE.Vector3(x, yBottom, z), new THREE.Vector3(x, yTop, z)],
+        [new THREE.Vector3(x - tick, yBottom, z), new THREE.Vector3(x + tick, yBottom, z)],
+        [new THREE.Vector3(x - tick, yTop, z), new THREE.Vector3(x + tick, yTop, z)]
+      ];
+      for (const seg of segs) {
+        dimensionGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(seg), mat));
+      }
+      createCompactDimPill(label, x, (yBottom + yTop) / 2, z, '#38bdf8', '#e0f2fe', 1.38);
+    }
 
-    // 100% Audited Real 1:1 Overall Exterior CAD Dimension Lines
-    addDimLine([-4.27, -12.35], [ 4.43, -12.35], 'NORTH WIDTH: 8.70m');
-    addDimLine([-8.75, -11.58], [-8.75,  11.51], 'TOTAL DEPTH: 23.09m');
-    addDimLine([-7.98,  12.35], [ 8.07,  12.35], 'TOTAL WIDTH: 16.05m');
-    addDimLine([-7.35,   2.71], [-7.35,   3.81], 'MAIN DOOR: 1.10m × 2.10m');
+    function buildDimensions(ceilingH) {
+      dimensionGroup.clear();
+      const topY = ceilingH + 0.04;
+      const doorH = Math.min(2.1, ceilingH - 0.12);
+
+      // 1. OVERALL BUILDING ENVELOPE DIMENSIONS + LIVE CEILING/WALL HEIGHT GAUGE (Sky Blue)
+      addDimLine([-4.27, -12.35], [ 4.43, -12.35], 'NORTH WIDTH: 8.70m', { y: 0.08, labelY: 0.55, scaleW: 2.1 });
+      addDimLine([-8.75, -11.58], [-8.75,  11.51], 'TOTAL DEPTH: 23.09m', { y: 0.08, labelY: 0.55, scaleW: 2.1 });
+      addDimLine([-7.98,  12.35], [ 8.07,  12.35], 'TOTAL WIDTH: 16.05m', { y: 0.08, labelY: 0.55, scaleW: 2.1 });
+      addVerticalHeightDim( 2.90,  11.75, 0.0, ceilingH, `WALL H: ${ceilingH.toFixed(2)}m`);
+      addVerticalHeightDim(-7.20,   2.71, 0.0, doorH,    `DOOR H: ${doorH.toFixed(2)}m`);
+
+      // 2. ALL 11 INTERIOR ROOM SIZE BADGES (100% Audited Real 1:1 FP-312.dwg Dimensions)
+      const roomY = ceilingH + 0.44;
+      createDimensionBadge('MANAGER ROOM 1', '2.86m × 3.58m',  6.00, roomY, -4.72, 1.90);
+      createDimensionBadge('MANAGER ROOM 2', '2.56m × 3.03m',  5.78, roomY, -1.98, 1.80);
+      createDimensionBadge('SPORTS ROOM',    '2.55m × 2.64m',  5.55, roomY,  0.66, 1.75);
+      createDimensionBadge('DIRECTOR ROOM',  '4.50m × 5.18m',  3.45, roomY,  4.29, 2.10);
+      createDimensionBadge('MEETING ROOM',   '4.68m × 3.99m',  1.95, roomY,  8.80, 2.00);
+      createDimensionBadge('PANTRY',         '2.65m × 3.25m', -2.75, roomY,  0.43, 1.75);
+      createDimensionBadge('SERVER ROOM',    '1.65m × 1.46m', -3.25, roomY, -2.04, 1.45);
+      createDimensionBadge('PHONE BOOTH',    '0.95m × 1.45m', -1.82, roomY, -2.04, 1.35);
+      createDimensionBadge('TOILET',         '1.53m × 1.95m', -7.11, roomY,  1.01, 1.50);
+      createDimensionBadge('OPEN WORKSPACE (30 SEATS)', '8.26m × 13.44m', 0.40, roomY + 0.15, -6.25, 2.45);
+      createDimensionBadge('RECEPTION / LOUNGE', '5.08m × 5.81m', -3.75, roomY, 5.20, 2.10);
+
+      // 3. ALL 12 DOORS & ARCHITECTURAL OPENINGS (Exact CAD Width × Height in Amber/Gold — vertically separated cleanly at door head!)
+      for (const dr of (DATA.doors || [])) {
+        const w = Math.hypot(dr.latch[0] - dr.hinge[0], dr.latch[1] - dr.hinge[1]);
+        const wStr = (Math.abs(w - 1.095) < 0.01 ? 1.10 : w).toFixed(2);
+        const hStr = doorH.toFixed(2);
+        let tag = `D ${wStr}×${hStr}m`;
+        if (dr.name === 'Main Entrance') tag = `MAIN ${wStr}×${hStr}m`;
+        else if (dr.double) tag = `DBL ${wStr}×${hStr}m`;
+        else if (dr.kind === 'opening') tag = `OPEN ${wStr}×${hStr}m`;
+
+        addDimLine(dr.hinge, dr.latch, tag, {
+          y: doorH - 0.04,
+          labelY: doorH - 0.04,
+          lineColor: 0xf59e0b,
+          tickHalf: 0.08,
+          compact: true,
+          borderColor: '#fbbf24',
+          textColor: '#fef3c7',
+          scaleW: dr.double || dr.name === 'Main Entrance' ? 1.20 : 0.94
+        });
+      }
+
+      // 4. ALL SOLID INTERIOR & EXTERIOR WALL LENGTHS (Emerald Mint along wall top cap!)
+      const solidWallDims = [
+        // Exterior West & Toilet perimeter
+        { p1: [-4.17, -11.58], p2: [-4.17, -0.20], label: 'W 11.46m' },
+        { p1: [-4.07, -11.50], p2: [-4.07, -1.30], label: 'W 10.21m', offX: 0.34 },
+        { p1: [-8.07,  -0.20], p2: [-4.27, -0.20], label: 'W 3.80m' },
+        { p1: [-8.07,  -0.20], p2: [-8.07,  2.16], label: 'W 2.35m' },
+        { p1: [-7.88,   1.95], p2: [-6.37,  1.95], label: 'W 1.50m' },
+        { p1: [-6.27,   2.06], p2: [-4.17,  2.06], label: 'W 2.10m' },
+        { p1: [-6.71,   3.81], p2: [-6.71,  6.44], label: 'W 2.63m' },
+        // Reception & Lounge walls
+        { p1: [-6.51,   2.16], p2: [-1.42,  2.16], label: 'W 5.09m', offZ: 0.24 },
+        { p1: [-1.37,   2.16], p2: [-1.37,  4.56], label: 'W 2.40m' },
+        { p1: [-5.73,   6.70], p2: [-1.43,  9.11], label: 'W 4.93m' },
+        // Pantry, Server Room & Phone Booth walls
+        { p1: [-4.07,  -1.20], p2: [-1.42, -1.20], label: 'W 2.65m' },
+        { p1: [-4.07,   2.06], p2: [-1.42,  2.06], label: 'W 2.65m', offZ: -0.24 },
+        { p1: [-1.37,  -1.20], p2: [-1.37,  0.12], label: 'W 1.32m' },
+        { p1: [-1.37,   1.02], p2: [-1.37,  2.06], label: 'W 1.03m' },
+        { p1: [-4.07,  -1.30], p2: [-2.42, -1.30], label: 'W 1.65m', offZ: -0.24 },
+        { p1: [-2.37,  -2.76], p2: [-2.37, -1.30], label: 'W 1.46m' },
+        { p1: [-2.32,  -2.81], p2: [-1.32, -2.81], label: 'W 1.00m' },
+        // East Room Divider Walls (Manager 1/2, Sports, Director, Meeting)
+        { p1: [ 4.15,  -3.32], p2: [ 7.71, -3.32], label: 'W 3.55m' },
+        { p1: [ 4.15,  -0.66], p2: [ 7.17, -0.66], label: 'W 3.01m' },
+        { p1: [ 1.28,   1.99], p2: [ 6.46,  1.99], label: 'W 5.18m', offX: -0.45 },
+        { p1: [ 1.23,   2.04], p2: [ 1.23,  4.95], label: 'W 2.90m' },
+        { p1: [ 1.28,   6.60], p2: [ 4.84,  6.60], label: 'W 3.58m' },
+        // Meeting Room Angled & South Exterior Walls
+        { p1: [-1.43,   9.11], p2: [ 0.08,  6.55], label: 'W 2.97m' },
+        { p1: [-1.53,   9.28], p2: [ 0.62, 10.49], label: 'W 2.47m' },
+        { p1: [ 1.21,  10.82], p2: [ 2.44, 11.51], label: 'W 1.41m' }
+      ];
+      for (const wd of solidWallDims) {
+        addDimLine(wd.p1, wd.p2, wd.label, {
+          y: topY,
+          labelY: topY + 0.14,
+          lineColor: 0x10b981,
+          tickHalf: 0.08,
+          compact: true,
+          borderColor: '#34d399',
+          textColor: '#d1fae5',
+          scaleW: 0.90,
+          offX: wd.offX || 0,
+          offZ: wd.offZ || 0
+        });
+      }
+
+      // 5. ALL INTERIOR GLASS PARTITIONS & EXTERIOR CURTAIN WALLS (Bright Cyan!)
+      for (const gp of (DATA.glass_partitions || [])) {
+        const len = Math.hypot(gp.p2[0] - gp.p1[0], gp.p2[1] - gp.p1[1]);
+        addDimLine(gp.p1, gp.p2, `GL ${len.toFixed(2)}m`, {
+          y: topY,
+          labelY: topY + 0.14,
+          lineColor: 0x06b6d4,
+          tickHalf: 0.08,
+          compact: true,
+          borderColor: '#22d3ee',
+          textColor: '#cffafe',
+          scaleW: 0.82
+        });
+      }
+
+      // Exterior Curtain Wall spans (exact real arc/straight lengths from DATA.curtain_walls!)
+      const cws = DATA.curtain_walls || [];
+      if (cws.length >= 33) {
+        // North Straight Curtain Wall (cw[7])
+        const nCwLen = Math.hypot(cws[7].p2[0] - cws[7].p1[0], cws[7].p2[1] - cws[7].p1[1]);
+        addDimLine(cws[7].p1, cws[7].p2, `CW ${nCwLen.toFixed(2)}m`, {
+          y: topY, labelY: topY + 0.16, lineColor: 0x06b6d4, tickHalf: 0.12,
+          compact: true, borderColor: '#22d3ee', textColor: '#cffafe', scaleW: 1.12
+        });
+        // North-East Curved Curtain Wall arc (cw[0..6])
+        let neArc = 0;
+        for (let i = 0; i <= 6; i++) neArc += Math.hypot(cws[i].p2[0] - cws[i].p1[0], cws[i].p2[1] - cws[i].p1[1]);
+        addDimLine(cws[0].p1, cws[6].p2, `CW ${neArc.toFixed(2)}m`, {
+          y: topY, labelY: topY + 0.16, lineColor: 0x06b6d4, tickHalf: 0.11,
+          compact: true, borderColor: '#22d3ee', textColor: '#cffafe', scaleW: 1.10, offX: 0.35
+        });
+        // Manager 1 North Angled Curtain Wall (cw[8])
+        const m1NorthLen = Math.hypot(cws[8].p2[0] - cws[8].p1[0], cws[8].p2[1] - cws[8].p1[1]);
+        addDimLine(cws[8].p1, cws[8].p2, `CW ${m1NorthLen.toFixed(2)}m`, {
+          y: topY, labelY: topY + 0.16, lineColor: 0x06b6d4, tickHalf: 0.11,
+          compact: true, borderColor: '#22d3ee', textColor: '#cffafe', scaleW: 1.10
+        });
+        // East Main Curved Curtain Wall total arc (cw[9..32]) + per-room East curtain wall spans!
+        let eastTotalArc = 0;
+        const eastPts = [];
+        for (let i = 9; i <= 32; i++) {
+          eastTotalArc += Math.hypot(cws[i].p2[0] - cws[i].p1[0], cws[i].p2[1] - cws[i].p1[1]);
+          eastPts.push(new THREE.Vector3(cws[i].p1[0] + 0.38, topY, cws[i].p1[1]));
+          if (i === 32) eastPts.push(new THREE.Vector3(cws[i].p2[0] + 0.38, topY, cws[i].p2[1]));
+        }
+        dimensionGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(eastPts),
+          new THREE.LineBasicMaterial({ color: 0x06b6d4 })
+        ));
+        // Overall East Curved Curtain Wall badge outside the midpoint
+        createCompactDimPill(`EAST CURTAIN ARC: ${eastTotalArc.toFixed(2)}m`, 7.15, topY + 0.24, 1.95, '#22d3ee', '#cffafe', 1.75);
+      }
+    }
 
     // =========================================================================
     // ONEIRA / BVS GLOBAL WALL DESIGNS, PANELING, POSTERS & ARTWORK (ZERO-GAP FLUSH ALIGNMENT)
@@ -4625,8 +4891,87 @@
     const fLinearOnMat  = new THREE.MeshBasicMaterial({ color: 0xffebc2 }); // Bright warm 3000K linear LED bar underside
 
     let allLightsOn = true;
+    let currentKelvin = 3000;
     let dynamicSpotLenses = [];
     let dynamicLinearDiffusers = [];
+
+    // Physically inspired Kelvin (2700K–6500K) to architectural RGB converter
+    function kelvinToPalette(kelvin) {
+      const k = THREE.MathUtils.clamp(kelvin, 2700, 6500);
+      const t = (k - 2700) / (6500 - 2700);
+      const stops = [
+        { t: 0.00, r: 255, g: 194, b: 118 }, // 2700K Extra Warm
+        { t: 0.08, r: 255, g: 215, b: 154 }, // 3000K Warm White (matches 0xffd79a)
+        { t: 0.34, r: 255, g: 239, b: 216 }, // 4000K Neutral White
+        { t: 0.61, r: 246, g: 250, b: 255 }, // 5000K Cool White
+        { t: 1.00, r: 212, g: 231, b: 255 }  // 6500K Daylight
+      ];
+      let s0 = stops[0], s1 = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (t >= stops[i].t && t <= stops[i + 1].t) { s0 = stops[i]; s1 = stops[i + 1]; break; }
+      }
+      const f = (t - s0.t) / Math.max(0.0001, s1.t - s0.t);
+      const r = Math.round(s0.r + (s1.r - s0.r) * f);
+      const g = Math.round(s0.g + (s1.g - s0.g) * f);
+      const b = Math.round(s0.b + (s1.b - s0.b) * f);
+
+      const emitter = new THREE.Color(r / 255, g / 255, b / 255);
+      const white = new THREE.Color(1, 1, 1);
+      const diffuser = emitter.clone().lerp(white, 0.38);
+      const ledStrip = emitter.clone().lerp(white, 0.16);
+      const globe = emitter.clone().lerp(white, 0.78);
+      const ceilingEm = emitter.clone().lerp(white, 0.56);
+      const bounce = emitter.clone().lerp(white, 0.25);
+
+      let tag = 'Warm';
+      if (k <= 2850) tag = 'Extra Warm';
+      else if (k <= 3300) tag = 'Warm';
+      else if (k <= 4400) tag = 'Neutral';
+      else if (k <= 5500) tag = 'Cool';
+      else tag = 'Daylight';
+
+      return { k, r, g, b, css: `rgb(${r}, ${g}, ${b})`, tag, emitter, diffuser, ledStrip, globe, ceilingEm, bounce };
+    }
+
+    function applyLightColorTemp(kelvin) {
+      currentKelvin = THREE.MathUtils.clamp(Math.round(kelvin / 100) * 100, 2700, 6500);
+      const pal = kelvinToPalette(currentKelvin);
+
+      // Update all interior PointLights, SpotLights & warmBounce AmbientLight
+      lightEmittersGroup.traverse((obj) => {
+        if (obj.isPointLight || obj.isSpotLight) obj.color.copy(pal.emitter);
+        else if (obj.isAmbientLight) obj.color.copy(pal.bounce);
+      });
+      recChandelierLightGroup.traverse((obj) => {
+        if (obj.isPointLight) obj.color.copy(pal.diffuser);
+      });
+      receptionWallGroup.traverse((obj) => {
+        if (obj.isPointLight) obj.color.copy(pal.emitter);
+      });
+
+      // Update luminaire diffusers, spotlights, cove LEDs, chandelier globes & ceiling emissive bounce
+      fSpot3000kOn.color.copy(pal.diffuser);
+      fLinearOnMat.color.copy(pal.diffuser);
+      ceilingMat.emissive.copy(pal.ceilingEm);
+      if (allLightsOn) {
+        fWarmLed.color.copy(pal.ledStrip);
+        fChandelierGlobeMat.color.copy(pal.globe);
+      }
+
+      // Sync UI slider readout, live color swatch & preset buttons (if DOM already initialized)
+      const valEl = document.getElementById('val-kelvin');
+      const swEl = document.getElementById('kelvin-swatch');
+      const inpEl = document.getElementById('light-kelvin');
+      if (valEl) valEl.textContent = `${currentKelvin}K ${pal.tag}`;
+      if (swEl) {
+        swEl.style.background = pal.css;
+        swEl.style.boxShadow = `0 0 9px ${pal.css}`;
+      }
+      if (inpEl && parseInt(inpEl.value, 10) !== currentKelvin) inpEl.value = String(currentKelvin);
+      document.querySelectorAll('.k-preset').forEach((btn) => {
+        btn.classList.toggle('active', parseInt(btn.dataset.k, 10) === currentKelvin);
+      });
+    }
 
     function buildLighting(ceilingH) {
       linearFixtureGroup.clear();
@@ -4780,18 +5125,25 @@
       lightEmittersGroup.add(warmBounce);
 
       lightEmittersGroup.visible = allLightsOn;
+      applyLightColorTemp(currentKelvin);
     }
 
     function setAllLights3000k(isOn) {
       allLightsOn = isOn;
+      const pal = kelvinToPalette(currentKelvin);
       lightEmittersGroup.visible = isOn;
       hemiLight.intensity = isOn ? 0.28 : 0.48;
       fillLight.intensity = isOn ? 0.14 : 0.22;
       dirLight.intensity  = isOn ? 1.55 : 1.35;
       renderer.toneMappingExposure = isOn ? 1.04 : 0.90;
       ceilingMat.emissiveIntensity = isOn ? 0.28 : 0.05;
-      fWarmLed.color.setHex(isOn ? 0xffdf9e : 0x64748b);
-      fChandelierGlobeMat.color.setHex(isOn ? 0xfffef7 : 0xb5bcc6);
+      if (isOn) {
+        fWarmLed.color.copy(pal.ledStrip);
+        fChandelierGlobeMat.color.copy(pal.globe);
+      } else {
+        fWarmLed.color.setHex(0x64748b);
+        fChandelierGlobeMat.color.setHex(0xb5bcc6);
+      }
       for (const lens of dynamicSpotLenses) {
         lens.material = isOn ? fSpot3000kOn : fSpot3000kOff;
       }
@@ -4833,9 +5185,12 @@
     buildScene(currentHeight, currentDoorAngle);
     buildFullHeightCabinets(currentHeight);
     buildWallDesigns(currentHeight);
+    buildDimensions(currentHeight);
+    dimensionGroup.visible = false; // Keep all CAD dimensions OFF by default (toggle ON via top "Dims" icon!)
     buildLighting(currentHeight);
     syncCeilingHeight(currentHeight);
     setAllLights3000k(true);
+    applyLightColorTemp(currentKelvin);
 
     // =========================================================================
     // AUTO-HIDING TOP ICON DOCK & INDEPENDENT ELEMENT CONTROLS
@@ -4950,8 +5305,9 @@
     const icoDimsBtn = bindIconToggle('ico-dims', (on) => { dimensionGroup.visible = on; });
     bindIconToggle('ico-details',   (on) => { detailGroup.visible = on; });
 
-    // Sliders Popover Controls
+    // Sliders Popover Controls (Ceiling Height, Light Color Temperature, Door Angle)
     const heightInput = document.getElementById('wall-height');
+    const kelvinInput = document.getElementById('light-kelvin');
     const doorInput = document.getElementById('door-angle');
     const valHeight = document.getElementById('val-height');
     const valDoor = document.getElementById('val-door');
@@ -4963,9 +5319,21 @@
       buildScene(currentHeight, currentDoorAngle);
       buildFullHeightCabinets(currentHeight);
       buildWallDesigns(currentHeight);
+      buildDimensions(currentHeight);
       buildLighting(currentHeight);
       syncCeilingHeight(currentHeight);
       setAllLights3000k(allLightsOn);
+      applyLightColorTemp(currentKelvin);
+    });
+
+    kelvinInput.addEventListener('input', (e) => {
+      applyLightColorTemp(parseInt(e.target.value, 10));
+    });
+
+    document.querySelectorAll('.k-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLightColorTemp(parseInt(btn.dataset.k, 10));
+      });
     });
 
     function updateDoorAngles(deg) {
