@@ -1,0 +1,9 @@
+# Exclude private CAD drawings, client PDFs, and local macOS/working files
+*.dwg
+*.pdf
+*.webp
+.DS_Store
+floorplan_data.json
+bvs-logo.svg
+bvs-logo.png
+bvs-logo-face.png
