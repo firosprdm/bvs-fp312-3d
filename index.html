@@ -4604,24 +4604,25 @@
     const wtLookCurve = new THREE.CatmullRomCurve3(wtKeyframes.map(k => new THREE.Vector3(...k.look)), false, 'centripetal', 0.5);
     const wtTotalLen  = wtPosCurve.getLength(); // exact path length in meters
 
-    // Compute exact normalized spline arc-length u in [0..1] for every keyframe so room badges, pacing & jump chips align to the millimeter!
+    // Compute exact normalized spline arc-length u in [0..1] for every keyframe k (at exact parameter s = k / N)
+    // Never fooled by out-and-back doorway loops — every room jump chip & room badge aligns to the millimeter!
     const wtKfU = [];
     {
-      const samples = 600;
-      const pts = [];
-      for (let s = 0; s <= samples; s++) pts.push(wtPosCurve.getPointAt(s / samples));
-      let minIdx = 0;
-      for (let k = 0; k < wtKeyframes.length; k++) {
-        const kp = new THREE.Vector3(...wtKeyframes[k].pos);
-        let bestS = minIdx, bestD = Infinity;
-        const maxSearch = k === wtKeyframes.length - 1 ? samples : Math.min(samples, minIdx + Math.ceil(samples * 0.16));
-        for (let s = minIdx; s <= maxSearch; s++) {
-          const d = pts[s].distanceToSquared(kp);
-          if (d < bestD) { bestD = d; bestS = s; }
+      const subSteps = 24;
+      const N = wtKeyframes.length - 1;
+      let cum = 0;
+      const raw = [0];
+      let prev = wtPosCurve.getPoint(0);
+      for (let k = 0; k < N; k++) {
+        for (let j = 1; j <= subSteps; j++) {
+          const s = (k + j / subSteps) / N;
+          const cur = wtPosCurve.getPoint(s);
+          cum += prev.distanceTo(cur);
+          prev = cur;
         }
-        minIdx = bestS;
-        wtKfU.push(bestS / samples);
+        raw.push(cum);
       }
+      for (let k = 0; k <= N; k++) wtKfU.push(cum > 0 ? raw[k] / cum : 0);
     }
 
     // UI Elements for Walkthrough
