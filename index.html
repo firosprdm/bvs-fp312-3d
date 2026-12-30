@@ -586,11 +586,17 @@
         </svg>
         <span>Doors</span>
       </button>
-      <button id="ico-power" class="ico-btn is-on" data-on="1" title="Show / Hide Electrical Points & Floor Boxes">
+      <button id="ico-power" class="ico-btn is-on" data-on="1" title="Show / Hide Power Sockets, Switches & Floor Boxes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
         </svg>
         <span>Power</span>
+      </button>
+      <button id="ico-mep" class="ico-btn is-on" data-on="1" title="Show / Hide Firefighting, Fire Alarm & HVAC Vents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22c4-2 6-5.5 6-9.5 0-3-1.5-5.5-3.5-7.5-.5 2-1.5 3-2.5 3.5 0-2.5-1-5-3-6.5-1.5 2.5-3 5-3 8.5 0 4.5 2 8.5 6 11.5z"></path>
+        </svg>
+        <span>Fire/AC</span>
       </button>
       <button id="ico-screens" class="ico-btn is-on" data-on="1" title="Turn Workstation Monitors & TV ON / OFF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1457,6 +1463,10 @@
     const wallDesignGroup = new THREE.Group();
     const receptionWallGroup = new THREE.Group();      // Reception feature wall + BVS Global logo (toggled with Wall Panels!)
     const electricalGroup = new THREE.Group();
+    const mepGroup = new THREE.Group();                // Firefighting, Fire Alarm & HVAC Ceiling/Wall MEP systems
+    const mepWallGroup = new THREE.Group();            // Always visible when Fire/AC is ON (extinguishers, alarms, EXIT signs, thermostats)
+    const mepCeilingGroup = new THREE.Group();         // Ceiling HVAC vents, sprinklers & smoke detectors (auto-shown whenever ceiling is visible in Walkthrough / interior views!)
+    mepGroup.add(mepWallGroup, mepCeilingGroup);
     const lights3000kGroup = new THREE.Group();
     const lightFixturesGroup = new THREE.Group();      // All physical light fixtures: linear pendants + ceiling spots + reception chandelier
     const receptionChandelierGroup = new THREE.Group();
@@ -1470,7 +1480,7 @@
     scene.add(
       wallGroup, glassGroup, curtainGroup, doorGroup, detailGroup,
       furnitureGroup, dimensionGroup, wallDesignGroup, receptionWallGroup,
-      electricalGroup, lights3000kGroup, lightFixturesGroup, recChandelierLightGroup
+      electricalGroup, mepGroup, lights3000kGroup, lightFixturesGroup, recChandelierLightGroup
     );
 
     let doorPivots = [];
@@ -4783,21 +4793,21 @@
     const eDataDot  = new THREE.MeshBasicMaterial({ color: 0x0ea5e9 }); // Cyan RJ45 data indicator
     const eLightGlow = new THREE.MeshBasicMaterial({ color: 0xffe4b5 }); // Warm 3000K linear LED glow
 
-    // 1. BOQ 3.c — 22 RECESSED FLOOR BOXES (Power + IT/Data RJ45)
+    // 1. BOQ 3.c — 28 RECESSED FLOOR BOXES (Twin Power + Dual RJ45 Data across every desk island, executive cabin & lounge pod!)
     function addFloorBox(x, z) {
       const fb = new THREE.Group();
       fb.position.set(x, 0.008, z);
-      // Brushed stainless steel flush floor box plate (240mm x 240mm)
+      // Brushed stainless steel flush floor box plate (240mm x 240mm) with beveled cable-exit flap
       const plate = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 0.24), eSteelMat);
       fb.add(plate);
-      const inner = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.014, 0.18), fBlackMetal);
+      const inner = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.014, 0.185), fBlackMetal);
       fb.add(inner);
       // Twin power (amber) + dual IT/data (cyan) port indicators
-      const pwr = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.016, 0.04), ePowerDot);
-      pwr.position.set(-0.04, 0.001, 0);
+      const pwr = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.016, 0.044), ePowerDot);
+      pwr.position.set(-0.042, 0.001, 0);
       fb.add(pwr);
-      const dat = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.016, 0.04), eDataDot);
-      dat.position.set(0.04, 0.001, 0);
+      const dat = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.016, 0.044), eDataDot);
+      dat.position.set(0.042, 0.001, 0);
       fb.add(dat);
       electricalGroup.add(fb);
     }
@@ -4808,62 +4818,161 @@
       [0.38, -6.69], [1.58, -6.69], [2.78, -6.69],
       [0.36, -3.69], [1.56, -3.69], [2.76, -3.69],
       [0.36, -0.69], [1.56, -0.69], [2.76, -0.69],
-      // West Assistant Managers' 2 rows (2 floor boxes)
-      [-2.22, -9.69], [-2.22, -4.65],
-      // Conference / Meeting Room rotated table (2 floor boxes)
+      // West Assistant Managers' 2 rows (2 floor boxes per 3-desk row = 4)
+      [-2.22, -10.30], [-2.22, -9.05], [-2.22, -5.25], [-2.22, -4.05],
+      // Conference / Meeting Room 2.80m table (2 floor boxes)
       [1.95, 8.20], [1.95, 9.50],
-      // Director's Cabin (2 shared floor boxes serving the 4 director desks)
-      [3.42, 3.22], [3.40, 5.38],
+      // Director's Cabin (4 dedicated under-desk floor boxes — 1 per executive desk!)
+      [2.45, 3.22], [4.35, 3.22], [2.45, 5.38], [4.25, 5.38],
       // Manager Rooms 1 & 2 (2 floor boxes)
       [6.15, -4.55], [5.85, -1.95],
-      // Reception Desk + Playing Area (2 floor boxes) -> Total = 22 Floor Boxes!
-      [-2.56, 3.36], [5.45, 0.65],
+      // Reception Desk + Client Lounge Consultation Pods + Sports Area (4 floor boxes) -> Total = 28 Floor Boxes!
+      [-2.56, 3.36], [-5.25, 5.15], [-3.85, 5.80], [5.45, 0.65]
     ];
     for (const [fx, fz] of floorBoxCoords) {
       addFloorBox(fx, fz);
     }
 
-    // 2. BOQ 3.d — WALL DOUBLE POWER SOCKETS (13A Twin Outlets) & LIGHT SWITCHES
-    function addWallSocket(x, y, z, rotY, isSwitch = false) {
+    // 2. COMPLETE WALL POWER SOCKETS (UK/UAE 13A Twin BS-1363 + Optional RJ45 Data) & MULTI-GANG LIGHT SWITCHES
+    const eRedSwitchMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+    function addWallSocket(x, y, z, rotY, isSwitch = false, extra = 0) {
+      // For switches: extra = gang count (1, 2, or 3). For sockets: extra = true/1 adds twin RJ45 Data module!
       const sg = new THREE.Group();
       sg.position.set(x, y, z);
       sg.rotation.y = rotY;
-      const pw = isSwitch ? 0.086 : 0.146; // 86mm single switch / 146mm UK double socket
+      const gang = isSwitch ? Math.max(1, Math.min(3, extra || 1)) : 0;
+      const withData = !isSwitch && !!extra;
+      const pw = isSwitch ? (gang >= 3 ? 0.146 : 0.086) : (withData ? 0.228 : 0.146);
       const ph = 0.086;
+
+      // Subtle dark recessed wall back-shadow collar + crisp satin-white beveled faceplate
+      const back = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.008, ph + 0.008, 0.006), fBlackMetal);
+      back.position.z = 0.003;
+      sg.add(back);
       const plate = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, 0.014), ePlateMat);
+      plate.position.z = 0.008;
       sg.add(plate);
+
       if (isSwitch) {
-        const rocker = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.036, 0.020), eSteelMat);
-        sg.add(rocker);
+        const span = gang === 1 ? [0] : (gang === 2 ? [-0.018, 0.018] : [-0.042, 0, 0.042]);
+        for (const rx of span) {
+          const rocker = new THREE.Mesh(new THREE.BoxGeometry(0.019, 0.038, 0.010), eSteelMat);
+          rocker.position.set(rx, 0, 0.016);
+          rocker.rotation.x = -0.14;
+          sg.add(rocker);
+          // Tiny warm/amber locator dot above each rocker
+          const ind = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.004, 0.004), ePowerDot);
+          ind.position.set(rx, 0.026, 0.016);
+          sg.add(ind);
+        }
       } else {
-        // Twin power outlet indicators + neon indicator
+        // Twin UK/UAE 13A 3-pin outlets (offset left if paired with RJ45 Data module)
+        const baseOffX = withData ? -0.042 : 0;
         for (const sx of [-0.036, 0.036]) {
-          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 0.018), fBlackMetal);
-          pin.position.set(sx, -0.008, 0);
-          sg.add(pin);
-          const led = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.008, 0.019), ePowerDot);
-          led.position.set(sx, 0.024, 0);
-          sg.add(led);
+          // Earth pin (top vertical slot) + Live/Neutral slots (bottom horizontal pair)
+          const earth = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.011, 0.005), fBlackMetal);
+          earth.position.set(baseOffX + sx, 0.005, 0.016);
+          sg.add(earth);
+          for (const px of [-0.011, 0.011]) {
+            const slot = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.006, 0.005), fBlackMetal);
+            slot.position.set(baseOffX + sx + px, -0.013, 0.016);
+            sg.add(slot);
+          }
+          // Individual outlet red neon switch rocker
+          const sw = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.016, 0.007), eRedSwitchMat);
+          sw.position.set(baseOffX + sx + (sx < 0 ? -0.022 : 0.022), 0.006, 0.016);
+          sg.add(sw);
+        }
+        if (withData) {
+          // Paired Dual RJ45 Data / Network faceplate on right side
+          const dataFrame = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.068, 0.005), eSteelMat);
+          dataFrame.position.set(0.072, 0, 0.015);
+          sg.add(dataFrame);
+          for (const dx of [0.058, 0.086]) {
+            const jack = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.018, 0.007), eDataDot);
+            jack.position.set(dx, -0.004, 0.017);
+            sg.add(jack);
+          }
         }
       }
       electricalGroup.add(sg);
     }
 
-    // Double wall power sockets (Pantry North & South tables, Reception Lounge, Meeting Room, Director Cabin, Playing Area, Server Room)
-    addWallSocket(-2.75, 1.08, -1.14, 0, false);        // Pantry North wall table power socket (180mm above 900mm table)
-    addWallSocket(-2.75, 1.08,  2.00, Math.PI, false);  // Pantry South wall table power socket (180mm above 900mm table)
-    addWallSocket(-5.40, 0.45,  2.14, 0, false);        // Reception / Lounge North wall socket
-    addWallSocket(-0.56, 1.02,  7.90, 1.0366, false);   // Meeting Room TV power + data socket (West angled wall)
-    addWallSocket( 5.45, 0.45,  1.92, Math.PI, false);  // Playing Area South wall socket
-    addWallSocket(-3.25, 0.45, -1.36, Math.PI, false);  // Server Room power socket
-    addWallSocket( 1.30, 0.45,  2.65, Math.PI / 2, false); // Director Cabin West wall socket
+    // --- A) APPROPRIATELY PLACED WALL POWER & DATA SOCKETS IN EVERY ROOM (0mm flush proud of Jotun & acoustic finishes!) ---
+    // 1. Reception & Client Lounge (Jotun North face z=2.175, West face x=-6.489)
+    addWallSocket(-5.40, 0.45,  2.176, 0, false, false);        // Reception North wall West
+    addWallSocket(-3.65, 0.45,  2.176, 0, false, true);         // Reception North wall Center (Power + Data)
+    addWallSocket(-2.15, 0.45,  2.176, 0, false, false);        // Reception North wall East
+    addWallSocket(-6.488, 0.45, 4.45, Math.PI / 2, false, false); // West wall beside Entrance Lounge
+    addWallSocket(-6.488, 0.45, 5.75, Math.PI / 2, false, false); // West wall SW Lounge
+    addWallSocket(-4.646, 0.45, 7.277, 2.6309, false, false);   // SW angled World Map wall (left of sofa)
+    addWallSocket(-2.624, 0.45, 8.410, 2.6309, false, false);   // SW angled World Map wall (right of sofa)
+    addWallSocket(-1.468, 0.45, 3.36, -Math.PI / 2, false, true); // Behind Reception desk knee-space (Power + Data)
 
-    // Wall light switches at 1.20m height beside room doorways
-    addWallSocket(-6.45, 1.20,  2.55, Math.PI / 2, true); // Main Entrance light switch
-    addWallSocket(-1.45, 1.20,  1.20, -Math.PI / 2, true); // Pantry light switch
-    addWallSocket( 1.30, 1.20,  6.08, Math.PI / 2, true); // Director Room light switch
-    addWallSocket( 1.30, 1.20,  6.74, 0, true);           // Meeting Room light switch
-    addWallSocket(-2.65, 1.20, -2.70, 0, true);           // Server Room light switch
+    // 2. Meeting Room (TV power/HDMI + acoustic North wall + SW exterior wall)
+    addWallSocket(-0.545, 1.05, 7.91, 1.0366, false, true);     // Meeting Room 65" TV Power + Data/HDMI
+    addWallSocket(-0.545, 0.45, 7.91, 1.0366, false, false);    // Meeting Room lower West wall socket
+    addWallSocket( 2.15, 0.45,  6.692, 0, false, true);         // Meeting North acoustic wall West
+    addWallSocket( 3.85, 0.45,  6.692, 0, false, false);        // Meeting North acoustic wall East
+    addWallSocket(-0.296, 0.45, 9.718, 2.6309, false, false);   // Meeting SW angled wall
+
+    // 3. Director Room (4 executive workstations perimeter power + data; West Jotun face x=1.300)
+    addWallSocket( 1.301, 0.45, 2.65, Math.PI / 2, false, true); // Director West wall North
+    addWallSocket( 1.301, 0.45, 4.35, Math.PI / 2, false, true); // Director West wall South
+    addWallSocket( 2.40,  0.45, 2.082, 0, false, true);          // Director North wall West
+    addWallSocket( 4.35,  0.45, 2.082, 0, false, true);          // Director North wall East
+    addWallSocket( 2.40,  0.45, 6.512, Math.PI, false, true);    // Director South wall West
+    addWallSocket( 4.15,  0.45, 6.512, Math.PI, false, true);    // Director South wall East
+
+    // 4. Open Workspace (full West limewash wall every ~2m + Corridor + South exterior wall)
+    for (const wz of [-10.55, -8.55, -6.55, -4.55, -3.15]) {
+      addWallSocket(-4.038, 0.45, wz, Math.PI / 2, false, wz === -6.55 || wz === -10.55);
+    }
+    addWallSocket(-1.312, 0.45, 1.60, Math.PI / 2, false, false); // Corridor cleaning/printer socket
+    addWallSocket(-1.312, 0.45, 3.30, Math.PI / 2, false, false); // Main Corridor power socket
+    addWallSocket( 3.80,  0.45, 1.935, Math.PI, false, false);    // Open Workspace South wall (clear of cabinet)
+
+    // 5. Manager Room 1, Manager Room 2 & Sports Room (Jotun faces: M2 South z=-0.729, Sports North z=-0.590, Sports South z=1.923)
+    addWallSocket( 5.20, 0.45, -3.420, Math.PI, false, true);   // Manager 1 South acoustic wall West
+    addWallSocket( 6.80, 0.45, -3.420, Math.PI, false, true);   // Manager 1 South acoustic wall East
+    addWallSocket( 5.10, 0.45, -3.228, 0, false, true);         // Manager 2 North olive wall West
+    addWallSocket( 6.65, 0.45, -3.228, 0, false, false);        // Manager 2 North olive wall East
+    addWallSocket( 5.85, 0.45, -0.730, Math.PI, false, true);   // Manager 2 South wall
+    addWallSocket( 5.55, 0.45, -0.589, 0, false, false);        // Sports Room North wall
+    addWallSocket( 4.95, 0.45,  1.922, Math.PI, false, false);  // Sports Room South wall West
+    addWallSocket( 6.05, 0.45,  1.922, Math.PI, false, true);   // Sports Room South wall East (TV/console)
+
+    // 6. Pantry (Countertop 1.08m appliance sockets + under-counter 0.45m sockets)
+    addWallSocket(-3.35, 1.08, -1.187, 0, false, false);        // Pantry North counter West (kettle/coffee)
+    addWallSocket(-2.15, 1.08, -1.187, 0, false, false);        // Pantry North counter East
+    addWallSocket(-3.65, 0.45, -1.187, 0, false, false);        // Pantry North under-counter (fridge/dispenser)
+    addWallSocket(-3.35, 1.08,  2.047, Math.PI, false, false);  // Pantry South counter West
+    addWallSocket(-2.15, 1.08,  2.047, Math.PI, false, false);  // Pantry South counter East
+    addWallSocket(-2.75, 0.45,  2.047, Math.PI, false, false);  // Pantry South under-counter
+    addWallSocket(-4.065, 1.08, 0.43, Math.PI / 2, false, false); // Pantry West wall (microwave)
+
+    // 7. Toilet Vestibule, Server Room (UPS power) & Phone Booth
+    addWallSocket(-4.85,  1.15,  0.013, 0, false, false);       // Sink Vestibule hand-dryer / shaver socket
+    addWallSocket(-3.25,  0.45, -1.304, Math.PI, false, true);  // Server Room South UPS power + data
+    addWallSocket(-3.20,  0.45, -2.749, 0, false, true);        // Server Room North UPS socket
+    addWallSocket(-2.428, 0.45, -2.25, -Math.PI / 2, false, true); // Server Room East wall rack UPS socket
+    addWallSocket(-2.312, 0.92, -1.98, Math.PI / 2, false, true);  // Phone Booth desk-level Power + Data
+
+    // --- B) ALL ROOM LIGHT SWITCH POSITIONS (1.20m Ergonomic Height Beside Every Doorway!) ---
+    addWallSocket(-6.488, 1.20,  2.48,  Math.PI / 2, true, 3);  // Main Entrance / Reception 3-gang Master Switch
+    addWallSocket(-1.72,  1.20,  2.176, 0,           true, 2);  // Reception Desk 2-gang Chandelier/Logo Switch
+    addWallSocket(-1.312, 1.20,  4.18,  Math.PI / 2, true, 3);  // Open Workspace 3-gang Master Switch (at double-swing glass door)
+    addWallSocket(-4.038, 1.20, -2.98,  Math.PI / 2, true, 2);  // Open Workspace West 2-gang Secondary Switch
+    addWallSocket( 1.301, 1.20,  6.12,  Math.PI / 2, true, 2);  // Director Room 2-gang Switch
+    addWallSocket( 1.38,  1.20,  6.692, 0,           true, 2);  // Meeting Room 2-gang Switch
+    addWallSocket( 4.46,  1.20, -3.420, Math.PI,     true, 2);  // Manager Room 1 2-gang Switch
+    addWallSocket( 4.46,  1.20, -0.730, Math.PI,     true, 2);  // Manager Room 2 2-gang Switch
+    addWallSocket( 4.46,  1.20, -0.589, 0,           true, 2);  // Sports Room 2-gang Switch
+    addWallSocket(-1.429, 1.20,  1.24, -Math.PI / 2, true, 2);  // Pantry 2-gang Switch
+    addWallSocket(-4.181, 1.20,  1.48, -Math.PI / 2, true, 2);  // Toilet Vestibule 2-gang Switch
+    addWallSocket(-6.264, 1.20,  1.28,  Math.PI / 2, true, 1);  // Toilet Stall 1-gang Switch
+    addWallSocket(-2.72,  1.20, -2.749, 0,           true, 1);  // Server Room 1-gang Switch
+    addWallSocket(-1.60,  1.20, -2.749, 0,           true, 1);  // Phone Booth 1-gang Switch
 
     // Main Electrical Distribution Board (DB) + IT Patch Cabinet on Server Room West wall (BOQ 4.a)
     const dbBox = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.65, 0.48), eSteelMat);
@@ -4872,6 +4981,337 @@
     const dbLed = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.04, 0.08), fLedGreen);
     dbLed.position.set(-3.90, 1.80, -2.25);
     electricalGroup.add(dbLed);
+
+    // =========================================================================
+    // HEIGHT-SYNCED MEP SYSTEM: FIREFIGHTING, FIRE ALARM & HVAC VENTS
+    // (Fully Visible in Both 3D/Top View & Standing Inside Eye-Level Walkthrough!)
+    // =========================================================================
+    const mepWhiteMat     = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.42, metalness: 0.10 });
+    const mepDarkPlenum   = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.92, metalness: 0.05 });
+    const mepChromeMat    = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.18, metalness: 0.92 });
+    const mepBrassMat     = new THREE.MeshStandardMaterial({ color: 0xd4a44a, roughness: 0.28, metalness: 0.88 });
+    const mepFireRedMat   = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.22 });
+    const mepRedGlowMat   = new THREE.MeshBasicMaterial({ color: 0xff3b30 });
+    const mepLcdCyanMat   = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+    // Procedural Crisp Illuminated Emerald-Green LED "EXIT" Sign Texture (visible in Walkthrough & 3D!)
+    function createExitSignTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 192;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#059669';
+      ctx.fillRect(0, 0, 512, 192);
+      ctx.strokeStyle = '#a7f3d0';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(10, 10, 492, 172);
+      // White running-man / doorway icon on left
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(36, 36, 72, 120);
+      ctx.fillStyle = '#059669';
+      ctx.beginPath(); ctx.arc(72, 62, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(62, 78, 22, 34);
+      ctx.fillRect(52, 110, 14, 34);
+      ctx.fillRect(78, 110, 14, 34);
+      // Bold crisp "EXIT" typography
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 106px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('EXIT', 300, 102);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    const exitSignFaceMat = new THREE.MeshBasicMaterial({ map: createExitSignTexture() });
+
+    function buildMEP(ceilingH) {
+      mepWallGroup.clear();
+      mepCeilingGroup.clear();
+
+      // 1) HVAC LINEAR SLOT CEILING DIFFUSERS (Sleek double-slot architectural AC vents flush in ceiling!)
+      function addLinearHvacDiffuser(x, z, len, rotY = 0) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.008, z);
+        g.rotation.y = rotY;
+        const bezel = new THREE.Mesh(new THREE.BoxGeometry(len + 0.05, 0.014, 0.145), mepWhiteMat);
+        g.add(bezel);
+        const cavity = new THREE.Mesh(new THREE.BoxGeometry(len, 0.018, 0.095), mepDarkPlenum);
+        cavity.position.y = -0.003;
+        g.add(cavity);
+        // 3 slim matte-black center airfoil vanes dividing the dual air slots
+        for (const vz of [-0.022, 0, 0.022]) {
+          const vane = new THREE.Mesh(new THREE.BoxGeometry(len - 0.01, 0.020, 0.008), fBlackMetal);
+          vane.position.set(0, -0.004, vz);
+          g.add(vane);
+        }
+        mepCeilingGroup.add(g);
+      }
+
+      // 2) HVAC 600×600mm 4-WAY SQUARE LOUVER CEILING DIFFUSERS (Enclosed rooms & server cooling!)
+      function addSquareHvacDiffuser(x, z, size = 0.56) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.008, z);
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(size, 0.016, size), mepWhiteMat);
+        g.add(outer);
+        const plenum = new THREE.Mesh(new THREE.BoxGeometry(size * 0.78, 0.020, size * 0.78), mepDarkPlenum);
+        plenum.position.y = -0.003;
+        g.add(plenum);
+        // 3 stepped concentric 4-way louver blades
+        for (const frac of [0.64, 0.44, 0.22]) {
+          const ring = new THREE.Mesh(new THREE.BoxGeometry(size * frac, 0.024, size * frac), mepWhiteMat);
+          ring.position.y = -0.005;
+          g.add(ring);
+          if (frac > 0.25) {
+            const gap = new THREE.Mesh(new THREE.BoxGeometry(size * (frac - 0.08), 0.026, size * (frac - 0.08)), mepDarkPlenum);
+            gap.position.y = -0.005;
+            g.add(gap);
+          }
+        }
+        mepCeilingGroup.add(g);
+      }
+
+      // 3) COMPACT ROUND EXHAUST DIFFUSER (Toilet, Vestibule & Phone Booth)
+      function addRoundExhaustVent(x, z, rad = 0.12) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.008, z);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, 0.014, 20), mepWhiteMat));
+        const dark = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.78, rad * 0.78, 0.018, 20), mepDarkPlenum);
+        dark.position.y = -0.003;
+        g.add(dark);
+        const cone = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.52, rad * 0.42, 0.026, 20), mepWhiteMat);
+        cone.position.y = -0.009;
+        g.add(cone);
+        mepCeilingGroup.add(g);
+      }
+
+      // 4) WALL-MOUNTED DIGITAL HVAC AC THERMOSTATS (y = 1.44m, crisp cyan backlit 22.5°C LCD!)
+      function addHvacThermostat(x, y, z, rotY) {
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        g.rotation.y = rotY;
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.088, 0.020), mepWhiteMat);
+        body.position.z = 0.010;
+        g.add(body);
+        const lcd = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.036, 0.004), mepLcdCyanMat);
+        lcd.position.set(0, 0.012, 0.021);
+        g.add(lcd);
+        for (const bx of [-0.018, 0, 0.018]) {
+          const btn = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.008, 0.005), eSteelMat);
+          btn.position.set(bx, -0.024, 0.021);
+          g.add(btn);
+        }
+        mepWallGroup.add(g);
+      }
+
+      // 5) FIREFIGHTING RECESSED PENDENT CEILING SPRINKLER (Chrome escutcheon + yoke + red glass bulb + deflector!)
+      function addFireSprinkler(x, z, isFm200 = false) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.006, z);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.010, 16), isFm200 ? mepBrassMat : mepChromeMat));
+        const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.038, 12), isFm200 ? mepBrassMat : mepChromeMat);
+        shank.position.y = -0.022;
+        g.add(shank);
+        if (!isFm200) {
+          const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.018, 8), mepRedGlowMat);
+          bulb.position.y = -0.042;
+          g.add(bulb);
+          const defl = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.004, 14), mepChromeMat);
+          defl.position.y = -0.052;
+          g.add(defl);
+        } else {
+          const head = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.018, 0.026, 12), mepBrassMat);
+          head.position.y = -0.046;
+          g.add(head);
+        }
+        mepCeilingGroup.add(g);
+      }
+
+      // 6) FIRE ALARM OPTICAL CEILING SMOKE DETECTOR (White stepped housing + red status LED!)
+      function addSmokeDetector(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.010, z);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.056, 0.018, 20), mepWhiteMat));
+        const vent = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.014, 18), mepDarkPlenum);
+        vent.position.y = -0.014;
+        g.add(vent);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.016, 18), mepWhiteMat);
+        cap.position.y = -0.025;
+        g.add(cap);
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.007, 8, 8), mepRedGlowMat);
+        led.position.set(0.028, -0.028, 0);
+        g.add(led);
+        mepCeilingGroup.add(g);
+      }
+
+      // 7) WALL FIRE ALARM BREAK-GLASS MANUAL CALL POINT (1.40m) + STROBE/SOUNDER BEACON (2.24m)
+      function addFireAlarmWallStation(x, z, rotY) {
+        const mcp = new THREE.Group();
+        mcp.position.set(x, 1.40, z);
+        mcp.rotation.y = rotY;
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.092, 0.042), mepFireRedMat);
+        box.position.z = 0.021;
+        box.castShadow = true;
+        mcp.add(box);
+        const glassWin = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.048, 0.006), ePlateMat);
+        glassWin.position.set(0, -0.004, 0.043);
+        mcp.add(glassWin);
+        const dot = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.016, 0.007), fBlackMetal);
+        dot.position.set(0, -0.004, 0.045);
+        mcp.add(dot);
+        mepWallGroup.add(mcp);
+
+        const sbY = Math.min(2.24, ceilingH - 0.18);
+        const sb = new THREE.Group();
+        sb.position.set(x, sbY, z);
+        sb.rotation.y = rotY;
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.055, 0.036, 18), mepFireRedMat);
+        base.rotation.x = Math.PI / 2;
+        base.position.z = 0.018;
+        sb.add(base);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 12), mepRedGlowMat);
+        dome.position.z = 0.038;
+        sb.add(dome);
+        mepWallGroup.add(sb);
+      }
+
+      // 8) ILLUMINATED GREEN LED "EXIT" SIGN (mounted above primary exit doorways!)
+      function addExitSign(x, y, z, rotY) {
+        const g = new THREE.Group();
+        g.position.set(x, Math.min(y, ceilingH - 0.14), z);
+        g.rotation.y = rotY;
+        const housing = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.038), mepWhiteMat);
+        g.add(housing);
+        const frontFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.122), exitSignFaceMat);
+        frontFace.position.z = 0.020;
+        g.add(frontFace);
+        const backFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.122), exitSignFaceMat);
+        backFace.rotation.y = Math.PI;
+        backFace.position.z = -0.020;
+        g.add(backFace);
+        mepWallGroup.add(g);
+      }
+
+      // 9) WALL-MOUNTED RED 6kg FIRE EXTINGUISHER + SAFETY SIGN
+      function addFireExtinguisher(x, z, rotY) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = rotY;
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.44, 18), mepFireRedMat);
+        cyl.position.set(0, 0.86, 0.095);
+        cyl.castShadow = true;
+        g.add(cyl);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mepFireRedMat);
+        dome.position.set(0, 1.08, 0.095);
+        g.add(dome);
+        const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.065, 10), fBlackMetal);
+        valve.position.set(0, 1.16, 0.095);
+        g.add(valve);
+        const lever = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.012, 0.095), fBlackMetal);
+        lever.position.set(0, 1.19, 0.125);
+        lever.rotation.x = -0.22;
+        g.add(lever);
+        const hose = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.36, 8), fBlackMetal);
+        hose.position.set(0.068, 0.96, 0.115);
+        hose.rotation.z = -0.14;
+        g.add(hose);
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0765, 0.0765, 0.09, 18), ePlateMat);
+        band.position.set(0, 0.92, 0.095);
+        g.add(band);
+        const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.008), mepFireRedMat);
+        plaque.position.set(0, 1.44, 0.006);
+        g.add(plaque);
+        const pInner = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.12, 0.010), ePlateMat);
+        pInner.position.set(0, 1.44, 0.007);
+        g.add(pInner);
+        mepWallGroup.add(g);
+      }
+
+      // --- PLACE HVAC DIFFUSERS ACROSS EVERY ROOM & ZONE ---
+      // Linear Architectural Slot Diffusers (Open Workspace, Director, Meeting, Reception)
+      addLinearHvacDiffuser( 1.58, -10.85, 2.20, 0);
+      addLinearHvacDiffuser( 1.58,  -8.18, 2.00, 0);
+      addLinearHvacDiffuser( 1.58,  -5.18, 2.00, 0);
+      addLinearHvacDiffuser( 1.58,  -2.18, 2.00, 0);
+      addLinearHvacDiffuser(-2.22,  -7.18, 1.80, Math.PI / 2);
+      addLinearHvacDiffuser( 3.40,   2.55, 2.00, 0); // Director North slot vent
+      addLinearHvacDiffuser( 3.40,   6.00, 1.80, 0); // Director South slot vent
+      addLinearHvacDiffuser( 2.25,   7.35, 1.80, 0); // Meeting Room North slot vent
+      addLinearHvacDiffuser( 2.05,  10.05, 1.60, 0); // Meeting Room South slot vent
+      addLinearHvacDiffuser(-4.15,   3.05, 1.80, 0); // Reception Entry slot vent
+      addLinearHvacDiffuser(-3.45,   6.55, 1.80, 0.51); // Client Lounge slot vent
+
+      // 600×600mm 4-Way Square Ceiling Diffusers (Enclosed Rooms)
+      addSquareHvacDiffuser( 6.05, -4.72, 0.54); // Manager Room 1
+      addSquareHvacDiffuser( 5.78, -1.98, 0.54); // Manager Room 2
+      addSquareHvacDiffuser( 5.45,  0.66, 0.52); // Sports Room
+      addSquareHvacDiffuser(-2.75,  0.43, 0.52); // Pantry Supply/Return
+      addSquareHvacDiffuser(-3.25, -2.04, 0.48); // Server Room 24/7 Precision Cooling
+      addSquareHvacDiffuser(-0.15,  4.20, 0.46); // Main Corridor
+
+      // Round Exhaust Vents (Wet & Compact Zones)
+      addRoundExhaustVent(-7.10,  1.00, 0.13);   // Toilet Exhaust
+      addRoundExhaustVent(-5.25,  1.00, 0.12);   // Sink Vestibule Exhaust
+      addRoundExhaustVent(-1.82, -2.04, 0.11);   // Phone Booth Fresh-Air Exhaust
+
+      // Wall-Mounted Digital AC Thermostats (y = 1.44m right above zone switches, 0mm proud of Jotun!)
+      addHvacThermostat(-6.488, 1.44,  2.48,  Math.PI / 2); // Reception HVAC Thermostat
+      addHvacThermostat(-1.312, 1.44,  4.18,  Math.PI / 2); // Open Workspace Master Thermostat
+      addHvacThermostat( 1.301, 1.44,  6.12,  Math.PI / 2); // Director Room Thermostat
+      addHvacThermostat( 1.38,  1.44,  6.692, 0);           // Meeting Room Thermostat
+      addHvacThermostat( 4.46,  1.44, -3.420, Math.PI);     // Manager Room 1 Thermostat
+      addHvacThermostat( 4.46,  1.44, -0.730, Math.PI);     // Manager Room 2 Thermostat
+      addHvacThermostat( 4.46,  1.44, -0.589, 0);           // Sports Room Thermostat
+      addHvacThermostat(-1.429, 1.44,  1.24, -Math.PI / 2); // Pantry Thermostat
+
+      // --- PLACE FIREFIGHTING SPRINKLERS & FM-200 NOZZLE ACROSS ALL CEILINGS ---
+      const sprinklerCoords = [
+        [-1.05, -9.69], [2.45, -9.69],
+        [-1.05, -5.20], [2.45, -5.20],
+        [-1.05, -0.80], [2.45, -0.80],
+        [-4.55,  3.55], [-3.40,  6.00],
+        [ 1.35,  8.15], [ 2.75,  9.35],
+        [ 2.55,  4.30], [ 4.55,  4.30],
+        [ 5.95, -4.15], [ 5.78, -2.55], [ 5.45,  0.15],
+        [-2.75, -0.25], [-0.15,  3.35], [-0.15,  5.85], [-5.25,  1.00]
+      ];
+      for (const [sx, sz] of sprinklerCoords) addFireSprinkler(sx, sz, false);
+      addFireSprinkler(-3.00, -1.80, true); // Server Room Dedicated FM-200 Clean-Agent Nozzle
+
+      // --- PLACE OPTICAL FIRE ALARM SMOKE DETECTORS IN EVERY ROOM ---
+      const smokeCoords = [
+        [ 0.45, -9.20], [ 0.45, -5.10], [ 0.45, -1.10], [-2.55, -7.20],
+        [-3.65,  3.45], [-3.95,  5.85],
+        [ 1.95,  8.80], [ 3.45,  4.30], [ 6.05, -5.25], [ 5.78, -1.45], [ 5.45,  1.15],
+        [-2.75,  1.10], [-3.50, -2.25], [-1.82, -1.80], [-0.15,  4.75], [-5.80,  1.00]
+      ];
+      for (const [dx, dz] of smokeCoords) addSmokeDetector(dx, dz);
+
+      // --- PLACE FIRE ALARM CALL POINTS, STROBE SOUNDERS, EXIT SIGNS, EXTINGUISHERS & FACP ---
+      addFireAlarmWallStation(-6.488,  2.32,  Math.PI / 2); // Main Entrance Exit Call Point + Strobe
+      addFireAlarmWallStation(-1.312,  3.92,  Math.PI / 2); // Open Workspace Exit Call Point + Strobe
+      addFireAlarmWallStation( 1.172,  4.72, -Math.PI / 2); // Main Corridor / Director Call Point + Strobe
+      addFireAlarmWallStation(-1.429,  1.52, -Math.PI / 2); // Pantry Exit Call Point + Strobe
+
+      // Illuminated Green LED EXIT Signs above main exits
+      addExitSign(-6.45, 2.34, 3.26, Math.PI / 2);  // Above Main Entrance Door (facing into Reception)
+      addExitSign( 0.37, 2.34, 4.49, Math.PI);      // Above Open Workspace Double-Swing Glass Door
+
+      // Wall-Mounted Red Fire Extinguishers (ABC Dry Powder & Server Room CO2)
+      addFireExtinguisher(-5.95,  2.176, 0);          // Reception North wall beside Main Entrance
+      addFireExtinguisher(-1.312, 1.85,  Math.PI / 2); // Main Corridor near Pantry & Workspace
+      addFireExtinguisher(-3.72, -2.865, Math.PI);    // Outside Server Room (CO2 Extinguisher)
+
+      // Red Fire Alarm Control Panel (FACP) in Server Room next to Electrical DB
+      const facp = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.50, 0.38), mepFireRedMat);
+      facp.position.set(-3.99, 1.62, -1.66);
+      mepWallGroup.add(facp);
+      const facpLcd = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.08, 0.16), mepLcdCyanMat);
+      facpLcd.position.set(-3.93, 1.72, -1.66);
+      mepWallGroup.add(facpLcd);
+      const facpLed = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.025, 0.025), fLedGreen);
+      facpLed.position.set(-3.93, 1.56, -1.58);
+      mepWallGroup.add(facpLed);
+    }
 
     // =========================================================================
     // HEIGHT-SYNCED 3000K LIGHTING SYSTEM:
@@ -5063,17 +5503,20 @@
       addInteriorShadowSpot( 1.95, ceilingH - 0.10, 8.80, 8.2, 8.5, 66, 0.85); // Meeting Room
       addInteriorShadowSpot(-3.75, ceilingH - 0.10, 5.45, 8.8, 9.5, 70, 0.86); // Reception & Client Lounge
 
-      // --- B) 7cm (Ø70mm) RECESSED 3000K CEILING SPOTLIGHTS (4 per room in 2x2 grid, ZERO in linear-lit zones!) ---
+      // --- B) 7cm (Ø70mm) RECESSED CEILING SPOTLIGHTS (Crisp architectural bezel + bright glowing diffuser clearly visible in Walkthrough!) ---
       function add7cmSpotFixture(x, z) {
-        // Exact 7cm (0.070m diameter -> 0.035m outer radius!) recessed bezel flush at ceilingH
-        const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.012, 16), fSpotTrimMat);
-        trim.position.set(x, ceilingH - 0.006, z);
+        // Exact 7cm recessed ceiling downlight with crisp bevel bezel flush at ceilingH
+        const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.014, 18), fSpotTrimMat);
+        trim.position.set(x, ceilingH - 0.007, z);
         ceilingSpotGroup.add(trim);
+        const baffle = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.016, 18), fBlackMetal);
+        baffle.position.set(x, ceilingH - 0.009, z);
+        ceilingSpotGroup.add(baffle);
         const lens = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.028, 0.028, 0.015, 16),
+          new THREE.CylinderGeometry(0.031, 0.031, 0.019, 18),
           allLightsOn ? fSpot3000kOn : fSpot3000kOff
         );
-        lens.position.set(x, ceilingH - 0.009, z);
+        lens.position.set(x, ceilingH - 0.011, z);
         ceilingSpotGroup.add(lens);
         dynamicSpotLenses.push(lens);
       }
@@ -5103,19 +5546,23 @@
       addRoom4Spots(5.45, 0.66, 0.72, 0.62, 3.2, 5.5);
       // 5. Pantry: 4 x 7cm spotlights in 2x2 grid
       addRoom4Spots(-2.75, 0.43, 0.75, 0.82, 3.5, 5.6);
-      // 6. Reception & Client Lounge: 4 x 7cm spotlights over lounge & customer pods (plus Reception desk chandelier!)
+      // 6. Reception & Client Lounge: 4 x 7cm spotlights over lounge & customer pods + Main Entrance spot (plus Reception chandelier!)
       addRoom4Spots(-3.95, 5.55, 1.05, 1.10, 2.8, 6.0);
+      add7cmSpotFixture(-5.70, 3.26); // Main Entrance Vestibule welcome downlight
       // 7. Toilet & Sink Vestibule: 4 x 7cm spotlights (2 in Toilet stall + 2 in Sink Vestibule)
       add7cmSpotFixture(-7.10, 0.55); add7cmSpotFixture(-7.10, 1.45);
       add7cmSpotFixture(-5.25, 0.55); add7cmSpotFixture(-5.25, 1.45);
       const ptToilet = new THREE.PointLight(0xffd79a, 2.4, 5.2, 1.9);
       ptToilet.position.set(-6.10, ceilingH - 0.16, 1.00);
       lightEmittersGroup.add(ptToilet);
-      // 8. Server Room (4 x 7cm spotlights compact grid) & Small Phone Booth (1 x 7cm spotlight) & Corridor (2 x 7cm spots)
+      // 8. Server Room (4 x 7cm spots), Phone Booth (1 x 7cm spot), Main Corridor & Open Workspace Aisle Spots
       add7cmSpotFixture(-3.60, -2.35); add7cmSpotFixture(-2.85, -2.35);
       add7cmSpotFixture(-3.60, -1.70); add7cmSpotFixture(-2.85, -1.70);
       add7cmSpotFixture(-1.82, -2.04);
       add7cmSpotFixture(-0.15,  2.85); add7cmSpotFixture(-0.15,  5.55);
+      add7cmSpotFixture( 0.37,  4.05); // Inside Open Workspace double-swing glass entrance
+      add7cmSpotFixture(-0.78, -2.10); add7cmSpotFixture(-0.78, -6.70); // Open Workspace central aisle spots
+      add7cmSpotFixture( 3.75, -5.00); add7cmSpotFixture( 3.75, -1.50); // East Executive glass corridor spots
       const ptCorr = new THREE.PointLight(0xffd79a, 2.4, 5.8, 1.9);
       ptCorr.position.set(-0.15, ceilingH - 0.16, 3.80);
       lightEmittersGroup.add(ptCorr);
@@ -5187,6 +5634,7 @@
     buildWallDesigns(currentHeight);
     buildDimensions(currentHeight);
     dimensionGroup.visible = false; // Keep all CAD dimensions OFF by default (toggle ON via top "Dims" icon!)
+    buildMEP(currentHeight);
     buildLighting(currentHeight);
     syncCeilingHeight(currentHeight);
     setAllLights3000k(true);
@@ -5301,6 +5749,7 @@
     bindIconToggle('ico-curtain',   (on) => { curtainGroup.visible = on; });
     bindIconToggle('ico-doors',     (on) => { doorGroup.visible = on; });
     bindIconToggle('ico-power',     (on) => { electricalGroup.visible = on; });
+    bindIconToggle('ico-mep',       (on) => { mepGroup.visible = on; });
     bindIconToggle('ico-screens',   (on) => { setAllWorkstationsPower(on); });
     const icoDimsBtn = bindIconToggle('ico-dims', (on) => { dimensionGroup.visible = on; });
     bindIconToggle('ico-details',   (on) => { detailGroup.visible = on; });
@@ -5320,6 +5769,7 @@
       buildFullHeightCabinets(currentHeight);
       buildWallDesigns(currentHeight);
       buildDimensions(currentHeight);
+      buildMEP(currentHeight);
       buildLighting(currentHeight);
       syncCeilingHeight(currentHeight);
       setAllLights3000k(allLightsOn);
@@ -5966,6 +6416,9 @@
       } else {
         controls.update();
       }
+
+      // Show ceiling-mounted HVAC diffusers, fire sprinklers & smoke detectors whenever viewing below ceiling (Walkthrough / interior zoom) so overhead 3D cutaway stays crystal clean!
+      mepCeilingGroup.visible = wtActive || (camera.position.y < currentHeight + 0.15);
 
       renderer.render(scene, camera);
     }
