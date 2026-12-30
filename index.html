@@ -10,7 +10,7 @@
       width: 100%;
       height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #c8d8e8;
+      background: #dce3ec;
       color: #f8fafc;
       overflow: hidden;
       overscroll-behavior: none;
@@ -714,8 +714,8 @@
     const container = document.getElementById('canvas-container');
     const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xd5e2ee);
-    scene.fog = new THREE.FogExp2(0xdce5ee, 0.0048);
+    scene.background = new THREE.Color(0xdbe3ec);
+    scene.fog = new THREE.Fog(0xdbe3ec, 65, 160);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.08, 450);
     camera.position.set(12, 16, 14);
@@ -726,79 +726,8 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.02;
     container.appendChild(renderer.domElement);
-
-    // Photorealistic Architectural PBR Studio Environment Map (PMREM) — gives crisp realistic sheen & reflections on
-    // glass partitions, exterior curtain wall, gold chandelier, brass pulls, aluminum mullions, marble & matte-black hardware!
-    {
-      const pmremGen = new THREE.PMREMGenerator(renderer);
-      const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x9fb2c5);
-      // Soft architectural studio walls & bright window/ceiling light panels for authentic interior PBR reflections
-      const envRoom = new THREE.Mesh(
-        new THREE.BoxGeometry(24, 12, 24),
-        new THREE.MeshBasicMaterial({ color: 0x7a8592, side: THREE.BackSide })
-      );
-      envScene.add(envRoom);
-      // Bright cool-daylight East & North window light banks
-      const winPanelMat = new THREE.MeshBasicMaterial({ color: 0xdfeeff });
-      const winE = new THREE.Mesh(new THREE.PlaneGeometry(18, 6), winPanelMat);
-      winE.position.set(11.8, 1.5, 0); winE.rotation.y = -Math.PI / 2; envScene.add(winE);
-      const winN = new THREE.Mesh(new THREE.PlaneGeometry(18, 6), winPanelMat);
-      winN.position.set(0, 1.5, -11.8); envScene.add(winN);
-      // Warm 3000K overhead linear ceiling light banks
-      const warmStripMat = new THREE.MeshBasicMaterial({ color: 0xffe4b8 });
-      for (const ez of [-5, 0, 5]) {
-        const s = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.8), warmStripMat);
-        s.position.set(0, 5.8, ez); s.rotation.x = Math.PI / 2; envScene.add(s);
-      }
-      scene.environment = pmremGen.fromScene(envScene, 0.045).texture;
-      pmremGen.dispose();
-    }
-
-    // Bright Dubai Architectural Daylight Sky-Dome + Subtle Distant Skyline Haze (visible realistically through glass curtain walls!)
-    {
-      const skyC = document.createElement('canvas');
-      skyC.width = 1024; skyC.height = 512;
-      const sCtx = skyC.getContext('2d');
-      const sg = sCtx.createLinearGradient(0, 0, 0, 512);
-      sg.addColorStop(0.00, '#78aad9');
-      sg.addColorStop(0.28, '#accce8');
-      sg.addColorStop(0.47, '#dde8f2');
-      sg.addColorStop(0.51, '#eae7e1');
-      sg.addColorStop(0.62, '#d5dce4');
-      sg.addColorStop(1.00, '#c2cbd6');
-      sCtx.fillStyle = sg;
-      sCtx.fillRect(0, 0, 1024, 512);
-      // Soft wispy high clouds
-      for (let i = 0; i < 22; i++) {
-        sCtx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-        sCtx.beginPath();
-        sCtx.ellipse(Math.random() * 1024, 55 + Math.random() * 145, 55 + Math.random() * 120, 8 + Math.random() * 18, 0, 0, Math.PI * 2);
-        sCtx.fill();
-      }
-      // Subtle soft distant hazy Dubai skyline towers along horizon band (y ~ 256)
-      const horizonY = 258;
-      sCtx.fillStyle = 'rgba(155, 168, 184, 0.34)';
-      for (let tx = 18; tx < 1010; tx += 22 + Math.floor(Math.random() * 28)) {
-        const bw = 8 + Math.random() * 16;
-        const bh = 14 + Math.random() * 44;
-        sCtx.fillRect(tx, horizonY - bh, bw, bh + 10);
-      }
-      // Faint distant slender Burj-like spire on East horizon
-      sCtx.fillStyle = 'rgba(145, 160, 178, 0.42)';
-      sCtx.fillRect(256, horizonY - 82, 5, 86);
-      sCtx.fillRect(258, horizonY - 104, 2, 24);
-
-      const skyTex = new THREE.CanvasTexture(skyC);
-      skyTex.colorSpace = THREE.SRGBColorSpace;
-      const skyDome = new THREE.Mesh(
-        new THREE.SphereGeometry(210, 32, 20),
-        new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
-      );
-      scene.add(skyDome);
-    }
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -1071,11 +1000,11 @@
     }
     const carpetTex = createOfficeCarpetTextures();
 
-    // --- Architectural Daylight & Soft Shadow Lighting (PMREM-balanced + mobile-adaptive shadows) ---
-    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x475569, 0.28);
+    // --- Architectural Daylight & Soft Shadow Lighting ---
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x475569, 0.44);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xfff6e5, 1.55);
+    const dirLight = new THREE.DirectionalLight(0xfff6e5, 1.65);
     dirLight.position.set(11, 32, 10);
     dirLight.target.position.set(0, 0, -1.5);
     scene.add(dirLight.target);
@@ -1093,13 +1022,13 @@
     dirLight.shadow.normalBias = 0.026;
     scene.add(dirLight);
 
-    const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.14);
+    const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.18);
     fillLight.position.set(-22, 16, -20);
     scene.add(fillLight);
 
     // --- Exterior Architectural Studio Ground ---
     const groundGeo = new THREE.PlaneGeometry(160, 160);
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0xd3dde8, roughness: 0.94 });
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.95 });
     const ground = new THREE.Mesh(groundGeo, groundMat);
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.02;
@@ -5685,10 +5614,10 @@
       allLightsOn = isOn;
       const pal = kelvinToPalette(currentKelvin);
       lightEmittersGroup.visible = isOn;
-      hemiLight.intensity = isOn ? 0.28 : 0.48;
-      fillLight.intensity = isOn ? 0.14 : 0.22;
-      dirLight.intensity  = isOn ? 1.55 : 1.35;
-      renderer.toneMappingExposure = isOn ? 1.04 : 0.90;
+      hemiLight.intensity = isOn ? 0.44 : 0.60;
+      fillLight.intensity = isOn ? 0.18 : 0.25;
+      dirLight.intensity  = isOn ? 1.65 : 1.45;
+      renderer.toneMappingExposure = isOn ? 1.12 : 0.98;
       ceilingMat.emissiveIntensity = isOn ? 0.28 : 0.05;
       if (isOn) {
         fWarmLed.color.copy(pal.ledStrip);
