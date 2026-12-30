@@ -5047,16 +5047,16 @@
         mepCeilingGroup.add(g);
       }
 
-      // 2) HVAC 600×600mm 4-WAY SQUARE LOUVER CEILING DIFFUSERS (Enclosed rooms & server cooling!)
-      function addSquareHvacDiffuser(x, z, size = 0.56) {
+      // 2) HVAC 4-WAY SQUARE SUPPLY DIFFUSER (Exact CAD SD1-300X300: 540×540mm face, 3 concentric stepped louver cones!)
+      function addSupplyDiffuserCAD(x, z, rotY = 0, size = 0.54) {
         const g = new THREE.Group();
         g.position.set(x, ceilingH - 0.008, z);
+        g.rotation.y = rotY;
         const outer = new THREE.Mesh(new THREE.BoxGeometry(size, 0.016, size), mepWhiteMat);
         g.add(outer);
         const plenum = new THREE.Mesh(new THREE.BoxGeometry(size * 0.78, 0.020, size * 0.78), mepDarkPlenum);
         plenum.position.y = -0.003;
         g.add(plenum);
-        // 3 stepped concentric 4-way louver blades
         for (const frac of [0.64, 0.44, 0.22]) {
           const ring = new THREE.Mesh(new THREE.BoxGeometry(size * frac, 0.024, size * frac), mepWhiteMat);
           ring.position.y = -0.005;
@@ -5067,6 +5067,67 @@
             g.add(gap);
           }
         }
+        mepCeilingGroup.add(g);
+      }
+
+      // 2b) HVAC SQUARE RETURN AIR EGG-CRATE / BAR DIFFUSER (Exact CAD RD: 600×600mm outer bezel + parallel linear blades!)
+      function addReturnDiffuserCAD(x, z, rotY = 0, size = 0.58) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.008, z);
+        g.rotation.y = rotY;
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(size, 0.015, size), mepWhiteMat));
+        const inner = new THREE.Mesh(new THREE.BoxGeometry(size - 0.08, 0.019, size - 0.08), mepDarkPlenum);
+        inner.position.y = -0.003;
+        g.add(inner);
+        const bladeCount = 8;
+        const innerSpan = size - 0.10;
+        for (let i = 0; i < bladeCount; i++) {
+          const bz = -innerSpan / 2 + (i + 0.5) * (innerSpan / bladeCount);
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(innerSpan, 0.021, 0.012), mepWhiteMat);
+          blade.position.set(0, -0.004, bz);
+          g.add(blade);
+        }
+        mepCeilingGroup.add(g);
+      }
+
+      // 2c) HVAC RECTANGULAR RETURN / EXHAUST GRILLE (Exact CAD RA: 300×126mm)
+      function addRectGrilleCAD(x, z, rotY = 0, w = 0.34, d = 0.16) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.008, z);
+        g.rotation.y = rotY;
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(w, 0.014, d), mepWhiteMat));
+        const cav = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.018, d - 0.04), mepDarkPlenum);
+        cav.position.y = -0.003;
+        g.add(cav);
+        for (const bz of [-0.032, 0, 0.032]) {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.020, 0.008), mepWhiteMat);
+          bar.position.set(0, -0.004, bz);
+          g.add(bar);
+        }
+        mepCeilingGroup.add(g);
+      }
+
+      // 2d) BOQ 5.b — 600×600mm GYPSUM CEILING ACCESS PANEL (Under exact CAD FCUs & chilled-water valves!)
+      function addCeilingAccessPanel(x, z, rotY = 0) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.003, z);
+        g.rotation.y = rotY;
+        const rim = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.006, 0.60), eSteelMat);
+        g.add(rim);
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.576, 0.008, 0.576), mepWhiteMat);
+        lid.position.y = -0.001;
+        g.add(lid);
+        mepCeilingGroup.add(g);
+      }
+
+      // 2e) BOQ 3.f — RECESSED ARCHITECTURAL CEILING SPEAKER (Flush circular acoustic mesh grille!)
+      function addCeilingSpeaker(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, ceilingH - 0.007, z);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.012, 22), mepWhiteMat));
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.015, 22), eSteelMat);
+        mesh.position.y = -0.002;
+        g.add(mesh);
         mepCeilingGroup.add(g);
       }
 
@@ -5226,36 +5287,75 @@
         mepWallGroup.add(g);
       }
 
-      // --- PLACE HVAC DIFFUSERS ACROSS EVERY ROOM & ZONE ---
-      // Linear Architectural Slot Diffusers (Open Workspace, Director, Meeting, Reception)
-      addLinearHvacDiffuser( 1.58, -10.85, 2.20, 0);
-      addLinearHvacDiffuser( 1.58,  -8.18, 2.00, 0);
-      addLinearHvacDiffuser( 1.58,  -5.18, 2.00, 0);
-      addLinearHvacDiffuser( 1.58,  -2.18, 2.00, 0);
-      addLinearHvacDiffuser(-2.22,  -7.18, 1.80, Math.PI / 2);
-      addLinearHvacDiffuser( 3.40,   2.55, 2.00, 0); // Director North slot vent
-      addLinearHvacDiffuser( 3.40,   6.00, 1.80, 0); // Director South slot vent
-      addLinearHvacDiffuser( 2.25,   7.35, 1.80, 0); // Meeting Room North slot vent
-      addLinearHvacDiffuser( 2.05,  10.05, 1.60, 0); // Meeting Room South slot vent
-      addLinearHvacDiffuser(-4.15,   3.05, 1.80, 0); // Reception Entry slot vent
-      addLinearHvacDiffuser(-3.45,   6.55, 1.80, 0.51); // Client Lounge slot vent
+      // --- PLACE EXACT 1:1 CAD HVAC DIFFUSERS FROM "FP-312 AC Separate.dwg" ---
+      // 13 Supply Air Diffusers (CAD block SD1-300X300 — exact 1:1 coordinates & radial tower rotations!)
+      const cadSupplyDiffusers = [
+        [-4.048,   5.510, 1.192], // Reception / Client Lounge
+        [-2.281,   1.022, 4.334], // Pantry
+        [-2.589, -10.186, 3.028], // Open Workspace NW
+        [ 1.652, -10.302, 1.458], // Open Workspace North
+        [-0.396,  -8.113, 1.458], // Open Workspace NW-Center
+        [ 2.183,  -0.443, 2.766], // Open Workspace South
+        [ 0.176,   5.150, 1.192], // Main Corridor (relocated clear of glass entry partition per BOQ 11.a)
+        [ 2.629,   8.149, 2.763], // Meeting Room
+        [ 4.404,   3.680, 2.763], // Director Room
+        [ 3.210,  -7.720, 1.458], // Open Workspace NE
+        [-0.965,  -3.319, 4.599], // Open Workspace Central Aisle
+        [ 6.223,  -2.516, 4.599], // Manager Room 2
+        [ 2.899,  -5.312, 4.599]  // Open Workspace East
+      ];
+      for (const [x, z, rot] of cadSupplyDiffusers) addSupplyDiffuserCAD(x, z, rot, 0.54);
 
-      // 600×600mm 4-Way Square Ceiling Diffusers (Enclosed Rooms)
-      addSquareHvacDiffuser( 6.05, -4.72, 0.54); // Manager Room 1
-      addSquareHvacDiffuser( 5.78, -1.98, 0.54); // Manager Room 2
-      addSquareHvacDiffuser( 5.45,  0.66, 0.52); // Sports Room
-      addSquareHvacDiffuser(-2.75,  0.43, 0.52); // Pantry Supply/Return
-      addSquareHvacDiffuser(-3.25, -2.04, 0.48); // Server Room 24/7 Precision Cooling
-      addSquareHvacDiffuser(-0.15,  4.20, 0.46); // Main Corridor
+      // 13 Return Air Diffusers (CAD block 6-8-XREF$0$RD — exact 1:1 coordinates & rotations!)
+      const cadReturnDiffusers = [
+        [-0.705,   6.816, 1.200], // Client Lounge SE / Meeting Entry
+        [-3.172,   3.245, 2.770], // Reception Desk
+        [ 3.528,   5.897, 1.200], // Director Room South
+        [ 0.450,   2.353, 1.200], // Main Corridor North (relocated clear of Director West wall per BOQ 11.a)
+        [ 5.523,   0.890, 1.200], // Sports Room
+        [-1.820,  -1.950, 1.200], // Phone Booth (centered clear of Pantry wall per BOQ 11.a)
+        [ 2.644,  -2.923, 1.465], // Open Workspace Mid-East
+        [ 6.495,  -4.919, 1.465], // Manager Room 1
+        [-0.134, -10.494, 1.465], // Open Workspace North
+        [ 3.449, -10.085, 1.465], // Open Workspace NE Corner
+        [-2.782,  -8.400, 1.465], // Open Workspace West-North
+        [ 1.387,  -7.908, 1.465], // Open Workspace Center-North
+        [-3.056,  -5.989, 1.465]  // Open Workspace West-South
+      ];
+      for (const [x, z, rot] of cadReturnDiffusers) addReturnDiffuserCAD(x, z, rot, 0.56);
 
-      // Round Exhaust Vents (Wet & Compact Zones)
-      addRoundExhaustVent(-7.10,  1.00, 0.13);   // Toilet Exhaust
-      addRoundExhaustVent(-5.25,  1.00, 0.12);   // Sink Vestibule Exhaust
-      addRoundExhaustVent(-1.82, -2.04, 0.11);   // Phone Booth Fresh-Air Exhaust
+      // 2 Exact CAD Rectangular Exhaust/Return Grilles (CAD block RA) + Wet-Area Exhaust Vents
+      addRectGrilleCAD(-6.222,  2.590, 0);          // Reception Main Entrance CAD RA Grille
+      addRectGrilleCAD(-3.939, -1.622, 0);          // Server Room Dedicated Exhaust/Cooling CAD RA Grille
+      addRoundExhaustVent(-7.10, 1.00, 0.13);       // Toilet Exhaust
+      addRoundExhaustVent(-5.25, 1.00, 0.12);       // Sink Vestibule Exhaust
 
-      // Wall-Mounted Digital AC Thermostats (y = 1.44m right above zone switches, 0mm proud of Jotun!)
-      addHvacThermostat(-6.488, 1.44,  2.48,  Math.PI / 2); // Reception HVAC Thermostat
-      addHvacThermostat(-1.312, 1.44,  4.18,  Math.PI / 2); // Open Workspace Master Thermostat
+      // 7 × 600×600mm Gypsum Ceiling Access Panels (BOQ 5.b — directly under the 3 CAD FCUs & chilled-water valve manifolds!)
+      const accessPanels = [
+        [-4.413,  4.550], // CAD FCU-T2 (Reception / Entrance zone)
+        [-3.116, -9.961], // CAD FCU3 #1 (Open Workspace North zone)
+        [-2.643, -0.450], // CAD FCU3 #2 (Pantry / Central zone service access)
+        [-3.750, -7.920], // CAD Chilled Water Valve T2 North
+        [-3.750, -4.450], // CAD Chilled Water Valve T1 Mid
+        [-4.200,  2.820], // CAD Chilled Water Valve V1 Reception
+        [-0.150,  3.750]  // Main Corridor MEP Service Access
+      ];
+      for (const [ax, az] of accessPanels) addCeilingAccessPanel(ax, az, 0);
+
+      // BOQ 3.f — Recessed Ceiling Speakers (Distributed background audio across primary zones!)
+      const speakerCoords = [
+        [-4.45,  4.05], [-2.55,  6.20], // Reception & Client Lounge
+        [ 1.65,  9.30], [ 3.45,  4.30], // Meeting Room & Director Room
+        [ 0.45, -8.35], [ 0.45, -4.85], [ 0.45, -1.35], // Open Workspace
+        [-2.75,  0.43]                  // Pantry
+      ];
+      for (const [sx, sz] of speakerCoords) addCeilingSpeaker(sx, sz);
+
+      // Wall-Mounted Digital AC Thermostats (3 Exact CAD AC-FCU-TS positions + enclosed cabin zone thermostats!)
+      addHvacThermostat(-6.488, 1.44,  4.072, Math.PI / 2); // CAD TR #1: Reception West wall (South of Main Entrance!)
+      addHvacThermostat(-4.038, 1.44, -9.496, Math.PI / 2); // CAD TR #2: Open Workspace North West wall!
+      addHvacThermostat(-4.038, 1.44, -2.980, Math.PI / 2); // CAD TR #3: Open Workspace South / Server West wall!
+      addHvacThermostat(-1.312, 1.44,  4.18,  Math.PI / 2); // Open Workspace Master Corridor Thermostat
       addHvacThermostat( 1.301, 1.44,  6.12,  Math.PI / 2); // Director Room Thermostat
       addHvacThermostat( 1.38,  1.44,  6.692, 0);           // Meeting Room Thermostat
       addHvacThermostat( 4.46,  1.44, -3.420, Math.PI);     // Manager Room 1 Thermostat
@@ -5263,16 +5363,18 @@
       addHvacThermostat( 4.46,  1.44, -0.589, 0);           // Sports Room Thermostat
       addHvacThermostat(-1.429, 1.44,  1.24, -Math.PI / 2); // Pantry Thermostat
 
-      // --- PLACE FIREFIGHTING SPRINKLERS & FM-200 NOZZLE ACROSS ALL CEILINGS ---
+      // --- PLACE EXACT 1:1 CAD FIREFIGHTING SPRINKLERS FROM "FP-312 Firefighting.dwg" (19 FP-SPH Heads + Server FM-200!) ---
       const sprinklerCoords = [
-        [-1.05, -9.69], [2.45, -9.69],
-        [-1.05, -5.20], [2.45, -5.20],
-        [-1.05, -0.80], [2.45, -0.80],
-        [-4.55,  3.55], [-3.40,  6.00],
-        [ 1.35,  8.15], [ 2.75,  9.35],
-        [ 2.55,  4.30], [ 4.55,  4.30],
-        [ 5.95, -4.15], [ 5.78, -2.55], [ 5.45,  0.15],
-        [-2.75, -0.25], [-0.15,  3.35], [-0.15,  5.85], [-5.25,  1.00]
+        [-1.387, -10.038], [ 2.789,  -9.563],
+        [-1.794,  -6.458], [ 2.382,  -5.983],
+        [ 6.033,  -4.451], [-1.605,  -3.620],
+        [ 1.975,  -2.403], [ 5.995,  -2.092],
+        [-2.614,   0.240], [ 5.788,   0.477],
+        [-5.806,   0.960], [ 0.734,   1.570],
+        [ 3.524,   2.679], [-3.912,   3.599],
+        [-0.597,   4.919], [-4.832,   5.823],
+        [ 2.193,   6.028], [-1.479,   7.155],
+        [ 1.304,   8.268]
       ];
       for (const [sx, sz] of sprinklerCoords) addFireSprinkler(sx, sz, false);
       addFireSprinkler(-3.00, -1.80, true); // Server Room Dedicated FM-200 Clean-Agent Nozzle
@@ -5546,23 +5648,27 @@
       addRoom4Spots(5.45, 0.66, 0.72, 0.62, 3.2, 5.5);
       // 5. Pantry: 4 x 7cm spotlights in 2x2 grid
       addRoom4Spots(-2.75, 0.43, 0.75, 0.82, 3.5, 5.6);
-      // 6. Reception & Client Lounge: 4 x 7cm spotlights over lounge & customer pods + Main Entrance spot (plus Reception chandelier!)
+      // 6. Reception & Client Lounge: 4 x 7cm spotlights over lounge & pods + 4 perimeter entrance/world-map accent downlights (plus Reception chandelier!)
       addRoom4Spots(-3.95, 5.55, 1.05, 1.10, 2.8, 6.0);
-      add7cmSpotFixture(-5.70, 3.26); // Main Entrance Vestibule welcome downlight
+      add7cmSpotFixture(-5.70, 3.26); // Main Entrance welcome downlight
+      add7cmSpotFixture(-4.60, 2.75); // Reception entry path downlight
+      add7cmSpotFixture(-4.75, 6.95); // World Map wall-wash downlight left
+      add7cmSpotFixture(-2.55, 8.10); // World Map wall-wash downlight right
       // 7. Toilet & Sink Vestibule: 4 x 7cm spotlights (2 in Toilet stall + 2 in Sink Vestibule)
       add7cmSpotFixture(-7.10, 0.55); add7cmSpotFixture(-7.10, 1.45);
       add7cmSpotFixture(-5.25, 0.55); add7cmSpotFixture(-5.25, 1.45);
       const ptToilet = new THREE.PointLight(0xffd79a, 2.4, 5.2, 1.9);
       ptToilet.position.set(-6.10, ceilingH - 0.16, 1.00);
       lightEmittersGroup.add(ptToilet);
-      // 8. Server Room (4 x 7cm spots), Phone Booth (1 x 7cm spot), Main Corridor & Open Workspace Aisle Spots
+      // 8. Server Room (4 spots), Phone Booth (1 spot), Main Corridor & Open Workspace Walkway Downlights (Exact 52 NOS BOQ 3.a!)
       add7cmSpotFixture(-3.60, -2.35); add7cmSpotFixture(-2.85, -2.35);
       add7cmSpotFixture(-3.60, -1.70); add7cmSpotFixture(-2.85, -1.70);
       add7cmSpotFixture(-1.82, -2.04);
-      add7cmSpotFixture(-0.15,  2.85); add7cmSpotFixture(-0.15,  5.55);
-      add7cmSpotFixture( 0.37,  4.05); // Inside Open Workspace double-swing glass entrance
-      add7cmSpotFixture(-0.78, -2.10); add7cmSpotFixture(-0.78, -6.70); // Open Workspace central aisle spots
-      add7cmSpotFixture( 3.75, -5.00); add7cmSpotFixture( 3.75, -1.50); // East Executive glass corridor spots
+      add7cmSpotFixture(-0.15,  2.85); add7cmSpotFixture(-0.15,  4.25); add7cmSpotFixture(-0.15, 5.55);
+      add7cmSpotFixture( 0.37,  3.85); // Inside Open Workspace double-swing glass entrance
+      add7cmSpotFixture(-0.78, -9.20); add7cmSpotFixture(-0.78, -6.70); add7cmSpotFixture(-0.78, -4.20); add7cmSpotFixture(-0.78, -1.70); add7cmSpotFixture(-0.78, 0.85); // Open Workspace central aisle
+      add7cmSpotFixture(-3.55, -8.20); add7cmSpotFixture(-3.55, -5.20); // Open Workspace West limewash quote wall-wash downlights
+      add7cmSpotFixture( 3.75, -7.20); add7cmSpotFixture( 3.75, -5.00); add7cmSpotFixture( 3.75, -2.40); add7cmSpotFixture( 3.75, 0.55); // East Executive glass promenade downlights
       const ptCorr = new THREE.PointLight(0xffd79a, 2.4, 5.8, 1.9);
       ptCorr.position.set(-0.15, ceilingH - 0.16, 3.80);
       lightEmittersGroup.add(ptCorr);

@@ -1,5 +1,6 @@
 # Exclude private CAD drawings, client PDFs, and local macOS/working files
 *.dwg
+*.bak
 *.pdf
 *.webp
 .DS_Store
