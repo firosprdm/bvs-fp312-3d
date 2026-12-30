@@ -1942,39 +1942,69 @@
     }
 
 
-    // --- 3D Fixtures from FP-312-Model.pdf (Toilet WC + Sink Counter & Faucet) ---
+    // --- 3D Fixtures: Toilet Wash Basin (WC Removed) + Pantry Washing Area Dual-Wall Counter Slabs ---
     const porcelainMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.15, metalness: 0.05 });
     const cabinetMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.65, metalness: 0.05 });
+    const cabinetDoorMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.50, metalness: 0.04 });
     const counterTopMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.25, metalness: 0.08 });
     const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.12, metalness: 0.95 });
+    const basinDarkMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.3, metalness: 0.75 });
+    const mirrorGlassMat = new THREE.MeshStandardMaterial({ color: 0xdce7f2, roughness: 0.05, metalness: 0.88 });
+    const mirrorLedMat = new THREE.MeshBasicMaterial({ color: 0xffdf9e });
 
-    // 1. Toilet (WC) mounted against left wall of Toilet room
-    const wcGroup = new THREE.Group();
-    wcGroup.position.set(-7.8684, 0, 0.4329);
-    // Cistern tank
-    const tank = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.42, 0.38), porcelainMat);
-    tank.position.set(0.11, 0.62, 0);
-    tank.castShadow = true;
-    wcGroup.add(tank);
-    // Pedestal base
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.38, 24), porcelainMat);
-    base.position.set(0.32, 0.19, 0);
-    base.castShadow = true;
-    wcGroup.add(base);
-    // Oval bowl
-    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.16, 0.12, 24), porcelainMat);
-    bowl.scale.set(1.25, 1, 0.92);
-    bowl.position.set(0.36, 0.39, 0);
-    bowl.castShadow = true;
-    wcGroup.add(bowl);
-    // Seat lid
-    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.025, 24), porcelainMat);
-    lid.scale.set(1.22, 1, 0.90);
-    lid.position.set(0.36, 0.46, 0);
-    wcGroup.add(lid);
-    scene.add(wcGroup);
+    // 1. Toilet Room: Modern Vanity Wash Basin + Mixer Faucet + Backlit Mirror (replaces removed WC closet!)
+    // Mounted flush against West wall (x = -7.875) centered at z = 0.58 (clear of door swing tip at x = -7.123 and left-side wardrobe z >= 1.47!)
+    const toiletBasinGroup = new THREE.Group();
+    toiletBasinGroup.position.set(-7.872, 0, 0.58);
+    // Floating modern white vanity cabinet (0.42m deep along X × 0.72m wide along Z × 0.44m tall)
+    const tbCab = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.44, 0.70), cabinetMat);
+    tbCab.position.set(0.20, 0.60, 0);
+    tbCab.castShadow = true;
+    tbCab.receiveShadow = true;
+    toiletBasinGroup.add(tbCab);
+    // Twin sleek vanity drawer fronts + chrome pulls facing +X
+    for (const dy of [0.50, 0.70]) {
+      const drw = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.18, 0.66), cabinetDoorMat);
+      drw.position.set(0.405, dy, 0);
+      toiletBasinGroup.add(drw);
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.014, 0.16), chromeMat);
+      pull.position.set(0.422, dy + 0.03, 0);
+      toiletBasinGroup.add(pull);
+    }
+    // White marble/quartz vanity top slab at y = 0.85m
+    const tbTop = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.035, 0.74), counterTopMat);
+    tbTop.position.set(0.22, 0.835, 0);
+    tbTop.castShadow = true;
+    tbTop.receiveShadow = true;
+    toiletBasinGroup.add(tbTop);
+    // Sculpted white porcelain oval counter-top wash basin bowl
+    const tbBowlOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.11, 24), porcelainMat);
+    tbBowlOuter.scale.set(0.84, 1, 1.18);
+    tbBowlOuter.position.set(0.24, 0.90, 0);
+    tbBowlOuter.castShadow = true;
+    toiletBasinGroup.add(tbBowlOuter);
+    const tbBowlInner = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.02, 24), basinDarkMat);
+    tbBowlInner.scale.set(0.82, 1, 1.14);
+    tbBowlInner.position.set(0.24, 0.952, 0);
+    toiletBasinGroup.add(tbBowlInner);
+    // Chrome single-lever mixer faucet behind basin
+    const tbFaucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.017, 0.18, 14), chromeMat);
+    tbFaucetStem.position.set(0.07, 0.94, 0);
+    toiletBasinGroup.add(tbFaucetStem);
+    const tbFaucetSpout = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.018, 0.022), chromeMat);
+    tbFaucetSpout.position.set(0.13, 1.01, 0);
+    toiletBasinGroup.add(tbFaucetSpout);
+    // Backlit architectural vanity mirror flush on West wall above basin (y = 1.16 .. 1.88m)
+    const tbMirrorLed = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.74, 0.64), mirrorLedMat);
+    tbMirrorLed.position.set(0.008, 1.52, 0);
+    toiletBasinGroup.add(tbMirrorLed);
+    const tbMirror = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.70, 0.60), mirrorGlassMat);
+    tbMirror.position.set(0.020, 1.52, 0);
+    toiletBasinGroup.add(tbMirror);
+    furnitureGroup.add(toiletBasinGroup);
 
-    // 2. Sink Countertop, Cabinet, Stainless Steel Basin & Faucet (Toilet Vestibule)
+    // 2. Pantry Inside Washing Area (X: -6.27..-4.17, Z: 0.005..2.055) — BOTH Opposite Walls Have Full Counter Slabs!
+    // 2a) South Wall Sink Countertop Slab, Base Cabinet, Stainless Steel Basin & Gooseneck Faucet
     const cW = 2.0886;
     const cD = 0.5949;
     const cCx = -5.2215;
@@ -1985,37 +2015,79 @@
     cabinet.position.set(cCx, (counterH - 0.04) / 2, cCz);
     cabinet.castShadow = true;
     cabinet.receiveShadow = true;
-    scene.add(cabinet);
+    furnitureGroup.add(cabinet);
 
     const counterTop = new THREE.Mesh(new THREE.BoxGeometry(cW, 0.04, cD), counterTopMat);
     counterTop.position.set(cCx, counterH - 0.02, cCz);
     counterTop.castShadow = true;
     counterTop.receiveShadow = true;
-    scene.add(counterTop);
+    furnitureGroup.add(counterTop);
 
-    // Stainless steel sink + drainboard
+    // Stainless steel sink + drainboard on South slab
     const sW = 1.0886;
     const sCx = -5.1266;
     const sinkPlate = new THREE.Mesh(new THREE.BoxGeometry(sW, 0.015, cD * 0.72), chromeMat);
     sinkPlate.position.set(sCx, counterH + 0.008, cCz);
-    scene.add(sinkPlate);
+    furnitureGroup.add(sinkPlate);
 
-    // Dark recessed basin on left half of sink plate
-    const basinRecess = new THREE.Mesh(
-      new THREE.BoxGeometry(sW * 0.42, 0.018, cD * 0.54),
-      new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.3, metalness: 0.75 })
-    );
+    const basinRecess = new THREE.Mesh(new THREE.BoxGeometry(sW * 0.42, 0.018, cD * 0.54), basinDarkMat);
     basinRecess.position.set(sCx - sW * 0.24, counterH + 0.01, cCz);
-    scene.add(basinRecess);
+    furnitureGroup.add(basinRecess);
 
-    // Chrome gooseneck faucet
     const faucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.018, 0.22, 14), chromeMat);
     faucetStem.position.set(sCx - sW * 0.24, counterH + 0.11, cCz + cD * 0.28);
-    scene.add(faucetStem);
+    furnitureGroup.add(faucetStem);
     const faucetSpout = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 12), chromeMat);
     faucetSpout.rotation.x = Math.PI / 2;
     faucetSpout.position.set(sCx - sW * 0.24, counterH + 0.21, cCz + cD * 0.20);
-    scene.add(faucetSpout);
+    furnitureGroup.add(faucetSpout);
+
+    // 2b) Opposite North Wall Countertop Slab + Base Cabinet inside Washing Area (notched cleanly into CAD wall step z=0.105/0.005!)
+    // Spans x = -6.00 .. -4.20 (front edge straight at z = 0.40 -> 1.06m clear walkway to South slab, zero door/archway obstruction!)
+    {
+      const nFrontZ = 0.40;
+      // East section (x = -5.373 .. -4.20, back wall z = 0.005 -> depth 0.395m)
+      const nEastW = -4.20 - (-5.373);
+      const nEastD = nFrontZ - 0.006;
+      const nEastCx = (-5.373 + -4.20) / 2;
+      const nEastCz = 0.006 + nEastD / 2;
+      const nEastCab = new THREE.Mesh(new THREE.BoxGeometry(nEastW - 0.02, counterH - 0.04, nEastD - 0.02), cabinetMat);
+      nEastCab.position.set(nEastCx, (counterH - 0.04) / 2, nEastCz);
+      nEastCab.castShadow = true; nEastCab.receiveShadow = true;
+      furnitureGroup.add(nEastCab);
+      const nEastSlab = new THREE.Mesh(new THREE.BoxGeometry(nEastW, 0.04, nEastD), counterTopMat);
+      nEastSlab.position.set(nEastCx, counterH - 0.02, nEastCz);
+      nEastSlab.castShadow = true; nEastSlab.receiveShadow = true;
+      furnitureGroup.add(nEastSlab);
+
+      // West stepped section (x = -6.00 .. -5.373, back wall z = 0.105 -> depth 0.295m, flush continuous front at z = 0.40!)
+      const nWestW = -5.373 - (-6.00);
+      const nWestD = nFrontZ - 0.106;
+      const nWestCx = (-6.00 + -5.373) / 2;
+      const nWestCz = 0.106 + nWestD / 2;
+      const nWestCab = new THREE.Mesh(new THREE.BoxGeometry(nWestW - 0.02, counterH - 0.04, nWestD - 0.02), cabinetMat);
+      nWestCab.position.set(nWestCx, (counterH - 0.04) / 2, nWestCz);
+      nWestCab.castShadow = true; nWestCab.receiveShadow = true;
+      furnitureGroup.add(nWestCab);
+      const nWestSlab = new THREE.Mesh(new THREE.BoxGeometry(nWestW, 0.04, nWestD), counterTopMat);
+      nWestSlab.position.set(nWestCx, counterH - 0.02, nWestCz);
+      nWestSlab.castShadow = true; nWestSlab.receiveShadow = true;
+      furnitureGroup.add(nWestSlab);
+
+      // Clean 4-door cabinet front panels + brushed chrome handles facing South (+Z) into washing area
+      const nSpanX = -4.20 - (-6.00);
+      const nDoorCount = 4;
+      const nDoorW = (nSpanX - 0.06) / nDoorCount - 0.012;
+      for (let i = 0; i < nDoorCount; i++) {
+        const dx = -6.00 + 0.03 + (i + 0.5) * ((nSpanX - 0.06) / nDoorCount);
+        const door = new THREE.Mesh(new THREE.BoxGeometry(nDoorW, counterH - 0.12, 0.018), cabinetDoorMat);
+        door.position.set(dx, (counterH - 0.04) / 2, nFrontZ - 0.004);
+        furnitureGroup.add(door);
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.14, 0.018), chromeMat);
+        pull.position.set(dx + (i % 2 === 0 ? nDoorW * 0.34 : -nDoorW * 0.34), counterH - 0.24, nFrontZ + 0.010);
+        furnitureGroup.add(pull);
+      }
+    }
 
 
     // =========================================================================
@@ -2098,6 +2170,23 @@
         ctx.beginPath(); ctx.arc(395, 175, 52, 4.2, 5.68); ctx.stroke();
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px -apple-system, sans-serif';
         ctx.textAlign = 'center'; ctx.fillText('94%', 395, 183);
+      } else if (mode === 'rec_tv') {
+        // Reception 65" 4K Corporate Welcome Display ("WELCOME TO BVS GLOBAL")
+        const g = ctx.createLinearGradient(0, 0, 512, 300);
+        g.addColorStop(0, '#0b1829'); g.addColorStop(0.55, '#113a4c'); g.addColorStop(1, '#0f2438');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 300);
+        ctx.strokeStyle = 'rgba(223, 180, 88, 0.55)'; ctx.lineWidth = 3;
+        ctx.strokeRect(18, 18, 476, 264);
+        ctx.fillStyle = '#dfb458'; ctx.fillRect(196, 62, 120, 4);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 18px -apple-system, sans-serif';
+        ctx.fillText('W E L C O M E   T O', 256, 102);
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 44px -apple-system, sans-serif';
+        ctx.fillText('BVS GLOBAL', 256, 158);
+        ctx.fillStyle = '#f5d27a'; ctx.font = '600 16px -apple-system, sans-serif';
+        ctx.fillText('GOVERNMENT RELATIONS  ·  SINCE 2010', 256, 198);
+        ctx.fillStyle = '#38bdf8'; ctx.font = '600 14px -apple-system, sans-serif';
+        ctx.fillText('PLAZA TOWER  ·  DUBAI, UAE', 256, 240);
       } else if (mode === 'imac') {
         // Reception iMac Check-in Dashboard
         const g = ctx.createLinearGradient(0, 0, 512, 300);
@@ -2137,9 +2226,10 @@
       tex.colorSpace = THREE.SRGBColorSpace;
       return new THREE.MeshBasicMaterial({ map: tex });
     }
-    const fScreenWorkOn = createScreenTex('workstation');
-    const fScreenTvOn   = createScreenTex('tv');
-    const fScreenImacOn = createScreenTex('imac');
+    const fScreenWorkOn  = createScreenTex('workstation');
+    const fScreenTvOn    = createScreenTex('tv');
+    const fScreenRecTvOn = createScreenTex('rec_tv');
+    const fScreenImacOn  = createScreenTex('imac');
 
     function registerPowerScreen(mesh, onMat, offMat = fScreen) {
       mesh.material = onMat; // ON by default!
@@ -2442,9 +2532,9 @@
     // Tall corner potted plant near the curved East window wall (Page 8)
     createPlant(5.58, 3.40, 1.15);
 
-    // --- 2. MEETING ROOM (Bigger 2.80m x 1.26m Conference Table rotated 90° North-South + 8 Teal Chairs + TV on West Angled Wall) ---
+    // --- 2. MEETING ROOM (Rotated & Room-Aligned 2.55m x 1.16m Conference Table + 8 Teal Chairs + TV on West Angled Wall) ---
     const fTealVelvet = new THREE.MeshStandardMaterial({ color: 0x0f5c64, roughness: 0.78, metalness: 0.02 });
-    function createTealConfChair(x, z, rotY) {
+    function createTealConfChair(x, z, rotY, parent = furnitureGroup) {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
@@ -2471,34 +2561,39 @@
         arm.position.set(sx, 0.56, -0.04);
         g.add(arm);
       }
-      furnitureGroup.add(g);
+      parent.add(g);
     }
 
-    // Bigger walnut conference table rotated 90° (1.26m wide X × 2.80m long Z) centered at (1.95, 8.85)
-    const confTable = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.052, 2.80), fWalnut);
-    confTable.position.set(1.95, 0.74, 8.85);
+    // Room-aligned walnut conference table (2.55m long × 1.16m wide) centered at (1.46, 8.95) & rotated -30.6° (-0.534 rad)
+    // Perfectly parallel to the 4.46m SW exterior wall AND perpendicular to BOTH the West presentation TV wall and East glass curtain wall!
+    const confGroup = new THREE.Group();
+    confGroup.position.set(1.46, 0, 8.95);
+    confGroup.rotation.y = -0.534;
+    const confTable = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.052, 1.16), fWalnut);
+    confTable.position.y = 0.74;
     confTable.castShadow = true;
     confTable.receiveShadow = true;
-    furnitureGroup.add(confTable);
+    confGroup.add(confTable);
     // Recessed brushed-steel central cable grommet box along table center
-    const grommet = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.012, 1.35), fBlackMetal);
-    grommet.position.set(1.95, 0.768, 8.85);
-    furnitureGroup.add(grommet);
-    for (const lz of [7.95, 9.75]) {
-      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.14), fBlackMetal);
-      ped.position.set(1.95, 0.36, lz);
+    const grommet = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.012, 0.18), fBlackMetal);
+    grommet.position.y = 0.768;
+    confGroup.add(grommet);
+    for (const lx of [-0.82, 0.82]) {
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.60), fBlackMetal);
+      ped.position.set(lx, 0.36, 0);
       ped.castShadow = true;
-      furnitureGroup.add(ped);
+      confGroup.add(ped);
     }
-    // 8 Teal Conference Chairs (3 West facing East + 3 East facing West + 2 Heads North & South)
-    for (const cz of [7.95, 8.85, 9.75]) {
-      createTealConfChair(0.98, cz,  Math.PI / 2); // West side facing +X
-      createTealConfChair(2.92, cz, -Math.PI / 2); // East side facing -X
+    // 8 Teal Conference Chairs aligned cleanly around the rotated table (3 NE + 3 SW + 2 Heads facing West TV / East skyline!)
+    for (const cx of [-0.80, 0.0, 0.80]) {
+      createTealConfChair(cx, -0.92, 0,       confGroup); // North-East side facing table
+      createTealConfChair(cx,  0.92, Math.PI, confGroup); // South-West side facing table
     }
-    createTealConfChair(1.95, 7.12, 0);        // North head facing +Z
-    createTealConfChair(1.95, 10.58, Math.PI); // South head facing -Z
+    createTealConfChair(-1.62, 0,  Math.PI / 2, confGroup); // West head (clear of TV wall)
+    createTealConfChair( 1.62, 0, -Math.PI / 2, confGroup); // East head (facing straight at 65" TV!)
+    furnitureGroup.add(confGroup);
 
-    // Wall-mounted 65" presentation TV moved to the West Angled Wall of Meeting Room (0mm flush!)
+    // Wall-mounted 65" presentation TV on the West Angled Wall of Meeting Room (0mm flush!)
     // Exact wall midpoint (-0.591, 7.879), rotY=1.0366, inward normal=(0.861, 0.509)
     const tvGroup = new THREE.Group();
     tvGroup.position.set(-0.591 + 0.861 * 0.042, 1.58, 7.879 + 0.509 * 0.042);
@@ -2511,6 +2606,59 @@
     registerPowerScreen(tvScreen, fScreenTvOn, fScreen);
     tvGroup.add(tvScreen);
     furnitureGroup.add(tvGroup);
+
+    // --- 2b. RECEPTION ROOM 65" TV UNIT (Exact Backside of Meeting Room Wall facing into Reception & Lounge!) ---
+    // Reception SE angled wall: (0.077, 6.5514) -> (-1.4329, 9.1063), len=2.97m, rotY=-2.1046, outward normal=(-0.861, -0.509)
+    // Centered cleanly at t=0.44 (-0.587, 7.676), proud +0.013m of the Jotun finish (zero Z-fighting, clear of SE corner plant & Walk-in Pod!)
+    {
+      const rtvX = -0.587 + (-0.861) * 0.014;
+      const rtvZ =  7.676 + (-0.509) * 0.014;
+      const recTvUnit = new THREE.Group();
+      recTvUnit.position.set(rtvX, 0, rtvZ);
+      recTvUnit.rotation.y = -2.1046;
+
+      // Wall-mounted 65" 4K Reception Welcome TV
+      const rTvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.84, 0.040), fBlackMetal);
+      rTvBezel.position.set(0, 1.56, 0.022);
+      rTvBezel.castShadow = true;
+      recTvUnit.add(rTvBezel);
+      const rTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.78), fScreenRecTvOn);
+      rTvScreen.position.set(0, 1.56, 0.045);
+      registerPowerScreen(rTvScreen, fScreenRecTvOn, fScreen);
+      recTvUnit.add(rTvScreen);
+
+      // Sleek Floating Modern Walnut & White-Marble TV Media Console Unit directly below TV (1.80m × 0.34m × 0.32m)
+      const conW = 1.80, conH = 0.30, conD = 0.32, conY = 0.34;
+      const conBody = new THREE.Mesh(new THREE.BoxGeometry(conW, conH, conD), fWalnut);
+      conBody.position.set(0, conY + conH / 2, conD / 2);
+      conBody.castShadow = true;
+      conBody.receiveShadow = true;
+      recTvUnit.add(conBody);
+      // Crisp white Calacatta-style quartz top slab
+      const conTop = new THREE.Mesh(new THREE.BoxGeometry(conW + 0.02, 0.028, conD + 0.015), fWhiteTop);
+      conTop.position.set(0, conY + conH + 0.014, conD / 2 + 0.005);
+      conTop.castShadow = true;
+      conTop.receiveShadow = true;
+      recTvUnit.add(conTop);
+      // Vertical fluted walnut front slats across console doors + brushed-gold center accent rail
+      for (let fx = -conW / 2 + 0.04; fx <= conW / 2 - 0.04; fx += 0.048) {
+        const flute = new THREE.Mesh(new THREE.BoxGeometry(0.024, conH - 0.03, 0.014), fCarvedWood);
+        flute.position.set(fx, conY + conH / 2, conD + 0.006);
+        recTvUnit.add(flute);
+      }
+      const conGoldTrim = new THREE.Mesh(
+        new THREE.BoxGeometry(conW + 0.01, 0.012, 0.012),
+        new THREE.MeshStandardMaterial({ color: 0xdfb458, roughness: 0.22, metalness: 0.88 })
+      );
+      conGoldTrim.position.set(0, conY + conH - 0.006, conD + 0.012);
+      recTvUnit.add(conGoldTrim);
+      // Subtle warm 3000K under-cabinet floating LED strip
+      const conLed = new THREE.Mesh(new THREE.BoxGeometry(conW - 0.14, 0.010, 0.022), new THREE.MeshBasicMaterial({ color: 0xffdf9e }));
+      conLed.position.set(0, conY - 0.005, conD * 0.45);
+      recTvUnit.add(conLed);
+
+      furnitureGroup.add(recTvUnit);
+    }
 
     // --- 3. MANAGER ROOM 1 (6-Seater Meeting Table + 6 Ergonomic Chairs) ---
     const m1Table = new THREE.Mesh(new THREE.BoxGeometry(2.00, 0.048, 0.96), fWalnut);
@@ -2856,6 +3004,8 @@
       createFullHeightCabinet(fullHeightCabGroup, 2.28, 1.64, 2.20, ceilingH, 0.58, '-z', 4, fWhiteTop, cabTealGreenMat);
       // b) Behind Reception (Corridor west wall backing Reception/South area): 0.50m x 2.30m, floor-to-ceiling (matching teal-green workstation cabinets)
       createFullHeightCabinet(fullHeightCabGroup, -1.07, 3.31, 0.48, ceilingH, 2.30, '+x', 4, fWhiteTop, cabTealGreenMat);
+      // b2) Toilet Room Left-Side Built-in 3-Door Wardrobe (South wall z=1.955, x=-7.85..-6.40, facing North -Z into room!)
+      createFullHeightCabinet(fullHeightCabGroup, -7.125, 1.71, 1.44, ceilingH, 0.48, '-z', 3, fWhiteTop, fLightWood);
 
       // c) Luxury Photo-Matched Reception Feature Wall (in receptionWallGroup -> toggles with Wall Panels!)
       const dwGroup = new THREE.Group();
@@ -4033,38 +4183,178 @@
       // South divider wall (north face z=1.935, x=6.49..4.21)
       addJotunWallFinish(6.49,  1.935, 4.21,  1.935, 0.006);
 
-      // --- 1. CLIENT LOUNGE / RECEPTION: 3D BACKLIT WOODEN WORLD MAP (0.0mm flush on SW Angled Wall) ---
+      // --- 1. CLIENT LOUNGE / RECEPTION: TRUE 3D EXTRUDED MULTI-TONE WOODEN CNC-CUT WORLD MAP (0.0mm flush on SW Angled Wall) ---
       // Exact wall edge: (-1.433, 9.106) -> (-5.735, 6.697), mid=(-3.584, 7.902), rotY=2.6311, inward normal=(0.489, -0.872)
       {
         const mapGroup = new THREE.Group();
-        mapGroup.position.set(-3.584 + 0.489 * 0.022, Math.min(1.68, ceilingH - 0.85), 7.902 - 0.872 * 0.022);
+        mapGroup.position.set(-3.584 + 0.489 * 0.015, Math.min(1.66, ceilingH - 0.90), 7.902 - 0.872 * 0.015);
         mapGroup.rotation.y = 2.6311;
 
-        const mapGlow = new THREE.Mesh(
-          new THREE.PlaneGeometry(2.65, 1.32),
-          new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
-        );
-        mapGlow.position.z = 0.004;
-        mapGroup.add(mapGlow);
-
-        const continents = [
-          [-0.92,  0.22, 0.54, 0.42, fWalnut],
-          [-0.66, -0.26, 0.28, 0.46, fCarvedWood],
-          [-0.08,  0.28, 0.34, 0.26, fCarvedWood],
-          [-0.05, -0.14, 0.38, 0.48, fWalnut],
-          [ 0.52,  0.20, 0.78, 0.48, fWalnut],
-          [ 0.78, -0.32, 0.36, 0.24, fCarvedWood],
-          [-0.42,  0.48, 0.22, 0.14, fLightWood],
-        ];
-        for (const [cx, cy, cw, ch, cmat] of continents) {
-          const piece = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, 0.032), cmat);
-          piece.position.set(cx, cy, 0.022);
-          piece.castShadow = true;
-          mapGroup.add(piece);
-          const halo = new THREE.Mesh(new THREE.PlaneGeometry(cw + 0.05, ch + 0.05), fWarmLed);
-          halo.position.set(cx, cy, 0.005);
-          mapGroup.add(halo);
+        // Procedural natural wood-grain CNC plank textures in 4 warm tones (Walnut, Teak, Honey Oak, Light Birch)
+        function makeCncWoodMat(baseHex, grainHex, rough = 0.48) {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = baseHex;
+          ctx.fillRect(0, 0, 256, 256);
+          for (let y = 0; y < 256; y += 3) {
+            ctx.fillStyle = grainHex;
+            ctx.globalAlpha = 0.08 + Math.random() * 0.14;
+            ctx.fillRect(0, y, 256, 1 + Math.random() * 2.2);
+          }
+          ctx.globalAlpha = 0.10;
+          ctx.strokeStyle = grainHex;
+          for (let k = 0; k < 14; k++) {
+            ctx.lineWidth = 1 + Math.random() * 1.5;
+            ctx.beginPath();
+            const sy = Math.random() * 256;
+            ctx.moveTo(0, sy);
+            ctx.bezierCurveTo(85, sy + (Math.random() - 0.5) * 18, 170, sy + (Math.random() - 0.5) * 18, 256, sy + (Math.random() - 0.5) * 8);
+            ctx.stroke();
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(1.4, 1.4);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return new THREE.MeshStandardMaterial({ map: tex, roughness: rough, metalness: 0.04 });
         }
+
+        const mWoodWalnut = makeCncWoodMat('#603c22', '#2c180b', 0.46);
+        const mWoodTeak   = makeCncWoodMat('#8c5a34', '#4a2b14', 0.48);
+        const mWoodOak    = makeCncWoodMat('#ba8652', '#6e4724', 0.50);
+        const mWoodBirch  = makeCncWoodMat('#d8bd98', '#997750', 0.52);
+        const mWoodCncEdge = new THREE.MeshStandardMaterial({ color: 0x382112, roughness: 0.72, metalness: 0.02 }); // Laser/CNC darkened wood edge!
+        const woodPalette = [mWoodWalnut, mWoodTeak, mWoodOak, mWoodBirch];
+
+        // Geographic (lon, lat) -> local wall (x, y) in meters (2.82m wide × 1.42m tall)
+        const mapW = 2.82, mapH = 1.42;
+        function geoToXY(lon, lat) {
+          const x = ((lon - 8) / 356) * mapW;
+          const y = ((lat - 14) / 138) * mapH;
+          return [x, y];
+        }
+
+        // Authentic multi-layer CNC-cut continent & regional wooden puzzle polygons: [pts(lon,lat), woodIdx, depthM]
+        const cncRegions = [
+          // North America — Alaska & Canada
+          [[[-166,62],[-158,70],[-136,70],[-114,68],[-94,69],[-80,63],[-64,60],[-56,52],[-64,45],[-78,44],[-95,49],[-124,49],[-132,56],[-146,60],[-160,56]], 2, 0.020],
+          // USA
+          [[[-124,49],[-95,49],[-78,44],[-67,45],[-74,38],[-80,26],[-83,30],[-97,26],[-105,31],[-117,32],[-124,41]], 0, 0.026],
+          // Mexico & Central America
+          [[[-117,32],[-105,31],[-97,26],[-96,19],[-88,21],[-84,11],[-78,8],[-82,9],[-92,15],[-106,21],[-112,28]], 1, 0.017],
+          // Greenland
+          [[[-52,61],[-44,60],[-22,70],[-18,80],[-38,82],[-58,76],[-54,68]], 3, 0.022],
+          // Cuba / Caribbean
+          [[[-84,22],[-75,20],[-74,21],[-82,23]], 1, 0.014],
+          // South America — North & Brazil
+          [[[-78,9],[-70,12],[-60,8],[-49,1],[-35,-6],[-39,-16],[-48,-25],[-58,-22],[-68,-16],[-75,-6],[-81,-4],[-78,3]], 1, 0.024],
+          // South America — Andes, Argentina & Patagonia
+          [[[-75,-6],[-68,-16],[-58,-22],[-48,-25],[-54,-34],[-64,-42],[-68,-54],[-74,-52],[-73,-38],[-71,-20]], 2, 0.018],
+          // Western & Central Europe
+          [[[-9,37],[-9,43],[-2,44],[-4,48],[4,52],[12,55],[24,55],[28,46],[24,38],[16,40],[12,44],[4,43],[-2,37]], 3, 0.020],
+          // Scandinavia
+          [[[5,59],[10,64],[18,69],[28,71],[30,64],[22,60],[16,56],[10,58]], 2, 0.021],
+          // UK & Ireland
+          [[[-6,51],[-5,58],[-1,58],[2,52],[-2,50]], 0, 0.017],
+          // Iceland
+          [[[-24,64],[-14,64],[-14,66],[-24,66]], 3, 0.015],
+          // Africa — North & Sahara
+          [[[-17,15],[-13,28],[-6,35],[10,37],[25,32],[33,31],[40,18],[35,10],[18,8],[2,6],[-10,6]], 2, 0.021],
+          // Africa — Central, East & Southern
+          [[[8,8],[18,8],[35,10],[43,12],[51,11],[41,-4],[40,-15],[33,-26],[20,-34],[14,-24],[12,-8]], 0, 0.026],
+          // Madagascar
+          [[[44,-25],[48,-25],[50,-13],[47,-14]], 1, 0.017],
+          // Russia & Northern Asia
+          [[[28,58],[38,68],[60,70],[96,74],[136,72],[170,66],[164,56],[140,54],[132,44],[118,50],[86,49],[60,51],[42,48],[30,52]], 1, 0.023],
+          // Middle East & Arabian Peninsula (UAE / Dubai highlight!)
+          [[[27,41],[42,42],[56,38],[61,25],[59,22],[52,16],[43,13],[36,28],[34,36]], 2, 0.026],
+          // India & South Asia
+          [[[61,25],[72,34],[82,30],[92,26],[88,21],[80,12],[77,8],[72,18],[68,24]], 0, 0.024],
+          // China, East & SE Asia
+          [[[74,36],[86,49],[118,50],[132,44],[128,36],[122,30],[114,22],[108,14],[102,10],[98,16],[92,26],[82,30]], 2, 0.025],
+          // Japan
+          [[[131,32],[136,35],[141,40],[145,44],[142,45],[138,39],[133,35],[130,33]], 0, 0.018],
+          // Philippines
+          [[[120,18],[123,18],[126,9],[123,7],[121,12]], 1, 0.015],
+          // Indonesia (Sumatra, Java, Borneo, Sulawesi) + Papua New Guinea
+          [[[95,5],[105,-5],[103,-6],[96,2]], 0, 0.015],
+          [[[106,-6],[115,-8],[115,-9],[106,-7]], 2, 0.015],
+          [[[109,2],[118,6],[118,-3],[110,-3]], 1, 0.017],
+          [[[131,-2],[148,-8],[150,-10],[138,-6],[131,-4]], 2, 0.016],
+          // Australia
+          [[[114,-22],[122,-17],[131,-12],[137,-15],[142,-11],[146,-18],[153,-28],[150,-37],[139,-36],[129,-32],[115,-34],[113,-27]], 1, 0.024],
+          // Tasmania
+          [[[145,-41],[148,-41],[147,-43],[145,-43]], 0, 0.015],
+          // New Zealand (North & South Islands)
+          [[[173,-35],[178,-38],[175,-41],[173,-39]], 2, 0.017],
+          [[[167,-46],[172,-43],[174,-41],[170,-43]], 2, 0.017]
+        ];
+
+        // Organic warm 3000K backlit LED contour halo canvas matching exact continent silhouettes (just like reference photo!)
+        const glowC = document.createElement('canvas');
+        glowC.width = 1024; glowC.height = 512;
+        const gCtx = glowC.getContext('2d');
+        gCtx.clearRect(0, 0, 1024, 512);
+        gCtx.save();
+        gCtx.filter = 'blur(16px)';
+        gCtx.fillStyle = 'rgba(255, 206, 128, 0.85)';
+        const glowPadX = 0.24, glowPadY = 0.20;
+        const glowW = mapW + glowPadX * 2, glowH = mapH + glowPadY * 2;
+        for (const [pts] of cncRegions) {
+          gCtx.beginPath();
+          pts.forEach(([lon, lat], idx) => {
+            const [wx, wy] = geoToXY(lon, lat);
+            const u = ((wx + glowW / 2) / glowW) * 1024;
+            const v = (1 - (wy + glowH / 2) / glowH) * 512;
+            if (idx === 0) gCtx.moveTo(u, v); else gCtx.lineTo(u, v);
+          });
+          gCtx.closePath();
+          gCtx.fill();
+        }
+        gCtx.restore();
+        const glowTex = new THREE.CanvasTexture(glowC);
+        glowTex.colorSpace = THREE.SRGBColorSpace;
+        const glowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(glowW, glowH),
+          new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0.78, depthWrite: false, side: THREE.DoubleSide })
+        );
+        glowPlane.position.z = 0.004;
+        mapGroup.add(glowPlane);
+        bvsSignLedMeshes.push(glowPlane);
+
+        // Extrude every CNC-cut wooden polygon with crisp chamfered bevels & dark laser-cut side edges!
+        for (const [pts, woodIdx, depthM] of cncRegions) {
+          const shape = new THREE.Shape();
+          pts.forEach(([lon, lat], idx) => {
+            const [wx, wy] = geoToXY(lon, lat);
+            if (idx === 0) shape.moveTo(wx, wy); else shape.lineTo(wx, wy);
+          });
+          shape.closePath();
+
+          const geo = new THREE.ExtrudeGeometry(shape, {
+            depth: depthM,
+            bevelEnabled: true,
+            bevelThickness: 0.003,
+            bevelSize: 0.0025,
+            bevelSegments: 2
+          });
+          const piece = new THREE.Mesh(geo, [woodPalette[woodIdx], mWoodCncEdge]);
+          piece.position.z = 0.008;
+          piece.castShadow = true;
+          piece.receiveShadow = true;
+          mapGroup.add(piece);
+        }
+
+        // Subtle brushed-gold CNC pin marker highlighting Dubai / UAE (lon 55.3, lat 25.2)!
+        const [dubX, dubY] = geoToXY(55.3, 25.2);
+        const dubPin = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.015, 0.015, 0.014, 14),
+          fDirBrass
+        );
+        dubPin.rotation.x = Math.PI / 2;
+        dubPin.position.set(dubX, dubY, 0.042);
+        mapGroup.add(dubPin);
+
         wallDesignGroup.add(mapGroup);
       }
 
@@ -4722,7 +5012,7 @@
     const eDataDot  = new THREE.MeshBasicMaterial({ color: 0x0ea5e9 }); // Cyan RJ45 data indicator
     const eLightGlow = new THREE.MeshBasicMaterial({ color: 0xffe4b5 }); // Warm 3000K linear LED glow
 
-    // 1. BOQ 3.c — 28 RECESSED FLOOR BOXES (Twin Power + Dual RJ45 Data across every desk island, executive cabin & lounge pod!)
+    // 1. RECESSED FLOOR ELECTRICAL BOXES (Exact Layout: 1 per Room · 4 under Director Tables · 2 per Workstation Cluster!)
     function addFloorBox(x, z) {
       const fb = new THREE.Group();
       fb.position.set(x, 0.008, z);
@@ -4742,21 +5032,22 @@
     }
 
     const floorBoxCoords = [
-      // Open Workspace 4 Horizontal 6-seat islands (3 floor boxes per island = 12)
-      [0.38, -9.69], [1.58, -9.69], [2.78, -9.69],
-      [0.38, -6.69], [1.58, -6.69], [2.78, -6.69],
-      [0.36, -3.69], [1.56, -3.69], [2.76, -3.69],
-      [0.36, -0.69], [1.56, -0.69], [2.76, -0.69],
-      // West Assistant Managers' 2 rows (2 floor boxes per 3-desk row = 4)
-      [-2.22, -10.30], [-2.22, -9.05], [-2.22, -5.25], [-2.22, -4.05],
-      // Conference / Meeting Room 2.80m table (2 floor boxes)
-      [1.95, 8.20], [1.95, 9.50],
-      // Director's Cabin (4 dedicated under-desk floor boxes — 1 per executive desk!)
-      [2.45, 3.22], [4.35, 3.22], [2.45, 5.38], [4.25, 5.38],
-      // Manager Rooms 1 & 2 (2 floor boxes)
-      [6.15, -4.55], [5.85, -1.95],
-      // Reception Desk + Client Lounge Consultation Pods + Sports Area (4 floor boxes) -> Total = 28 Floor Boxes!
-      [-2.56, 3.36], [-5.25, 5.15], [-3.85, 5.80], [5.45, 0.65]
+      // Open Workspace 4 Horizontal 6-seat Workstation Islands (2 floor boxes per workstation = 8)
+      [0.88, -9.69], [2.28, -9.69],
+      [0.88, -6.69], [2.28, -6.69],
+      [0.86, -3.69], [2.26, -3.69],
+      [0.86, -0.69], [2.26, -0.69],
+      // West Assistant Managers' 2 Workstation Rows (2 floor boxes per workstation = 4)
+      [-2.22, -10.30], [-2.22, -9.08],
+      [-2.22,  -5.25], [-2.22, -4.05],
+      // Director Room (4 floor boxes — 1 directly down under each of the 4 Director tables!)
+      [2.38, 3.22], [4.46, 3.22], [2.62, 5.38], [4.18, 5.38],
+      // 1 Floor Box per Room: Meeting Room, Manager 1, Manager 2, Sports Area & Reception (5)
+      [1.46, 8.95],   // Meeting Room (centered directly under aligned conference table)
+      [6.12, -4.72],  // Manager Room 1
+      [5.85, -1.95],  // Manager Room 2
+      [5.45,  0.65],  // Sports / Playing Area
+      [-2.56, 3.36]   // Reception Desk
     ];
     for (const [fx, fz] of floorBoxCoords) {
       addFloorBox(fx, fz);
@@ -4827,81 +5118,37 @@
       electricalGroup.add(sg);
     }
 
-    // --- A) APPROPRIATELY PLACED WALL POWER & DATA SOCKETS IN EVERY ROOM (0mm flush proud of Jotun & acoustic finishes!) ---
-    // 1. Reception & Client Lounge (Jotun North face z=2.175, West face x=-6.489)
-    addWallSocket(-5.40, 0.45,  2.176, 0, false, false);        // Reception North wall West
-    addWallSocket(-3.65, 0.45,  2.176, 0, false, true);         // Reception North wall Center (Power + Data)
-    addWallSocket(-2.15, 0.45,  2.176, 0, false, false);        // Reception North wall East
-    addWallSocket(-6.488, 0.45, 4.45, Math.PI / 2, false, false); // West wall beside Entrance Lounge
-    addWallSocket(-6.488, 0.45, 5.75, Math.PI / 2, false, false); // West wall SW Lounge
-    addWallSocket(-4.646, 0.45, 7.277, 2.6309, false, false);   // SW angled World Map wall (left of sofa)
-    addWallSocket(-2.624, 0.45, 8.410, 2.6309, false, false);   // SW angled World Map wall (right of sofa)
-    addWallSocket(-1.468, 0.45, 3.36, -Math.PI / 2, false, true); // Behind Reception desk knee-space (Power + Data)
-
-    // 2. Meeting Room (TV power/HDMI + acoustic North wall + SW exterior wall)
-    addWallSocket(-0.545, 1.05, 7.91, 1.0366, false, true);     // Meeting Room 65" TV Power + Data/HDMI
-    addWallSocket(-0.545, 0.45, 7.91, 1.0366, false, false);    // Meeting Room lower West wall socket
-    addWallSocket( 2.15, 0.45,  6.692, 0, false, true);         // Meeting North acoustic wall West
-    addWallSocket( 3.85, 0.45,  6.692, 0, false, false);        // Meeting North acoustic wall East
-    addWallSocket(-0.296, 0.45, 9.718, 2.6309, false, false);   // Meeting SW angled wall
-
-    // 3. Director Room (4 executive workstations perimeter power + data; West Jotun face x=1.300)
-    addWallSocket( 1.301, 0.45, 2.65, Math.PI / 2, false, true); // Director West wall North
-    addWallSocket( 1.301, 0.45, 4.35, Math.PI / 2, false, true); // Director West wall South
-    addWallSocket( 2.40,  0.45, 2.082, 0, false, true);          // Director North wall West
-    addWallSocket( 4.35,  0.45, 2.082, 0, false, true);          // Director North wall East
-    addWallSocket( 2.40,  0.45, 6.512, Math.PI, false, true);    // Director South wall West
-    addWallSocket( 4.15,  0.45, 6.512, Math.PI, false, true);    // Director South wall East
-
-    // 4. Open Workspace (full West limewash wall every ~2m + Corridor + South exterior wall)
-    for (const wz of [-10.55, -8.55, -6.55, -4.55, -3.15]) {
-      addWallSocket(-4.038, 0.45, wz, Math.PI / 2, false, wz === -6.55 || wz === -10.55);
+    // --- CLEAN DOOR-SIDE ELECTRICAL POINTS: EXACTLY 1 LIGHT SWITCH (1.20m) + 1 WALL SOCKET (0.45m) BESIDE EVERY DOOR + PHONE BOOTH + SERVER ROOM ---
+    // (All unwanted extra mid-wall sockets removed for a crisp architectural finish!)
+    function addDoorSwitchAndSocket(x, z, rotY, gang = 2, withData = false) {
+      addWallSocket(x, 1.20, z, rotY, true, gang);       // Light switch at 1.20m beside door
+      addWallSocket(x, 0.45, z, rotY, false, withData);  // Matching power socket at 0.45m directly below switch
     }
-    addWallSocket(-1.312, 0.45, 1.60, Math.PI / 2, false, false); // Corridor cleaning/printer socket
-    addWallSocket(-1.312, 0.45, 3.30, Math.PI / 2, false, false); // Main Corridor power socket
-    addWallSocket( 3.80,  0.45, 1.935, Math.PI, false, false);    // Open Workspace South wall (clear of cabinet)
 
-    // 5. Manager Room 1, Manager Room 2 & Sports Room (Jotun faces: M2 South z=-0.729, Sports North z=-0.590, Sports South z=1.923)
-    addWallSocket( 5.20, 0.45, -3.420, Math.PI, false, true);   // Manager 1 South acoustic wall West
-    addWallSocket( 6.80, 0.45, -3.420, Math.PI, false, true);   // Manager 1 South acoustic wall East
-    addWallSocket( 5.10, 0.45, -3.228, 0, false, true);         // Manager 2 North olive wall West
-    addWallSocket( 6.65, 0.45, -3.228, 0, false, false);        // Manager 2 North olive wall East
-    addWallSocket( 5.85, 0.45, -0.730, Math.PI, false, true);   // Manager 2 South wall
-    addWallSocket( 5.55, 0.45, -0.589, 0, false, false);        // Sports Room North wall
-    addWallSocket( 4.95, 0.45,  1.922, Math.PI, false, false);  // Sports Room South wall West
-    addWallSocket( 6.05, 0.45,  1.922, Math.PI, false, true);   // Sports Room South wall East (TV/console)
-
-    // 6. Pantry (Countertop 1.08m appliance sockets + under-counter 0.45m sockets)
-    addWallSocket(-3.35, 1.08, -1.187, 0, false, false);        // Pantry North counter West (kettle/coffee)
-    addWallSocket(-2.15, 1.08, -1.187, 0, false, false);        // Pantry North counter East
-    addWallSocket(-3.65, 0.45, -1.187, 0, false, false);        // Pantry North under-counter (fridge/dispenser)
-    addWallSocket(-3.35, 1.08,  2.047, Math.PI, false, false);  // Pantry South counter West
-    addWallSocket(-2.15, 1.08,  2.047, Math.PI, false, false);  // Pantry South counter East
-    addWallSocket(-2.75, 0.45,  2.047, Math.PI, false, false);  // Pantry South under-counter
-    addWallSocket(-4.065, 1.08, 0.43, Math.PI / 2, false, false); // Pantry West wall (microwave)
-
-    // 7. Toilet Vestibule, Server Room (UPS power) & Phone Booth
-    addWallSocket(-4.85,  1.15,  0.013, 0, false, false);       // Sink Vestibule hand-dryer / shaver socket
-    addWallSocket(-3.25,  0.45, -1.304, Math.PI, false, true);  // Server Room South UPS power + data
-    addWallSocket(-3.20,  0.45, -2.749, 0, false, true);        // Server Room North UPS socket
-    addWallSocket(-2.428, 0.45, -2.25, -Math.PI / 2, false, true); // Server Room East wall rack UPS socket
-    addWallSocket(-2.312, 0.92, -1.98, Math.PI / 2, false, true);  // Phone Booth desk-level Power + Data
-
-    // --- B) ALL ROOM LIGHT SWITCH POSITIONS (1.20m Ergonomic Height Beside Every Doorway!) ---
-    addWallSocket(-6.488, 1.20,  2.48,  Math.PI / 2, true, 3);  // Main Entrance / Reception 3-gang Master Switch
-    addWallSocket(-1.72,  1.20,  2.176, 0,           true, 2);  // Reception Desk 2-gang Chandelier/Logo Switch
-    addWallSocket(-1.312, 1.20,  4.18,  Math.PI / 2, true, 3);  // Open Workspace 3-gang Master Switch (at double-swing glass door)
-    addWallSocket(-4.038, 1.20, -2.98,  Math.PI / 2, true, 2);  // Open Workspace West 2-gang Secondary Switch
-    addWallSocket( 1.301, 1.20,  6.12,  Math.PI / 2, true, 2);  // Director Room 2-gang Switch
-    addWallSocket( 1.38,  1.20,  6.692, 0,           true, 2);  // Meeting Room 2-gang Switch
-    addWallSocket( 4.46,  1.20, -3.420, Math.PI,     true, 2);  // Manager Room 1 2-gang Switch
-    addWallSocket( 4.46,  1.20, -0.730, Math.PI,     true, 2);  // Manager Room 2 2-gang Switch
-    addWallSocket( 4.46,  1.20, -0.589, 0,           true, 2);  // Sports Room 2-gang Switch
-    addWallSocket(-1.429, 1.20,  1.24, -Math.PI / 2, true, 2);  // Pantry 2-gang Switch
-    addWallSocket(-4.181, 1.20,  1.48, -Math.PI / 2, true, 2);  // Toilet Vestibule 2-gang Switch
-    addWallSocket(-6.264, 1.20,  1.28,  Math.PI / 2, true, 1);  // Toilet Stall 1-gang Switch
-    addWallSocket(-2.72,  1.20, -2.749, 0,           true, 1);  // Server Room 1-gang Switch
-    addWallSocket(-1.60,  1.20, -2.749, 0,           true, 1);  // Phone Booth 1-gang Switch
+    // 1. Main Entrance / Reception (left/South latch side of Main Door, proud of Jotun x=-6.489)
+    addDoorSwitchAndSocket(-6.488,  3.98,  Math.PI / 2, 3, false);
+    // 2. Open Workspace Double-Swing Glass Door (Corridor West wall beside glass door)
+    addDoorSwitchAndSocket(-1.312,  4.18,  Math.PI / 2, 3, false);
+    // 3. Director Room Door (North latch side of door, clear of Dubai posters, proud of Jotun x=1.300)
+    addDoorSwitchAndSocket( 1.301,  4.70,  Math.PI / 2, 2, true);
+    // 4. Meeting Room Door (North acoustic wall beside glass door)
+    addDoorSwitchAndSocket( 1.38,   6.692, 0,           2, true);
+    // 5. Manager Room 1 Door (South acoustic wall beside glass door)
+    addDoorSwitchAndSocket( 4.46,  -3.420, Math.PI,     2, true);
+    // 6. Manager Room 2 Door (South Jotun wall beside glass door)
+    addDoorSwitchAndSocket( 4.46,  -0.730, Math.PI,     2, true);
+    // 7. Sports / Playing Area Door (North Jotun wall beside glass door)
+    addDoorSwitchAndSocket( 4.46,  -0.589, 0,           2, false);
+    // 8. Pantry Door (East interior wall beside Pantry door)
+    addDoorSwitchAndSocket(-1.429,  1.24, -Math.PI / 2, 2, false);
+    // 9. Pantry Washing Area Archway (East interior wall beside archway)
+    addDoorSwitchAndSocket(-4.181,  1.34, -Math.PI / 2, 1, false);
+    // 10. Toilet Door (Washing area side right beside Toilet door)
+    addDoorSwitchAndSocket(-6.264,  1.24,  Math.PI / 2, 1, false);
+    // 11. Server Room (1 Light Switch + 1 UPS Power/Data Socket beside Server Room door)
+    addDoorSwitchAndSocket(-2.72,  -2.749, 0,           1, true);
+    // 12. Phone Booth (1 Light Switch + 1 Power/Data Socket beside Phone Booth glass door)
+    addDoorSwitchAndSocket(-1.60,  -2.749, 0,           1, true);
 
     // Main Electrical Distribution Board (DB) + IT Patch Cabinet on Server Room West wall (BOQ 4.a)
     const dbBox = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.65, 0.48), eSteelMat);
@@ -5280,17 +5527,10 @@
       ];
       for (const [sx, sz] of speakerCoords) addCeilingSpeaker(sx, sz);
 
-      // Wall-Mounted Digital AC Thermostats (3 Exact CAD AC-FCU-TS positions + enclosed cabin zone thermostats!)
-      addHvacThermostat(-6.488, 1.44,  4.072, Math.PI / 2); // CAD TR #1: Reception West wall (South of Main Entrance!)
+      // Wall-Mounted Digital AC Thermostats (ONLY the 3 exact CAD AC-FCU-TS units from "FP-312 AC Separate.dwg" — all extra unwanted thermostats removed!)
+      addHvacThermostat(-6.488, 1.44,  3.980, Math.PI / 2); // CAD TR #1: Reception West wall (left side of Main Entrance above light switch!)
       addHvacThermostat(-4.038, 1.44, -9.496, Math.PI / 2); // CAD TR #2: Open Workspace North West wall!
-      addHvacThermostat(-4.038, 1.44, -2.980, Math.PI / 2); // CAD TR #3: Open Workspace South / Server West wall!
-      addHvacThermostat(-1.312, 1.44,  4.18,  Math.PI / 2); // Open Workspace Master Corridor Thermostat
-      addHvacThermostat( 1.301, 1.44,  6.12,  Math.PI / 2); // Director Room Thermostat
-      addHvacThermostat( 1.38,  1.44,  6.692, 0);           // Meeting Room Thermostat
-      addHvacThermostat( 4.46,  1.44, -3.420, Math.PI);     // Manager Room 1 Thermostat
-      addHvacThermostat( 4.46,  1.44, -0.730, Math.PI);     // Manager Room 2 Thermostat
-      addHvacThermostat( 4.46,  1.44, -0.589, 0);           // Sports Room Thermostat
-      addHvacThermostat(-1.429, 1.44,  1.24, -Math.PI / 2); // Pantry Thermostat
+      addHvacThermostat(-4.038, 1.44, -2.980, Math.PI / 2); // CAD TR #3: Open Workspace South West wall!
 
       // --- PLACE EXACT 1:1 CAD FIREFIGHTING SPRINKLERS FROM "FP-312 Firefighting.dwg" (19 FP-SPH Heads + Server FM-200!) ---
       const sprinklerCoords = [
@@ -5317,11 +5557,9 @@
       ];
       for (const [dx, dz] of smokeCoords) addSmokeDetector(dx, dz);
 
-      // --- PLACE FIRE ALARM CALL POINTS, STROBE SOUNDERS, EXIT SIGNS, EXTINGUISHERS & FACP ---
-      addFireAlarmWallStation(-6.488,  2.32,  Math.PI / 2); // Main Entrance Exit Call Point + Strobe
-      addFireAlarmWallStation(-1.312,  3.92,  Math.PI / 2); // Open Workspace Exit Call Point + Strobe
-      addFireAlarmWallStation( 1.172,  4.72, -Math.PI / 2); // Main Corridor / Director Call Point + Strobe
-      addFireAlarmWallStation(-1.429,  1.52, -Math.PI / 2); // Pantry Exit Call Point + Strobe
+      // --- FIRE ALARM CALL POINT (MCP), STROBE SOUNDER & FACP — ONLY NEAR MAIN ENTRANCE DOOR (Left Side)! ---
+      // (All interior office MCPs & Sounders removed; FACP relocated cleanly to left side of Main Entrance door!)
+      addFireAlarmWallStation(-6.488, 4.24, Math.PI / 2); // Main Entrance Left Side: Manual Call Point (1.40m) + Strobe/Sounder (2.24m)
 
       // Illuminated Green LED EXIT Signs above main exits
       addExitSign(-6.45, 2.34, 3.26, Math.PI / 2);  // Above Main Entrance Door (facing into Reception)
@@ -5332,16 +5570,36 @@
       addFireExtinguisher(-1.312, 1.85,  Math.PI / 2); // Main Corridor near Pantry & Workspace
       addFireExtinguisher(-3.72, -2.865, Math.PI);    // Outside Server Room (CO2 Extinguisher)
 
-      // Red Fire Alarm Control Panel (FACP) in Server Room next to Electrical DB
-      const facp = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.50, 0.38), mepFireRedMat);
-      facp.position.set(-3.99, 1.62, -1.66);
-      mepWallGroup.add(facp);
-      const facpLcd = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.08, 0.16), mepLcdCyanMat);
-      facpLcd.position.set(-3.93, 1.72, -1.66);
-      mepWallGroup.add(facpLcd);
-      const facpLed = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.025, 0.025), fLedGreen);
-      facpLed.position.set(-3.93, 1.56, -1.58);
-      mepWallGroup.add(facpLed);
+      // Red Fire Alarm Control Panel (FACP) mounted flush on LEFT side of Main Entrance Door (x = -6.488, z = 4.64, facing +X into Reception!)
+      {
+        const facpGroup = new THREE.Group();
+        facpGroup.position.set(-6.488, 1.56, 4.64);
+        facpGroup.rotation.y = Math.PI / 2;
+        const facpCabinet = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.48, 0.10), mepFireRedMat);
+        facpCabinet.position.z = 0.05;
+        facpCabinet.castShadow = true;
+        facpGroup.add(facpCabinet);
+        const facpBezel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.30, 0.012), fBlackMetal);
+        facpBezel.position.set(0, 0.04, 0.102);
+        facpGroup.add(facpBezel);
+        const facpLcd = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.075, 0.008), mepLcdCyanMat);
+        facpLcd.position.set(-0.04, 0.11, 0.108);
+        facpGroup.add(facpLcd);
+        const facpLedOk = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.008), fLedGreen);
+        facpLedOk.position.set(0.10, 0.12, 0.108);
+        facpGroup.add(facpLedOk);
+        const facpLedFire = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.008), mepRedGlowMat);
+        facpLedFire.position.set(0.10, 0.08, 0.108);
+        facpGroup.add(facpLedFire);
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 4; c++) {
+            const kBtn = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.020, 0.008), eSteelMat);
+            kBtn.position.set(-0.09 + c * 0.042, -0.02 - r * 0.036, 0.108);
+            facpGroup.add(kBtn);
+          }
+        }
+        mepWallGroup.add(facpGroup);
+      }
     }
 
     // =========================================================================
@@ -5878,13 +6136,13 @@
       { room: 'MAIN ENTRANCE & RECEPTION', pos: [-7.35, WT_EYE_H,  3.26], look: [-1.45, 1.56,  3.36], pace: 0.72 },
       { room: 'RECEPTION & BVS GLOBAL',    pos: [-5.35, WT_EYE_H,  3.30], look: [-1.43, 1.62,  3.36], pace: 0.55 },
       { room: 'RECEPTION & BVS GLOBAL',    pos: [-3.95, WT_EYE_H,  3.52], look: [-1.43, 1.60,  3.45], pace: 0.45 },
-      { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-3.30, WT_EYE_H,  4.25], look: [-3.80, 1.44,  7.75], pace: 0.48 },
-      { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-1.95, WT_EYE_H,  5.35], look: [-3.40, 1.42,  7.20], pace: 0.72 },
-      // 2. Main Corridor into Meeting Room (showcases 65" TV, 2.80m walnut conference table, 8 teal chairs & full North modular acoustic wall!)
+      { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-3.30, WT_EYE_H,  4.25], look: [-3.58, 1.52,  7.90], pace: 0.45 },
+      { room: 'RECEPTION TV & LOUNGE',     pos: [-2.10, WT_EYE_H,  5.65], look: [-0.58, 1.38,  7.68], pace: 0.55 },
+      // 2. Main Corridor into Meeting Room (showcases 65" TV, room-aligned walnut conference table, 8 teal chairs & full North modular acoustic wall!)
       { room: 'MEETING ROOM APPROACH',     pos: [-0.15, WT_EYE_H,  5.60], look: [ 0.66, 1.50,  6.70], pace: 0.85 },
-      { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 1.80, 1.36,  8.75], pace: 0.72 },
-      { room: 'MEETING ROOM',              pos: [ 0.45, WT_EYE_H,  7.75], look: [-0.35, 1.50,  8.15], pace: 0.46 },
-      { room: 'MEETING ROOM',              pos: [ 0.42, WT_EYE_H,  8.85], look: [ 2.75, 1.50,  6.75], pace: 0.40 },
+      { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 1.50, 1.32,  8.95], pace: 0.72 },
+      { room: 'MEETING ROOM',              pos: [ 0.52, WT_EYE_H,  7.48], look: [-0.55, 1.50,  7.90], pace: 0.46 },
+      { room: 'MEETING ROOM',              pos: [ 0.55, WT_EYE_H,  9.48], look: [ 2.65, 1.48,  6.75], pace: 0.42 },
       { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 0.85, 1.48,  5.45], pace: 0.82 },
       // 3. Director Room Executive Tour
       { room: 'DIRECTOR ROOM',             pos: [ 0.65, WT_EYE_H,  5.52], look: [ 2.20, 1.48,  4.85], pace: 0.82 },
