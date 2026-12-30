@@ -899,7 +899,7 @@
 
     const jotunTex = createJotunTextureTextures();
 
-    // Official BVS Global Logo Textures (downloaded from bvsglobal.com official SVG + 3D Side-Lit LED layers)
+    // Official BVS Global Brushed Antique Bronze 3D Logo Textures (1:1 match to client photo + 3000K Side-Lit LED layers)
     const texLoader = new THREE.TextureLoader();
     function loadLogoTex(url) {
       const t = texLoader.load(url);
@@ -907,25 +907,35 @@
       t.anisotropy = 8;
       return t;
     }
-    const bvsMainFaceTex = loadLogoTex('bvs-logo-main-face.png?v=2');
-    const bvsTaglineTex  = loadLogoTex('bvs-logo-tagline.png?v=2');
-    const bvsGoldTex     = loadLogoTex('bvs-logo-gold.png');
-    const bvsHaloTex     = loadLogoTex('bvs-logo-halo.png?v=2');
-    const bvsHaloAddTex  = loadLogoTex('bvs-logo-halo-add.png?v=2');
-    const bvsEdgeTex     = loadLogoTex('bvs-logo-sidelit-edge.png?v=2');
+    const bvsMainFaceTex   = loadLogoTex('bvs-logo-bronze-face.png?v=3');
+    const bvsBronzeBumpTex = texLoader.load('bvs-logo-bronze-bump.png?v=3');
+    bvsBronzeBumpTex.anisotropy = 8;
+    const bvsTaglineTex    = loadLogoTex('bvs-logo-tagline-dark.png?v=3');
+    const bvsGoldTex       = loadLogoTex('bvs-logo-gold.png');
+    const bvsHaloTex       = loadLogoTex('bvs-logo-bronze-halo.png?v=3');
+    const bvsHaloAddTex    = loadLogoTex('bvs-logo-bronze-halo-add.png?v=3');
+    const bvsEdgeTex       = loadLogoTex('bvs-logo-bronze-edge.png?v=3');
+
+    // Photorealistic Multi-Tone CNC-Cut Wooden World Map Textures (Reception SW Angled Wall)
+    const worldMapFaceTex   = loadLogoTex('world-map-wood-face.png?v=1');
+    const worldMapEdgeTex   = loadLogoTex('world-map-wood-edge.png?v=1');
+    const worldMapHaloTex   = loadLogoTex('world-map-wood-halo.png?v=1');
+    const worldMapShadowTex = loadLogoTex('world-map-wood-shadow.png?v=1');
+    const worldMapBumpTex   = texLoader.load('world-map-wood-bump.png?v=1');
+    worldMapBumpTex.anisotropy = 8;
 
     let bvsSignLedMeshes = [];
 
-    // Reusable 3D Side-Lit 3000K LED Channel-Letter Signage Builder:
-    // - Bright 3000K side-lit acrylic channel letters + additive wall-wash halo for ONLY the Logo & "BVS GLOBAL"
-    // - Flat non-illuminated 3D cutout letters (ZERO light) for "Government Relations - Since 2010"
+    // Reusable 3D Brushed Antique Bronze Side-Lit 3000K LED Channel-Letter Signage Builder:
+    // - Sculpted 3D beveled brushed bronze double-chevron & "BVS GLOBAL" with bright warm 3000K backlit/side-lit halo
+    // - Bold matte dark-charcoal unlit 3D cutout letters (ZERO LED glow) for "Government Relations - Since 2010"
     // Facing local +Z; attach & rotate on any wall!
     function createSideLitBvsSign(widthM, useGoldFace = false) {
       const aspect = 623 / 1371;
       const heightM = widthM * aspect;
       const sg = new THREE.Group();
 
-      // Layer 0a: Crisp inner 3000K warm LED halo directly behind Logo + "BVS GLOBAL" ONLY
+      // Layer 0a: Crisp inner 3000K warm cream-gold backlit LED halo behind Logo + "BVS GLOBAL" ONLY
       const haloMat = new THREE.MeshBasicMaterial({
         map: bvsHaloTex,
         transparent: true,
@@ -938,24 +948,24 @@
       sg.add(haloMesh);
       bvsSignLedMeshes.push(haloMesh);
 
-      // Layer 0b: Wide additive 3000K golden LED wall-wash bloom (high visibility on warm stone wall!)
+      // Layer 0b: Soft additive 3000K warm LED wall-wash bloom
       const haloAddMat = new THREE.MeshBasicMaterial({
         map: bvsHaloAddTex,
         transparent: true,
-        opacity: 0.88,
+        opacity: 0.78,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide
       });
-      const haloAddMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM * 1.05, heightM * 1.05), haloAddMat);
+      const haloAddMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM * 1.04, heightM * 1.04), haloAddMat);
       haloAddMesh.position.z = 0.003;
       sg.add(haloAddMesh);
       bvsSignLedMeshes.push(haloAddMesh);
 
-      // Layers 1..9: Dense 24mm thick glowing 3000K side-lit acrylic side-returns (Logo + "BVS GLOBAL" ONLY!)
+      // Layers 1..9: Dense 25mm thick glowing 3000K side-lit acrylic side-returns (Logo + "BVS GLOBAL" ONLY!)
       const edgeMat = new THREE.MeshBasicMaterial({
         map: bvsEdgeTex,
-        color: 0xffeba8,
+        color: 0xfff0cc,
         transparent: true,
         opacity: 1.0,
         depthWrite: false,
@@ -968,29 +978,43 @@
         bvsSignLedMeshes.push(edgeLayer);
       }
 
-      // Layer 10: Crisp official Logo + "BVS GLOBAL" opaque front face cap at z = 0.031m (31mm proud 3D letters!)
+      // Layer 10: Sculpted 3D Brushed Antique Bronze beveled metal front face cap at z = 0.031m (31mm proud 3D channel letters!)
       const frontMat = new THREE.MeshStandardMaterial({
         map: useGoldFace ? bvsGoldTex : bvsMainFaceTex,
+        bumpMap: useGoldFace ? null : bvsBronzeBumpTex,
+        bumpScale: useGoldFace ? 0 : 0.014,
         transparent: true,
         alphaTest: 0.18,
-        roughness: useGoldFace ? 0.25 : 0.30,
-        metalness: useGoldFace ? 0.85 : 0.26,
+        roughness: useGoldFace ? 0.25 : 0.28,
+        metalness: useGoldFace ? 0.85 : 0.36,
         side: THREE.DoubleSide
       });
       const frontMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), frontMat);
       frontMesh.position.z = 0.031;
       sg.add(frontMesh);
 
-      // Tagline ("Government Relations - Since 2010"): non-lit flat 3D solid cutout pinned flush to wall (ZERO LED light!)
+      // Tagline ("Government Relations - Since 2010"): bold matte dark charcoal 3D solid cutout pinned flush to wall (ZERO LED light!)
+      const tagShadowMat = new THREE.MeshBasicMaterial({
+        map: bvsTaglineTex,
+        color: 0x0f1115,
+        transparent: true,
+        opacity: 0.28,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+      const tagShadow = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), tagShadowMat);
+      tagShadow.position.set(0.004, -0.004, 0.002);
+      sg.add(tagShadow);
+
       const tagMat = new THREE.MeshStandardMaterial({
         map: bvsTaglineTex,
         transparent: true,
         alphaTest: 0.20,
-        roughness: 0.42,
-        metalness: 0.18,
+        roughness: 0.45,
+        metalness: 0.16,
         side: THREE.DoubleSide
       });
-      for (const dz of [0.004, 0.007]) {
+      for (const dz of [0.004, 0.007, 0.010]) {
         const tagMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), tagMat);
         tagMesh.position.z = dz;
         sg.add(tagMesh);
@@ -2529,9 +2553,6 @@
     createDirectorExecDesk(4.18, 5.38, 1.30, 0.68, Math.PI);
     createCreamExecChair(4.18, 6.02, Math.PI);
 
-    // Tall corner potted plant near the curved East window wall (Page 8)
-    createPlant(5.58, 3.40, 1.15);
-
     // --- 2. MEETING ROOM (Rotated & Room-Aligned 2.55m x 1.16m Conference Table + 8 Teal Chairs + TV on West Angled Wall) ---
     const fTealVelvet = new THREE.MeshStandardMaterial({ color: 0x0f5c64, roughness: 0.78, metalness: 0.02 });
     function createTealConfChair(x, z, rotY, parent = furnitureGroup) {
@@ -2607,12 +2628,11 @@
     tvGroup.add(tvScreen);
     furnitureGroup.add(tvGroup);
 
-    // --- 2b. RECEPTION ROOM 65" TV UNIT (Exact Backside of Meeting Room Wall facing into Reception & Lounge!) ---
+    // --- 2b. RECEPTION ROOM WALL-MOUNTED 65" TV (Exact Backside of Meeting Room Wall facing Reception — clean wall-mount, no bottom box!) ---
     // Reception SE angled wall: (0.077, 6.5514) -> (-1.4329, 9.1063), len=2.97m, rotY=-2.1046, outward normal=(-0.861, -0.509)
-    // Centered cleanly at t=0.44 (-0.587, 7.676), proud +0.013m of the Jotun finish (zero Z-fighting, clear of SE corner plant & Walk-in Pod!)
     {
-      const rtvX = -0.587 + (-0.861) * 0.014;
-      const rtvZ =  7.676 + (-0.509) * 0.014;
+      const rtvX = -0.633 + (-0.861) * 0.014;
+      const rtvZ =  7.752 + (-0.509) * 0.014;
       const recTvUnit = new THREE.Group();
       recTvUnit.position.set(rtvX, 0, rtvZ);
       recTvUnit.rotation.y = -2.1046;
@@ -2626,36 +2646,6 @@
       rTvScreen.position.set(0, 1.56, 0.045);
       registerPowerScreen(rTvScreen, fScreenRecTvOn, fScreen);
       recTvUnit.add(rTvScreen);
-
-      // Sleek Floating Modern Walnut & White-Marble TV Media Console Unit directly below TV (1.80m × 0.34m × 0.32m)
-      const conW = 1.80, conH = 0.30, conD = 0.32, conY = 0.34;
-      const conBody = new THREE.Mesh(new THREE.BoxGeometry(conW, conH, conD), fWalnut);
-      conBody.position.set(0, conY + conH / 2, conD / 2);
-      conBody.castShadow = true;
-      conBody.receiveShadow = true;
-      recTvUnit.add(conBody);
-      // Crisp white Calacatta-style quartz top slab
-      const conTop = new THREE.Mesh(new THREE.BoxGeometry(conW + 0.02, 0.028, conD + 0.015), fWhiteTop);
-      conTop.position.set(0, conY + conH + 0.014, conD / 2 + 0.005);
-      conTop.castShadow = true;
-      conTop.receiveShadow = true;
-      recTvUnit.add(conTop);
-      // Vertical fluted walnut front slats across console doors + brushed-gold center accent rail
-      for (let fx = -conW / 2 + 0.04; fx <= conW / 2 - 0.04; fx += 0.048) {
-        const flute = new THREE.Mesh(new THREE.BoxGeometry(0.024, conH - 0.03, 0.014), fCarvedWood);
-        flute.position.set(fx, conY + conH / 2, conD + 0.006);
-        recTvUnit.add(flute);
-      }
-      const conGoldTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(conW + 0.01, 0.012, 0.012),
-        new THREE.MeshStandardMaterial({ color: 0xdfb458, roughness: 0.22, metalness: 0.88 })
-      );
-      conGoldTrim.position.set(0, conY + conH - 0.006, conD + 0.012);
-      recTvUnit.add(conGoldTrim);
-      // Subtle warm 3000K under-cabinet floating LED strip
-      const conLed = new THREE.Mesh(new THREE.BoxGeometry(conW - 0.14, 0.010, 0.022), new THREE.MeshBasicMaterial({ color: 0xffdf9e }));
-      conLed.position.set(0, conY - 0.005, conD * 0.45);
-      recTvUnit.add(conLed);
 
       furnitureGroup.add(recTvUnit);
     }
@@ -2914,9 +2904,6 @@
     createCadWestRowWithCabinet(-2.22, -1.62, [-10.89, -9.69, -8.49]); // West-North: 3 desks + 3.60m cabinet
     createCadWestRowWithCabinet(-2.22, -1.62, [ -5.85, -4.65, -3.45]); // West-South: 3 desks + 3.60m cabinet
 
-    createPlant(-3.65, -11.15, 1.05);
-    createPlant( 3.25, -11.15, 1.05);
-
     // --- 10. GREEN-HATCHED CORRIDOR CABINETS + SOUTH OPEN AREA WORKSTATIONS ---
     // Full-height floor-to-ceiling built-in cabinet builder (two-tier doors: lower to 2.10m + upper to ceiling)
     function createFullHeightCabinet(parent, x, z, w, totalH, d, doorSide, doorCount, bodyMat = fWalnut, doorMat = fLightWood) {
@@ -3082,10 +3069,10 @@
         dwGroup.add(vLed);
       }
 
-      // 3. Official BVS Global 3D Side-Lit 3000K LED Channel-Letter Logo centered on the warm taupe stone wall
-      // (Bright 3000K side-lit LED on Logo + "BVS GLOBAL" ONLY; "Government Relations - Since 2010" unlit!)
+      // 3. Official BVS Global Brushed Antique Bronze 3D Side-Lit 3000K LED Channel-Letter Logo centered on the Reception wall
+      // (Warm 3000K side-lit/backlit LED on Double Chevrons + "BVS GLOBAL" ONLY; "Government Relations - Since 2010" unlit matte charcoal!)
       const logoCenterY = Math.min(1.82, ceilingH - 0.74);
-      const recBvsSign = createSideLitBvsSign(1.16, false);
+      const recBvsSign = createSideLitBvsSign(1.18, false);
       recBvsSign.rotation.y = -Math.PI / 2;
       recBvsSign.position.set(-0.034, logoCenterY, 0);
       dwGroup.add(recBvsSign);
@@ -3342,31 +3329,12 @@
     appleDot.position.set(0.008, 1.14, 0);
     recGroup.add(appleDot);
 
-    // h) Lush white floral lily bouquet in low vase on the right (South) counter end (exact photo match!)
-    const flowerBase = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.08, 0.11, 16), fPot);
-    flowerBase.position.set(-0.04, frontH + 0.055, 0.78);
-    recGroup.add(flowerBase);
-    const fWhiteBloom = new THREE.MeshStandardMaterial({ color: 0xfefcf5, roughness: 0.65 });
-    for (let fl = 0; fl < 9; fl++) {
-      const fa = (fl / 9) * Math.PI * 2;
-      const fr = fl < 3 ? 0.04 : 0.12;
-      const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 0), fPlant);
-      leaf.position.set(-0.04 + Math.cos(fa) * fr, frontH + 0.14, 0.78 + Math.sin(fa) * fr);
-      recGroup.add(leaf);
-      const bloom = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), fWhiteBloom);
-      bloom.position.set(-0.04 + Math.cos(fa + 0.3) * (fr * 0.9), frontH + 0.21 + (fl % 2) * 0.04, 0.78 + Math.sin(fa + 0.3) * (fr * 0.9));
-      recGroup.add(bloom);
-    }
-
     // Subtle warm floor grazing light in front of the diagonal LED flutes
     const recGlow = new THREE.PointLight(0xffe6b3, 1.1, 4.5, 1.6);
     recGlow.position.set(-0.75, 0.65, -0.35);
     recGroup.add(recGlow);
 
     furnitureGroup.add(recGroup);
-
-    // Tall green potted fiddle-leaf plant in dark charcoal planter beside the left (North) end of Reception Desk (photo match!)
-    createPlant(-2.32, 2.38, 0.92);
 
     // Teal receptionist swivel chair behind the desk (matching Page 4)
     createTealConfChair(-1.94, 3.36, -Math.PI / 2);
@@ -3452,13 +3420,7 @@
       leg.castShadow = true;
       ctGroup.add(leg);
     }
-    // Center clear glass vase with greenery + 2 small ceramic bowls (exact match to photo!)
-    const ctVase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.18, 12), glassDoorMat);
-    ctVase.position.set(0, 0.49, 0);
-    ctGroup.add(ctVase);
-    const ctSprig = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 1), fPlant);
-    ctSprig.position.set(0, 0.64, 0);
-    ctGroup.add(ctSprig);
+    // 2 small minimalist ceramic bowls on coffee table (flower vase/greenery removed)
     const bowl1 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.045, 0.055, 14), fBlackMetal);
     bowl1.position.set(-0.20, 0.43, 0.12);
     ctGroup.add(bowl1);
@@ -3539,9 +3501,6 @@
     // Place both Walk-in Customer Pods aligned parallel to the angled SW wall (rotY = -0.5113) right in front of the World Map!
     createWalkInPod(-3.12, 6.95, -0.5113);
     createWalkInPod(-2.02, 7.57, -0.5113);
-
-    // Tall lush corner tropical plant in the far SE corner of Reception (exact match to photo!)
-    createPlant(-1.72, 8.35, 1.12);
 
     // =========================================================================
     // TOGGLEABLE FULL 3D CAD DIMENSIONS: ALL WALLS, DOORS, GLASS, CURTAIN WALLS, HEIGHTS & ROOM SIZES
@@ -4183,177 +4142,87 @@
       // South divider wall (north face z=1.935, x=6.49..4.21)
       addJotunWallFinish(6.49,  1.935, 4.21,  1.935, 0.006);
 
-      // --- 1. CLIENT LOUNGE / RECEPTION: TRUE 3D EXTRUDED MULTI-TONE WOODEN CNC-CUT WORLD MAP (0.0mm flush on SW Angled Wall) ---
+      // --- 1. CLIENT LOUNGE / RECEPTION: PHOTOREALISTIC 3D EXTRUDED MULTI-TONE CNC-CUT WOODEN WORLD MAP (0.0mm flush on SW Angled Wall) ---
       // Exact wall edge: (-1.433, 9.106) -> (-5.735, 6.697), mid=(-3.584, 7.902), rotY=2.6311, inward normal=(0.489, -0.872)
       {
         const mapGroup = new THREE.Group();
         mapGroup.position.set(-3.584 + 0.489 * 0.015, Math.min(1.66, ceilingH - 0.90), 7.902 - 0.872 * 0.015);
         mapGroup.rotation.y = 2.6311;
 
-        // Procedural natural wood-grain CNC plank textures in 4 warm tones (Walnut, Teak, Honey Oak, Light Birch)
-        function makeCncWoodMat(baseHex, grainHex, rough = 0.48) {
-          const c = document.createElement('canvas');
-          c.width = 256; c.height = 256;
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = baseHex;
-          ctx.fillRect(0, 0, 256, 256);
-          for (let y = 0; y < 256; y += 3) {
-            ctx.fillStyle = grainHex;
-            ctx.globalAlpha = 0.08 + Math.random() * 0.14;
-            ctx.fillRect(0, y, 256, 1 + Math.random() * 2.2);
-          }
-          ctx.globalAlpha = 0.10;
-          ctx.strokeStyle = grainHex;
-          for (let k = 0; k < 14; k++) {
-            ctx.lineWidth = 1 + Math.random() * 1.5;
-            ctx.beginPath();
-            const sy = Math.random() * 256;
-            ctx.moveTo(0, sy);
-            ctx.bezierCurveTo(85, sy + (Math.random() - 0.5) * 18, 170, sy + (Math.random() - 0.5) * 18, 256, sy + (Math.random() - 0.5) * 8);
-            ctx.stroke();
-          }
-          const tex = new THREE.CanvasTexture(c);
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(1.4, 1.4);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          return new THREE.MeshStandardMaterial({ map: tex, roughness: rough, metalness: 0.04 });
+        const mapW = 3.16;
+        const mapH = mapW * (900 / 1600); // 1.778m tall exact 16:9 realistic coastlines!
+
+        // Layer 0: Subtle natural wall contact drop shadow offset slightly down-right
+        const mapShadowMat = new THREE.MeshBasicMaterial({
+          map: worldMapShadowTex,
+          transparent: true,
+          opacity: 0.72,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        const mapShadow = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapShadowMat);
+        mapShadow.position.set(0.012, -0.014, 0.002);
+        mapGroup.add(mapShadow);
+
+        // Layer 1a: Crisp organic warm 3000K LED backlit wall-wash halo radiating behind EVERY coastline & island!
+        const mapHaloMat = new THREE.MeshBasicMaterial({
+          map: worldMapHaloTex,
+          transparent: true,
+          opacity: 0.88,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        const mapHalo = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapHaloMat);
+        mapHalo.position.z = 0.004;
+        mapGroup.add(mapHalo);
+        bvsSignLedMeshes.push(mapHalo);
+
+        // Layer 1b: Subtle warm golden additive glow bloom around landmasses
+        const mapHaloAddMat = new THREE.MeshBasicMaterial({
+          map: worldMapHaloTex,
+          color: 0xffd584,
+          transparent: true,
+          opacity: 0.42,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        const mapHaloAdd = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapHaloAddMat);
+        mapHaloAdd.position.z = 0.005;
+        mapGroup.add(mapHaloAdd);
+        bvsSignLedMeshes.push(mapHaloAdd);
+
+        // Layers 2..10: 9 stacked darkened CNC laser-cut wood plank side-return layers (22mm real 3D physical thickness off the wall!)
+        const mapEdgeMat = new THREE.MeshStandardMaterial({
+          map: worldMapEdgeTex,
+          transparent: true,
+          alphaTest: 0.28,
+          roughness: 0.74,
+          metalness: 0.02,
+          side: THREE.DoubleSide
+        });
+        for (const dz of [0.008, 0.010, 0.012, 0.014, 0.016, 0.018, 0.020, 0.022, 0.024]) {
+          const edgeLayer = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapEdgeMat);
+          edgeLayer.position.z = dz;
+          mapGroup.add(edgeLayer);
         }
 
-        const mWoodWalnut = makeCncWoodMat('#603c22', '#2c180b', 0.46);
-        const mWoodTeak   = makeCncWoodMat('#8c5a34', '#4a2b14', 0.48);
-        const mWoodOak    = makeCncWoodMat('#ba8652', '#6e4724', 0.50);
-        const mWoodBirch  = makeCncWoodMat('#d8bd98', '#997750', 0.52);
-        const mWoodCncEdge = new THREE.MeshStandardMaterial({ color: 0x382112, roughness: 0.72, metalness: 0.02 }); // Laser/CNC darkened wood edge!
-        const woodPalette = [mWoodWalnut, mWoodTeak, mWoodOak, mWoodBirch];
-
-        // Geographic (lon, lat) -> local wall (x, y) in meters (2.82m wide × 1.42m tall)
-        const mapW = 2.82, mapH = 1.42;
-        function geoToXY(lon, lat) {
-          const x = ((lon - 8) / 356) * mapW;
-          const y = ((lat - 14) / 138) * mapH;
-          return [x, y];
-        }
-
-        // Authentic multi-layer CNC-cut continent & regional wooden puzzle polygons: [pts(lon,lat), woodIdx, depthM]
-        const cncRegions = [
-          // North America — Alaska & Canada
-          [[[-166,62],[-158,70],[-136,70],[-114,68],[-94,69],[-80,63],[-64,60],[-56,52],[-64,45],[-78,44],[-95,49],[-124,49],[-132,56],[-146,60],[-160,56]], 2, 0.020],
-          // USA
-          [[[-124,49],[-95,49],[-78,44],[-67,45],[-74,38],[-80,26],[-83,30],[-97,26],[-105,31],[-117,32],[-124,41]], 0, 0.026],
-          // Mexico & Central America
-          [[[-117,32],[-105,31],[-97,26],[-96,19],[-88,21],[-84,11],[-78,8],[-82,9],[-92,15],[-106,21],[-112,28]], 1, 0.017],
-          // Greenland
-          [[[-52,61],[-44,60],[-22,70],[-18,80],[-38,82],[-58,76],[-54,68]], 3, 0.022],
-          // Cuba / Caribbean
-          [[[-84,22],[-75,20],[-74,21],[-82,23]], 1, 0.014],
-          // South America — North & Brazil
-          [[[-78,9],[-70,12],[-60,8],[-49,1],[-35,-6],[-39,-16],[-48,-25],[-58,-22],[-68,-16],[-75,-6],[-81,-4],[-78,3]], 1, 0.024],
-          // South America — Andes, Argentina & Patagonia
-          [[[-75,-6],[-68,-16],[-58,-22],[-48,-25],[-54,-34],[-64,-42],[-68,-54],[-74,-52],[-73,-38],[-71,-20]], 2, 0.018],
-          // Western & Central Europe
-          [[[-9,37],[-9,43],[-2,44],[-4,48],[4,52],[12,55],[24,55],[28,46],[24,38],[16,40],[12,44],[4,43],[-2,37]], 3, 0.020],
-          // Scandinavia
-          [[[5,59],[10,64],[18,69],[28,71],[30,64],[22,60],[16,56],[10,58]], 2, 0.021],
-          // UK & Ireland
-          [[[-6,51],[-5,58],[-1,58],[2,52],[-2,50]], 0, 0.017],
-          // Iceland
-          [[[-24,64],[-14,64],[-14,66],[-24,66]], 3, 0.015],
-          // Africa — North & Sahara
-          [[[-17,15],[-13,28],[-6,35],[10,37],[25,32],[33,31],[40,18],[35,10],[18,8],[2,6],[-10,6]], 2, 0.021],
-          // Africa — Central, East & Southern
-          [[[8,8],[18,8],[35,10],[43,12],[51,11],[41,-4],[40,-15],[33,-26],[20,-34],[14,-24],[12,-8]], 0, 0.026],
-          // Madagascar
-          [[[44,-25],[48,-25],[50,-13],[47,-14]], 1, 0.017],
-          // Russia & Northern Asia
-          [[[28,58],[38,68],[60,70],[96,74],[136,72],[170,66],[164,56],[140,54],[132,44],[118,50],[86,49],[60,51],[42,48],[30,52]], 1, 0.023],
-          // Middle East & Arabian Peninsula (UAE / Dubai highlight!)
-          [[[27,41],[42,42],[56,38],[61,25],[59,22],[52,16],[43,13],[36,28],[34,36]], 2, 0.026],
-          // India & South Asia
-          [[[61,25],[72,34],[82,30],[92,26],[88,21],[80,12],[77,8],[72,18],[68,24]], 0, 0.024],
-          // China, East & SE Asia
-          [[[74,36],[86,49],[118,50],[132,44],[128,36],[122,30],[114,22],[108,14],[102,10],[98,16],[92,26],[82,30]], 2, 0.025],
-          // Japan
-          [[[131,32],[136,35],[141,40],[145,44],[142,45],[138,39],[133,35],[130,33]], 0, 0.018],
-          // Philippines
-          [[[120,18],[123,18],[126,9],[123,7],[121,12]], 1, 0.015],
-          // Indonesia (Sumatra, Java, Borneo, Sulawesi) + Papua New Guinea
-          [[[95,5],[105,-5],[103,-6],[96,2]], 0, 0.015],
-          [[[106,-6],[115,-8],[115,-9],[106,-7]], 2, 0.015],
-          [[[109,2],[118,6],[118,-3],[110,-3]], 1, 0.017],
-          [[[131,-2],[148,-8],[150,-10],[138,-6],[131,-4]], 2, 0.016],
-          // Australia
-          [[[114,-22],[122,-17],[131,-12],[137,-15],[142,-11],[146,-18],[153,-28],[150,-37],[139,-36],[129,-32],[115,-34],[113,-27]], 1, 0.024],
-          // Tasmania
-          [[[145,-41],[148,-41],[147,-43],[145,-43]], 0, 0.015],
-          // New Zealand (North & South Islands)
-          [[[173,-35],[178,-38],[175,-41],[173,-39]], 2, 0.017],
-          [[[167,-46],[172,-43],[174,-41],[170,-43]], 2, 0.017]
-        ];
-
-        // Organic warm 3000K backlit LED contour halo canvas matching exact continent silhouettes (just like reference photo!)
-        const glowC = document.createElement('canvas');
-        glowC.width = 1024; glowC.height = 512;
-        const gCtx = glowC.getContext('2d');
-        gCtx.clearRect(0, 0, 1024, 512);
-        gCtx.save();
-        gCtx.filter = 'blur(16px)';
-        gCtx.fillStyle = 'rgba(255, 206, 128, 0.85)';
-        const glowPadX = 0.24, glowPadY = 0.20;
-        const glowW = mapW + glowPadX * 2, glowH = mapH + glowPadY * 2;
-        for (const [pts] of cncRegions) {
-          gCtx.beginPath();
-          pts.forEach(([lon, lat], idx) => {
-            const [wx, wy] = geoToXY(lon, lat);
-            const u = ((wx + glowW / 2) / glowW) * 1024;
-            const v = (1 - (wy + glowH / 2) / glowH) * 512;
-            if (idx === 0) gCtx.moveTo(u, v); else gCtx.lineTo(u, v);
-          });
-          gCtx.closePath();
-          gCtx.fill();
-        }
-        gCtx.restore();
-        const glowTex = new THREE.CanvasTexture(glowC);
-        glowTex.colorSpace = THREE.SRGBColorSpace;
-        const glowPlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(glowW, glowH),
-          new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0.78, depthWrite: false, side: THREE.DoubleSide })
-        );
-        glowPlane.position.z = 0.004;
-        mapGroup.add(glowPlane);
-        bvsSignLedMeshes.push(glowPlane);
-
-        // Extrude every CNC-cut wooden polygon with crisp chamfered bevels & dark laser-cut side edges!
-        for (const [pts, woodIdx, depthM] of cncRegions) {
-          const shape = new THREE.Shape();
-          pts.forEach(([lon, lat], idx) => {
-            const [wx, wy] = geoToXY(lon, lat);
-            if (idx === 0) shape.moveTo(wx, wy); else shape.lineTo(wx, wy);
-          });
-          shape.closePath();
-
-          const geo = new THREE.ExtrudeGeometry(shape, {
-            depth: depthM,
-            bevelEnabled: true,
-            bevelThickness: 0.003,
-            bevelSize: 0.0025,
-            bevelSegments: 2
-          });
-          const piece = new THREE.Mesh(geo, [woodPalette[woodIdx], mWoodCncEdge]);
-          piece.position.z = 0.008;
-          piece.castShadow = true;
-          piece.receiveShadow = true;
-          mapGroup.add(piece);
-        }
-
-        // Subtle brushed-gold CNC pin marker highlighting Dubai / UAE (lon 55.3, lat 25.2)!
-        const [dubX, dubY] = geoToXY(55.3, 25.2);
-        const dubPin = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.015, 0.015, 0.014, 14),
-          fDirBrass
-        );
-        dubPin.rotation.x = Math.PI / 2;
-        dubPin.position.set(dubX, dubY, 0.042);
-        mapGroup.add(dubPin);
+        // Layer 11: Photorealistic Multi-Tone Walnut / Teak / Honey Oak / Birch CNC Wood Face with wood-grain & country-border bump relief!
+        const mapFaceMat = new THREE.MeshStandardMaterial({
+          map: worldMapFaceTex,
+          bumpMap: worldMapBumpTex,
+          bumpScale: 0.012,
+          transparent: true,
+          alphaTest: 0.24,
+          roughness: 0.46,
+          metalness: 0.04,
+          side: THREE.DoubleSide
+        });
+        const mapFace = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapFaceMat);
+        mapFace.position.z = 0.026;
+        mapFace.castShadow = true;
+        mapFace.receiveShadow = true;
+        mapGroup.add(mapFace);
 
         wallDesignGroup.add(mapGroup);
       }
@@ -4767,7 +4636,7 @@
           dirCabinetGroup.add(ring);
         }
 
-        // Bay 2 (on shelf 1.78): small framed desk award + white ceramic planter with greenery + neat horizontal books
+        // Bay 2 (on shelf 1.78): small framed desk award + neat horizontal books (plant pot removed)
         if (shelfLevels.length >= 2) {
           const s2 = shelfLevels[1] + 0.016;
           const miniFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.018), fDirBrass);
@@ -4778,15 +4647,6 @@
           const miniMat = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.21), fWhiteTop);
           miniMat.position.set(0, 0, 0.010);
           miniFrame.add(miniMat);
-
-          const miniPot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.10, 14), fWhiteTop);
-          miniPot.position.set(cabX - 0.02, s2 + 0.05, cabZMid + 0.02);
-          miniPot.castShadow = true;
-          dirCabinetGroup.add(miniPot);
-          const miniLeaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 1), fPlant);
-          miniLeaf.position.set(cabX - 0.02, s2 + 0.145, cabZMid + 0.02);
-          miniLeaf.castShadow = true;
-          dirCabinetGroup.add(miniLeaf);
 
           const b2a = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.032, 0.17), decTeal);
           b2a.position.set(cabX + 0.30, s2 + 0.016, cabZMid);
