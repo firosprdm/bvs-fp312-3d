@@ -4562,11 +4562,11 @@
       { room: 'RECEPTION & BVS GLOBAL',    pos: [-3.95, WT_EYE_H,  3.52], look: [-1.43, 1.60,  3.45], pace: 0.45 },
       { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-3.30, WT_EYE_H,  4.25], look: [-3.80, 1.44,  7.75], pace: 0.48 },
       { room: 'CLIENT LOUNGE & WORLD MAP', pos: [-1.95, WT_EYE_H,  5.35], look: [-3.40, 1.42,  7.20], pace: 0.72 },
-      // 2. Main Corridor into Meeting Room
+      // 2. Main Corridor into Meeting Room (showcases 65" TV, 2.80m walnut conference table, 8 teal chairs & full North modular acoustic wall!)
       { room: 'MEETING ROOM APPROACH',     pos: [-0.15, WT_EYE_H,  5.60], look: [ 0.66, 1.50,  6.70], pace: 0.85 },
-      { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 1.95, 1.38,  8.65], pace: 0.75 },
-      { room: 'MEETING ROOM',              pos: [ 0.82, WT_EYE_H,  7.42], look: [ 2.45, 1.28,  8.95], pace: 0.42 },
-      { room: 'MEETING ROOM',              pos: [ 0.92, WT_EYE_H,  7.38], look: [-0.35, 1.48,  8.05], pace: 0.42 },
+      { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 1.80, 1.36,  8.75], pace: 0.72 },
+      { room: 'MEETING ROOM',              pos: [ 0.45, WT_EYE_H,  7.75], look: [-0.35, 1.50,  8.15], pace: 0.46 },
+      { room: 'MEETING ROOM',              pos: [ 0.42, WT_EYE_H,  8.85], look: [ 2.75, 1.50,  6.75], pace: 0.40 },
       { room: 'MEETING ROOM',              pos: [ 0.66, WT_EYE_H,  6.55], look: [ 0.85, 1.48,  5.45], pace: 0.82 },
       // 3. Director Room Executive Tour
       { room: 'DIRECTOR ROOM',             pos: [ 0.65, WT_EYE_H,  5.52], look: [ 2.20, 1.48,  4.85], pace: 0.82 },
@@ -4638,7 +4638,7 @@
     const wtProgress    = document.getElementById('wt-progress');
     const wtChips       = Array.from(document.querySelectorAll('.wt-chip'));
     // Bind exact hero eye-level jump targets to each room chip (Reception, Meeting, Director, Workspace, Managers, Pantry)
-    const wtChipKfIdx   = [1, 7, 12, 20, 25, 31];
+    const wtChipKfIdx   = [1, 8, 12, 20, 25, 31];
     wtChips.forEach((chip, idx) => {
       if (wtChipKfIdx[idx] !== undefined) chip.dataset.t = wtKfU[wtChipKfIdx[idx]].toFixed(4);
     });
@@ -4666,6 +4666,15 @@
     let wtLastPtrY      = 0;
     let wtManualPos     = false;
     const wtKeys        = {};
+
+    // Sample BOTH position & gaze splines at the EXACT same Catmull-Rom spline parameter s (mapped from arc-length u on wtPosCurve!)
+    // Guarantees 100% phase-locked eye-level framing with constant natural human walking speed!
+    function sampleWtCurves(u, outPos, outLook) {
+      const cu = Math.min(0.9999, Math.max(0, u));
+      const s = wtPosCurve.getUtoTmapping(cu);
+      wtPosCurve.getPoint(s, outPos);
+      wtLookCurve.getPoint(s, outLook);
+    }
 
     function getWtKeyframeAt(t) {
       const u = Math.min(0.9999, Math.max(0, t));
@@ -4715,8 +4724,7 @@
       controls.enabled = false;
 
       // Initialize gimbal directly at the start waypoint
-      wtPosCurve.getPointAt(wtT, wtCurPos);
-      wtLookCurve.getPointAt(wtT, wtCurLook);
+      sampleWtCurves(wtT, wtCurPos, wtCurLook);
       camera.position.copy(wtCurPos);
       camera.lookAt(wtCurLook);
 
@@ -4772,8 +4780,7 @@
       wtManualPos = false;
       wtYawOffset = 0;
       wtPitchOffset = 0;
-      wtPosCurve.getPointAt(wtT, wtCurPos);
-      wtLookCurve.getPointAt(wtT, wtCurLook);
+      sampleWtCurves(wtT, wtCurPos, wtCurLook);
       wtProgress.value = Math.round(wtT * 1000);
       updateWtRoomChipUI(wtT);
     }
@@ -4881,8 +4888,7 @@
           wtT += (metersPerSec / wtTotalLen) * dt;
           if (wtT >= 1.0) wtT -= 1.0; // Seamless loop!
 
-          wtPosCurve.getPointAt(wtT, tmpPos);
-          wtLookCurve.getPointAt(wtT, tmpLook);
+          sampleWtCurves(wtT, tmpPos, tmpLook);
 
           // Critically-damped steadycam gimbal smoothing (eliminates any robotic snap!)
           const posSmooth = 1 - Math.exp(-dt * 4.8);
