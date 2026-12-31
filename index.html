@@ -476,7 +476,6 @@
       .ico-btn svg { width: 16px; height: 16px; }
       #walkthrough-bar { padding: 8px 10px 9px; gap: 6px; }
       .wt-subhint { font-size: 10px; }
-      #point-editor-win { right: 8px; left: 8px; width: auto; top: 60px; max-height: 58vh; }
       #wt-pantilt-pad { right: 8px; bottom: 138px; transform: scale(0.92); transform-origin: bottom right; }
     }
 
@@ -555,246 +554,6 @@
       cursor: pointer;
     }
 
-    /* Interactive 3D Point & Element Editor Window */
-    .pill-btn.edit-accent {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(251, 191, 36, 0.55);
-      color: #fde68a;
-    }
-    .pill-btn.edit-accent.active {
-      background: rgba(245, 158, 11, 0.92);
-      border-color: #fcd34d;
-      color: #0f172a;
-      font-weight: 700;
-    }
-    #point-editor-win {
-      position: fixed;
-      top: 64px;
-      right: 14px;
-      width: 356px;
-      max-height: calc(100vh - 84px);
-      z-index: 45;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(15, 23, 42, 0.93);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-      color: #f1f5f9;
-      font-size: 12px;
-      overflow: hidden;
-    }
-    #point-editor-win.open { display: flex; }
-    .pe-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .pe-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fde68a;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pe-badge {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-      font-weight: 600;
-    }
-    .pe-close {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #cbd5e1;
-      border-radius: 7px;
-      padding: 3px 8px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-    .pe-banner {
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #cbd5e1;
-      font-size: 11px;
-      line-height: 1.35;
-    }
-    .pe-banner.picking {
-      background: rgba(245, 158, 11, 0.20);
-      border-color: rgba(251, 191, 36, 0.78);
-      color: #fef3c7;
-      font-weight: 600;
-    }
-    .pe-tabs {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .pe-tab {
-      flex: 1 1 auto;
-      padding: 4px 5px;
-      font-size: 10px;
-      border-radius: 7px;
-      background: rgba(30, 41, 59, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #cbd5e1;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .pe-tab.active {
-      background: rgba(245, 158, 11, 0.26);
-      border-color: rgba(251, 191, 36, 0.78);
-      color: #fef3c7;
-      font-weight: 600;
-    }
-    .pe-search-row {
-      display: flex;
-      gap: 5px;
-    }
-    .pe-search {
-      flex: 1;
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
-      font-size: 11.5px;
-      outline: none;
-    }
-    .pe-list {
-      max-height: 158px;
-      min-height: 92px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding-right: 2px;
-    }
-    .pe-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 8px;
-      border-radius: 7px;
-      background: rgba(30, 41, 59, 0.68);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      cursor: pointer;
-      font-size: 11px;
-      color: #e2e8f0;
-      text-align: left;
-    }
-    .pe-item:hover { background: rgba(51, 65, 85, 0.82); }
-    .pe-item.selected {
-      background: rgba(14, 165, 233, 0.26);
-      border-color: rgba(56, 189, 248, 0.82);
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .pe-item .mod-dot {
-      color: #fbbf24;
-      font-size: 10px;
-      margin-left: 5px;
-    }
-    .pe-inspector {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 8px;
-      border-radius: 10px;
-      background: rgba(30, 41, 59, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.20);
-    }
-    .pe-coords {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-    .pe-field {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 10px;
-      color: #94a3b8;
-    }
-    .pe-field input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 4px 5px;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.30);
-      background: rgba(15, 23, 42, 0.9);
-      color: #f8fafc;
-      font-size: 11px;
-    }
-    .pe-btn-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .pe-btn {
-      flex: 1 1 auto;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.92);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pe-btn:hover { background: rgba(51, 65, 85, 0.95); }
-    .pe-btn.pick-btn {
-      background: rgba(245, 158, 11, 0.24);
-      border-color: rgba(251, 191, 36, 0.72);
-      color: #fde68a;
-    }
-    .pe-btn.pick-btn.active {
-      background: #f59e0b;
-      border-color: #fde68a;
-      color: #0f172a;
-    }
-    .pe-btn.save-btn {
-      background: rgba(16, 185, 129, 0.24);
-      border-color: rgba(52, 211, 153, 0.70);
-      color: #a7f3d0;
-    }
-    .pe-btn.danger-btn {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(248, 113, 113, 0.48);
-      color: #fecaca;
-      flex: 0 0 auto;
-    }
-    .pe-export-box {
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .pe-export-box.open { display: flex; }
-    .pe-export-box textarea {
-      width: 100%;
-      height: 68px;
-      box-sizing: border-box;
-      border-radius: 7px;
-      border: 1px solid rgba(52, 211, 153, 0.5);
-      background: rgba(2, 6, 23, 0.92);
-      color: #a7f3d0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      padding: 5px;
-      resize: vertical;
-    }
-    #canvas-container.pe-crosshair { cursor: crosshair !important; }
   </style>
   <script type="importmap">
     {
@@ -821,13 +580,6 @@
         <span class="brand-sub">FP-312 · 1:1 CAD</span>
       </div>
       <div class="header-quick">
-        <button id="btn-edit-points" class="pill-btn edit-accent" title="Select, Move, Add & Save Lighting, Switches, Sockets & All 3D Elements">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-          </svg>
-          <span>Edit Points</span>
-        </button>
         <button id="btn-walkthrough-quick" class="pill-btn walk-accent" title="Start Eye-Level Walkthrough">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M23 7l-7 5 7 5V7z"></path>
@@ -1092,63 +844,6 @@
       <span>Zoom</span>
       <input id="wt-fov-slider" type="range" min="32" max="88" step="1" value="74" title="Scroll / Zoom Field of View" />
       <strong id="wt-fov-val">74°</strong>
-    </div>
-  </div>
-
-  <!-- Interactive 3D Point & Element Editor Window -->
-  <div id="point-editor-win">
-    <div class="pe-head">
-      <div class="pe-title">
-        <span>✏️ 3D Point &amp; Element Editor</span>
-        <span id="pe-mod-badge" class="pe-badge">0 edited</span>
-      </div>
-      <button id="pe-close-btn" class="pe-close" title="Close Editor">✕</button>
-    </div>
-    <div id="pe-banner" class="pe-banner">
-      Click any light, switch, socket, box, AC/fire unit or furniture in 3D (or below), then click <strong>🎯 Pick Position in 3D</strong> to move it.
-    </div>
-    <div class="pe-tabs" id="pe-tabs">
-      <button class="pe-tab active" data-cat="all">All</button>
-      <button class="pe-tab" data-cat="lights">💡 Lights</button>
-      <button class="pe-tab" data-cat="switches">🔘 Switches</button>
-      <button class="pe-tab" data-cat="sockets">🔌 Sockets</button>
-      <button class="pe-tab" data-cat="mep">❄️🔥 AC/Fire</button>
-      <button class="pe-tab" data-cat="furniture">🪑 Furn</button>
-    </div>
-    <div class="pe-search-row">
-      <input id="pe-search" class="pe-search" type="text" placeholder="Filter by room, ID, light, switch, socket..." />
-      <button id="pe-add-btn" class="pe-btn" style="flex:0 0 auto;" title="Duplicate selected type or add a new point">+ Add</button>
-    </div>
-    <div id="pe-list" class="pe-list"></div>
-    <div class="pe-inspector">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-        <strong id="pe-sel-label" style="font-size:11.5px;color:#7dd3fc;">Select an item...</strong>
-        <label style="font-size:10.5px;color:#cbd5e1;display:flex;align-items:center;gap:4px;cursor:pointer;">
-          <input id="pe-lock-h" type="checkbox" checked /> Lock Std H
-        </label>
-      </div>
-      <div class="pe-coords">
-        <label class="pe-field">X (m)<input id="pe-x" type="number" step="0.05" /></label>
-        <label class="pe-field">Y / H (m)<input id="pe-y" type="number" step="0.05" /></label>
-        <label class="pe-field">Z (m)<input id="pe-z" type="number" step="0.05" /></label>
-      </div>
-      <div class="pe-btn-row">
-        <button id="pe-pick-btn" class="pe-btn pick-btn">🎯 Pick Position in 3D</button>
-        <button id="pe-rot-btn" class="pe-btn" style="flex:0 0 auto;" title="Rotate 45°">↻ 45°</button>
-        <button id="pe-del-btn" class="pe-btn danger-btn" title="Delete Selected Point">🗑️</button>
-      </div>
-    </div>
-    <div class="pe-btn-row">
-      <button id="pe-undo-btn" class="pe-btn" style="flex:0 0 auto;">↩️ Undo</button>
-      <button id="pe-reset-btn" class="pe-btn" style="flex:0 0 auto;">🔄 Reset</button>
-      <button id="pe-save-btn" class="pe-btn save-btn">💾 Save &amp; Copy Changes</button>
-    </div>
-    <div id="pe-export-box" class="pe-export-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#a7f3d0;">
-        <span id="pe-save-msg">✓ Saved in 3D! Paste below in chat to bake into 3D &amp; DWG:</span>
-        <button id="pe-dl-json" class="pe-close" style="color:#a7f3d0;border-color:#34d399;">⬇ JSON</button>
-      </div>
-      <textarea id="pe-export-text" readonly></textarea>
     </div>
   </div>
 
@@ -1922,34 +1617,12 @@
       if (z > -2.857 && x < -1.320) return false;
       return true;
     }
-    const REC_COVE_OUTER_XZ = [
-      [-6.505, 2.160], [-1.425, 2.160], [-1.425, 4.558],
-      [ 0.055, 6.551], [-1.433, 9.085], [-5.735, 6.697], [-6.505, 6.255]
-    ];
-    const REC_COVE_INNER_XZ = [
-      [-5.960, 2.580], [-1.880, 2.580], [-1.880, 4.660],
-      [-0.460, 6.560], [-1.590, 8.460], [-5.520, 6.260], [-5.960, 5.950]
-    ];
-    const REC_PELMET_DROP = 0.075;
-    function ptInPolyXZ(x, z, poly) {
-      let inside = false;
-      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-        const xi = poly[i][0], zi = poly[i][1];
-        const xj = poly[j][0], zj = poly[j][1];
-        if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi + 1e-9) + xi)) inside = !inside;
-      }
-      return inside;
-    }
-    function isInReceptionPelmet(x, z) {
-      return ptInPolyXZ(x, z, REC_COVE_OUTER_XZ) && !ptInPolyXZ(x, z, REC_COVE_INNER_XZ);
-    }
     function getLocalCeilingY(x, z, ceilingH) {
-      return isInReceptionPelmet(x, z) ? (ceilingH - REC_PELMET_DROP) : ceilingH;
+      return ceilingH; // Flat 100% flush Reception ceiling (no dropped bulkheads!)
     }
-    const receptionCoveGroup = new THREE.Group();      // Reception & Lounge architectural perimeter ceiling cove + LED trough (visible below ceiling / Walkthrough)
-    const customAddedGroup = new THREE.Group();        // User-added 3D lights, switches, sockets, boxes & MEP points via Point Editor
+    const receptionCoveGroup = new THREE.Group();      // Reception & Lounge flush wall-grazing perimeter LED cove (visible below ceiling / Walkthrough)
     const lights3000kGroup = new THREE.Group();
-    const lightFixturesGroup = new THREE.Group();      // All physical light fixtures: linear pendants + ceiling spots + reception chandelier
+    const lightFixturesGroup = new THREE.Group();      // All physical light fixtures: linear/hanging pendants + ceiling spots + reception chandelier
     const receptionChandelierGroup = new THREE.Group();
     const recChandelierLightGroup = new THREE.Group(); // Reception chandelier PointLight emitter (toggled with Lights ON/OFF)
     lightFixturesGroup.add(receptionChandelierGroup);
@@ -1961,7 +1634,7 @@
     scene.add(
       wallGroup, glassGroup, curtainGroup, doorGroup, detailGroup,
       furnitureGroup, dimensionGroup, wallDesignGroup, receptionWallGroup,
-      electricalGroup, mepGroup, openCeilingGroup, receptionCoveGroup, customAddedGroup,
+      electricalGroup, mepGroup, openCeilingGroup, receptionCoveGroup,
       lights3000kGroup, lightFixturesGroup, recChandelierLightGroup
     );
 
@@ -5413,11 +5086,10 @@
     const eDataDot  = new THREE.MeshBasicMaterial({ color: 0x0ea5e9 }); // Cyan RJ45 data indicator
     const eLightGlow = new THREE.MeshBasicMaterial({ color: 0xffe4b5 }); // Warm 3000K linear LED glow
 
-    // 1. RECESSED FLOOR ELECTRICAL BOXES (Exact Layout: 1 per Room · 4 under Director Tables · 2 per Workstation Cluster!)
-    function addFloorBox(x, z, targetParent = electricalGroup, label = 'Floor Electrical Box') {
+    // 1. RECESSED FLOOR ELECTRICAL BOXES (All Non-Wall-Socket Rooms Use Floor Sockets ONLY — 22 Floor Boxes Total!)
+    function addFloorBox(x, z, targetParent = electricalGroup) {
       const fb = new THREE.Group();
       fb.position.set(x, 0.008, z);
-      fb.userData.editMeta = { cat: 'sockets', type: 'floorBox', mount: 'floor', label };
       // Brushed stainless steel flush floor box plate (240mm x 240mm) with beveled cable-exit flap
       const plate = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 0.24), eSteelMat);
       fb.add(plate);
@@ -5445,38 +5117,31 @@
       [-2.22,  -5.25], [-2.22, -4.05],
       // Director Room (4 floor boxes — 1 directly down under each of the 4 Director tables!)
       [2.38, 3.22], [4.46, 3.22], [2.62, 5.38], [4.18, 5.38],
-      // 1 Floor Box per Room: Meeting Room, Manager 1, Manager 2, Sports Area & Reception (5)
-      [1.46, 8.95],   // Meeting Room (centered directly under aligned conference table)
+      // 1 Floor Box per Room: Meeting Room, Manager 1, Manager 2, Sports Area, Reception & Server Room (6)
+      [1.46,  8.95],  // Meeting Room (centered directly under aligned conference table)
       [6.12, -4.72],  // Manager Room 1
       [5.85, -1.95],  // Manager Room 2
       [5.45,  0.65],  // Sports / Playing Area
-      [-2.56, 3.36]   // Reception Desk
+      [-2.56, 3.36],  // Reception Desk
+      [-2.82, -2.35]  // Server Room (directly in front of 42U Server Rack, clear of door swing)
     ];
     for (const [fx, fz] of floorBoxCoords) {
       addFloorBox(fx, fz);
     }
 
-    // 2. COMPLETE WALL POWER SOCKETS (UK/UAE 13A Twin BS-1363 + Optional RJ45 Data) & MULTI-GANG LIGHT SWITCHES
+    // 2. ONE (1) INTERACTIVE LIGHT SWITCH PER ROOM (12 Rooms) + WALL SOCKETS ONLY IN PANTRY, PHONE BOOTH & NEAR BIG WARDROBES (6 Total)
     const eRedSwitchMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
-    function addWallSocket(x, y, z, rotY, isSwitch = false, extra = 0, targetParent = electricalGroup) {
-      // For switches: extra = gang count (1, 2, or 3). For sockets: extra = true/1 adds twin RJ45 Data module!
-      const sg = new THREE.Group();
-      sg.position.set(x, y, z);
-      sg.rotation.y = rotY;
-      sg.userData.editMeta = {
-        cat: isSwitch ? 'switches' : 'sockets',
-        type: isSwitch ? 'wallSwitch' : 'wallSocket',
-        mount: 'wall',
-        stdH: isSwitch ? 1.20 : 0.45,
-        extra,
-        label: isSwitch ? `Light Switch (${Math.max(1, extra || 1)}-Gang)` : (extra ? 'Wall Power + RJ45 Socket' : 'Wall Twin Power Socket')
-      };
-      const gang = isSwitch ? Math.max(1, Math.min(3, extra || 1)) : 0;
-      const withData = !isSwitch && !!extra;
-      const pw = isSwitch ? (gang >= 3 ? 0.146 : 0.086) : (withData ? 0.228 : 0.146);
-      const ph = 0.086;
+    const eSwitchOffDot = new THREE.MeshBasicMaterial({ color: 0x475569 });
+    const roomSwitchControls = []; // [{ zone, group, rocker, indicator }]
+    const roomSwitchPickMeshes = [];
 
-      // Subtle dark recessed wall back-shadow collar + crisp satin-white beveled faceplate
+    function addRoomLightSwitch(x, z, rotY, roomZone) {
+      const sg = new THREE.Group();
+      sg.position.set(x, 1.20, z);
+      sg.rotation.y = rotY;
+      sg.userData.switchZone = roomZone;
+      const pw = 0.086, ph = 0.086;
+
       const back = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.008, ph + 0.008, 0.006), fBlackMetal);
       back.position.z = 0.003;
       sg.add(back);
@@ -5484,83 +5149,88 @@
       plate.position.z = 0.008;
       sg.add(plate);
 
-      if (isSwitch) {
-        const span = gang === 1 ? [0] : (gang === 2 ? [-0.018, 0.018] : [-0.042, 0, 0.042]);
-        for (const rx of span) {
-          const rocker = new THREE.Mesh(new THREE.BoxGeometry(0.019, 0.038, 0.010), eSteelMat);
-          rocker.position.set(rx, 0, 0.016);
-          rocker.rotation.x = -0.14;
-          sg.add(rocker);
-          // Tiny warm/amber locator dot above each rocker
-          const ind = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.004, 0.004), ePowerDot);
-          ind.position.set(rx, 0.026, 0.016);
-          sg.add(ind);
-        }
-      } else {
-        // Twin UK/UAE 13A 3-pin outlets (offset left if paired with RJ45 Data module)
-        const baseOffX = withData ? -0.042 : 0;
-        for (const sx of [-0.036, 0.036]) {
-          // Earth pin (top vertical slot) + Live/Neutral slots (bottom horizontal pair)
-          const earth = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.011, 0.005), fBlackMetal);
-          earth.position.set(baseOffX + sx, 0.005, 0.016);
-          sg.add(earth);
-          for (const px of [-0.011, 0.011]) {
-            const slot = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.006, 0.005), fBlackMetal);
-            slot.position.set(baseOffX + sx + px, -0.013, 0.016);
-            sg.add(slot);
-          }
-          // Individual outlet red neon switch rocker
-          const sw = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.016, 0.007), eRedSwitchMat);
-          sw.position.set(baseOffX + sx + (sx < 0 ? -0.022 : 0.022), 0.006, 0.016);
-          sg.add(sw);
-        }
-        if (withData) {
-          // Paired Dual RJ45 Data / Network faceplate on right side
-          const dataFrame = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.068, 0.005), eSteelMat);
-          dataFrame.position.set(0.072, 0, 0.015);
-          sg.add(dataFrame);
-          for (const dx of [0.058, 0.086]) {
-            const jack = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.018, 0.007), eDataDot);
-            jack.position.set(dx, -0.004, 0.017);
-            sg.add(jack);
-          }
-        }
-      }
-      targetParent.add(sg);
+      // Single wide architectural rocker button + glowing status indicator LED
+      const rocker = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.044, 0.011), eSteelMat);
+      rocker.position.set(0, -0.002, 0.016);
+      rocker.rotation.x = -0.15;
+      sg.add(rocker);
+
+      const ind = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.004, 0.005), ePowerDot);
+      ind.position.set(0, 0.028, 0.016);
+      sg.add(ind);
+
+      sg.traverse((ch) => {
+        ch.userData.switchZone = roomZone;
+        if (ch.isMesh) roomSwitchPickMeshes.push(ch);
+      });
+      roomSwitchControls.push({ zone: roomZone, group: sg, rocker, indicator: ind });
+      electricalGroup.add(sg);
       return sg;
     }
 
-    // --- CLEAN DOOR-SIDE ELECTRICAL POINTS: EXACTLY 1 LIGHT SWITCH (1.20m) + 1 WALL SOCKET (0.45m) BESIDE EVERY DOOR + PHONE BOOTH + SERVER ROOM ---
-    // (All unwanted extra mid-wall sockets removed for a crisp architectural finish!)
-    function addDoorSwitchAndSocket(x, z, rotY, gang = 2, withData = false) {
-      addWallSocket(x, 1.20, z, rotY, true, gang);       // Light switch at 1.20m beside door
-      addWallSocket(x, 0.45, z, rotY, false, withData);  // Matching power socket at 0.45m directly below switch
+    function addWallPowerSocket(x, y, z, rotY, withData = false) {
+      const sg = new THREE.Group();
+      sg.position.set(x, y, z);
+      sg.rotation.y = rotY;
+      const pw = withData ? 0.228 : 0.146;
+      const ph = 0.086;
+
+      const back = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.008, ph + 0.008, 0.006), fBlackMetal);
+      back.position.z = 0.003;
+      sg.add(back);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, 0.014), ePlateMat);
+      plate.position.z = 0.008;
+      sg.add(plate);
+
+      const baseOffX = withData ? -0.042 : 0;
+      for (const sx of [-0.036, 0.036]) {
+        const earth = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.011, 0.005), fBlackMetal);
+        earth.position.set(baseOffX + sx, 0.005, 0.016);
+        sg.add(earth);
+        for (const px of [-0.011, 0.011]) {
+          const slot = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.006, 0.005), fBlackMetal);
+          slot.position.set(baseOffX + sx + px, -0.013, 0.016);
+          sg.add(slot);
+        }
+        const sw = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.016, 0.007), eRedSwitchMat);
+        sw.position.set(baseOffX + sx + (sx < 0 ? -0.022 : 0.022), 0.006, 0.016);
+        sg.add(sw);
+      }
+      if (withData) {
+        const dataFrame = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.068, 0.005), eSteelMat);
+        dataFrame.position.set(0.072, 0, 0.015);
+        sg.add(dataFrame);
+        for (const dx of [0.058, 0.086]) {
+          const jack = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.018, 0.007), eDataDot);
+          jack.position.set(dx, -0.004, 0.017);
+          sg.add(jack);
+        }
+      }
+      electricalGroup.add(sg);
+      return sg;
     }
 
-    // 1. Main Entrance / Reception (left/South latch side of Main Door, proud of Jotun x=-6.489)
-    addDoorSwitchAndSocket(-6.488,  3.98,  Math.PI / 2, 3, false);
-    // 2. Open Workspace Double-Swing Glass Door (Corridor West wall beside glass door)
-    addDoorSwitchAndSocket(-1.312,  4.18,  Math.PI / 2, 3, false);
-    // 3. Director Room Door (North latch side of door, clear of Dubai posters, proud of Jotun x=1.300)
-    addDoorSwitchAndSocket( 1.301,  4.70,  Math.PI / 2, 2, true);
-    // 4. Meeting Room Door (North acoustic wall beside glass door)
-    addDoorSwitchAndSocket( 1.38,   6.692, 0,           2, true);
-    // 5. Manager Room 1 Door (South acoustic wall beside glass door)
-    addDoorSwitchAndSocket( 4.46,  -3.420, Math.PI,     2, true);
-    // 6. Manager Room 2 Door (South Jotun wall beside glass door)
-    addDoorSwitchAndSocket( 4.46,  -0.730, Math.PI,     2, true);
-    // 7. Sports / Playing Area Door (North Jotun wall beside glass door)
-    addDoorSwitchAndSocket( 4.46,  -0.589, 0,           2, false);
-    // 8. Pantry Door (East interior wall beside Pantry door)
-    addDoorSwitchAndSocket(-1.429,  1.24, -Math.PI / 2, 2, false);
-    // 9. Pantry Washing Area Archway (East interior wall beside archway)
-    addDoorSwitchAndSocket(-4.181,  1.34, -Math.PI / 2, 1, false);
-    // 10. Toilet Door (Washing area side right beside Toilet door)
-    addDoorSwitchAndSocket(-6.264,  1.24,  Math.PI / 2, 1, false);
-    // 11. Server Room (1 Light Switch + 1 UPS Power/Data Socket beside Server Room door)
-    addDoorSwitchAndSocket(-2.72,  -2.749, 0,           1, true);
-    // 12. Phone Booth (1 Light Switch + 1 Power/Data Socket beside Phone Booth glass door)
-    addDoorSwitchAndSocket(-1.60,  -2.749, 0,           1, true);
+    // --- A) EXACTLY ONE (1) WALL LIGHT SWITCH IN EACH ROOM TO TURN LIGHTS ON OR OFF (12 Rooms Total) ---
+    addRoomLightSwitch(-6.488,  3.980,  Math.PI / 2, 'reception'); // 1. Reception & Client Lounge (Main Entrance latch side)
+    addRoomLightSwitch(-1.312,  4.180,  Math.PI / 2, 'workspace'); // 2. Open Workspace (beside double-swing glass door)
+    addRoomLightSwitch( 1.301,  4.700,  Math.PI / 2, 'director');  // 3. Director Room (North latch side of door)
+    addRoomLightSwitch( 1.380,  6.692,  0,           'meeting');   // 4. Meeting Room (North acoustic wall beside door)
+    addRoomLightSwitch( 4.460, -3.420,  Math.PI,     'manager1');  // 5. Manager Room 1 (South acoustic wall beside door)
+    addRoomLightSwitch( 4.460, -0.730,  Math.PI,     'manager2');  // 6. Manager Room 2 (South Jotun wall beside door)
+    addRoomLightSwitch( 4.460, -0.589,  0,           'sports');    // 7. Sports / Playing Room (North Jotun wall beside door)
+    addRoomLightSwitch(-1.429,  1.240, -Math.PI / 2, 'pantry');    // 8. Pantry (East interior wall beside Pantry door)
+    addRoomLightSwitch(-4.181,  1.340, -Math.PI / 2, 'washing');   // 9. Pantry Washing Area (East interior wall beside archway)
+    addRoomLightSwitch(-6.264,  1.240,  Math.PI / 2, 'toilet');    // 10. Toilet (beside Toilet door)
+    addRoomLightSwitch(-2.720, -2.749,  0,           'server');    // 11. Server Room (beside Server Room door)
+    addRoomLightSwitch(-2.312, -1.820,  Math.PI / 2, 'booth');     // 12. Phone Booth (West interior wall clear of inward glass door)
+
+    // --- B) WALL POWER SOCKETS ONLY INSIDE PANTRY, PHONE BOOTH & NEAR THE BIG WARDROBES (6 Total — Rest ALL in Floor Sockets!) ---
+    addWallPowerSocket(-1.429, 0.45,  1.240, -Math.PI / 2, false); // 1. Inside Pantry (East interior wall)
+    addWallPowerSocket(-5.050, 1.05,  1.946,  Math.PI,     false); // 2. Inside Pantry Washing Area (above South counter slab)
+    addWallPowerSocket(-2.312, 0.45, -1.820,  Math.PI / 2, true);  // 3. Inside Phone Booth (West interior wall under booth desk + RJ45)
+    addWallPowerSocket( 3.660, 0.45,  1.940,  Math.PI,     false); // 4. Near Big Wardrobe #1 (beside Director-back 2.20m full-height wardrobe)
+    addWallPowerSocket(-1.318, 0.45,  1.760,  Math.PI / 2, false); // 5. Near Big Wardrobe #2 (beside Reception-back 2.30m full-height wardrobe)
+    addWallPowerSocket(-6.375, 0.45,  1.320, -Math.PI / 2, false); // 6. Near Big Wardrobe #3 (beside Toilet 3-door full-height wardrobe)
 
     // Main Electrical Distribution Board (MAIN DB-FP312, DEWA 3-Phase Flush Steel Panel)
     // Mounted on LEFT side of Main Entrance Door on the North Reception Wall (x = -4.85, z = 2.160, facing +Z South into Reception, clear of door swing & Reception Desk!)
@@ -6010,7 +5680,7 @@
       const smokeCoords = [
         [ 0.45, -9.20], [ 0.45, -5.10], [ 0.45, -1.10], [-2.45, -7.20],
         [-3.55,  2.75], [-3.25,  5.85],
-        [ 1.85,  8.55], [ 3.10,  4.30], [ 6.10, -4.72], [ 5.45, -1.85], [ 4.95,  0.95],
+        [ 1.85,  8.55], [ 3.10,  4.30], [ 4.72, -4.72], [ 4.65, -1.95], [ 4.95,  0.95],
         [-2.85,  0.95], [-3.45, -1.65], [-1.66, -1.56], [-0.15,  4.75], [-4.85,  0.98]
       ];
       for (const [dx, dz] of smokeCoords) {
@@ -6474,7 +6144,7 @@
         for (const mx of [-1.04, -1.11, -1.18]) {
           addElecConduit(mx, -10.95, mx, 1.94, 0.0145, true);
         }
-        for (const bz of [-10.75, -9.69, -7.85, -6.69, -4.65, -3.69, -1.55, -0.69, 0.66]) {
+        for (const bz of [-10.20, -9.69, -7.20, -6.69, -4.20, -3.69, -1.20, -0.69, 0.60]) {
           const bar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.014, 0.022), ocTrayMat);
           bar.position.set(-1.11, eY + 0.016, bz);
           openCeilingGroup.add(bar);
@@ -6496,28 +6166,28 @@
           addPipe3D(-2.22, eY, wz, -2.22, roofH - 0.01, wz, 0.009, ocElecPipeMat, false);
         }
 
-        // C) Ø20mm GI Lighting Branch Conduits feeding ALL 10 Suspended Matte-Black COB Downlights
-        // - 4 Central Spine COBs (x = -0.82)
-        for (const cz of [-10.75, -7.85, -4.65, -1.55]) {
+        // C) Ø20mm GI Lighting Branch Conduits feeding ALL 10 Equal-Spaced Suspended Matte-Black COB Downlights
+        // - 4 Central Spine COBs (x = -0.82, exact 3.00m equal spacing: z = -10.20, -7.20, -4.20, -1.20)
+        for (const cz of [-10.20, -7.20, -4.20, -1.20]) {
           addElecConduit(-1.11, cz, -0.82, cz, 0.011, false);
           addElecJB(-0.82, cz);
           addPipe3D(-0.82, eY, cz, -0.82, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
-        // - 3 West Pistachio Quote-Wall Washer COBs (x = -3.45, z = -9.05, -7.18, -5.30)
+        // - 3 West Pistachio Quote-Wall Washer COBs (x = -3.45, exact 2.00m equal spacing: z = -9.18, -7.18, -5.18)
         addElecJB(-1.11, -7.18);
         addElecConduit(-1.11, -7.18, -3.45, -7.18, 0.0115);
-        addElecConduit(-3.45, -9.05, -3.45, -5.30, 0.0115);
-        for (const cz of [-9.05, -7.18, -5.30]) {
+        addElecConduit(-3.45, -9.18, -3.45, -5.18, 0.0115);
+        for (const cz of [-9.18, -7.18, -5.18]) {
           addElecJB(-3.45, cz);
           addPipe3D(-3.45, eY, cz, -3.45, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
-        // - 3 East Cabin-Promenade COBs (x = 3.68, z = -3.85, -1.18, +0.66) + East Cabin Switch/Power Cross-Feeds
-        addElecJB(-1.11, -1.18);
-        addElecConduit(-1.11, -1.18, 4.14, -1.18, 0.0115);
-        addElecConduit( 3.68, -3.85, 3.68,  0.66, 0.0115);
+        // - 3 East Cabin-Promenade COBs (x = 3.68, exact 2.20m equal spacing: z = -3.80, -1.60, +0.60) + East Cabin Switch Cross-Feeds
+        addElecJB(-1.11, -1.60);
+        addElecConduit(-1.11, -1.60, 4.14, -1.60, 0.0115);
+        addElecConduit( 3.68, -3.80, 3.68,  0.60, 0.0115);
         addElecConduit( 3.68, -3.42, 4.14, -3.42, 0.011, false);
         addElecConduit( 3.68, -0.66, 4.14, -0.66, 0.011, false);
-        for (const cz of [-3.85, -1.18, 0.66]) {
+        for (const cz of [-3.80, -1.60, 0.60]) {
           addElecJB(3.68, cz);
           addPipe3D(3.68, eY, cz, 3.68, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
@@ -6550,7 +6220,7 @@
           addPipe3D(-2.44, 2.98, -2.82, -2.18, 2.96, -2.35, 0.010, ocTrayMat); // Whip to FCU-T3 #2
           addPipe3D(-4.05, eY, -2.82, -4.05, ceilingH, -2.82, 0.011, ocElecPipeMat); // Wall drop to TR-3
           addPipe3D(-2.72, eY, -2.82, -2.72, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Server switch
-          addPipe3D(-1.60, eY, -2.82, -1.60, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Booth switch
+          addPipe3D(-2.31, eY, -2.82, -2.31, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Booth West wall switch & socket
         }
         // - ELV Audio GI Conduits feeding the 3 Suspended Speakers (x = 0.45)
         for (const sz of [-8.35, -4.25, -0.15]) {
@@ -6611,16 +6281,15 @@
         }
       }
 
-      // 11) 10 SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS (hung from 3.20m down to 2.68m!)
+      // 11) 10 EQUAL-SPACED SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS (hung from 3.20m down to 2.68m!)
       for (const [wx, wz] of [
-        [-0.82, -10.75], [-0.82, -7.85], [-0.82, -4.65], [-0.82, -1.55],
-        [-3.45,  -9.05], [-3.45, -7.18], [-3.45, -5.30],
-        [ 3.68,  -3.85], [ 3.68, -1.18], [ 3.68,  0.66]
+        [-0.82, -10.20], [-0.82, -7.20], [-0.82, -4.20], [-0.82, -1.20], // Central Spine: 4 @ exact 3.00m spacing
+        [-3.45,  -9.18], [-3.45, -7.18], [-3.45, -5.18],                 // West Quote Wall: 3 @ exact 2.00m spacing
+        [ 3.68,  -3.80], [ 3.68, -1.60], [ 3.68,  0.60]                  // East Promenade: 3 @ exact 2.20m spacing
       ]) {
         const canY = ceilingH - 0.02;
         const canGrp = new THREE.Group();
         canGrp.position.set(wx, canY, wz);
-        canGrp.userData.editMeta = { cat: 'lights', type: 'openCob', mount: 'openCeil', label: 'Open-Ceiling Suspended COB' };
         const stemH = Math.max(0.05, roofH - (canY + 0.06));
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, stemH, 6), ocCanBlack);
         rod.position.set(0, 0.06 + stemH / 2, 0);
@@ -6630,11 +6299,13 @@
         canGrp.add(canopy);
         const canBody = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.13, 18), ocCanBlack);
         canGrp.add(canBody);
+        const wsOn = isRoomZoneLit('workspace');
         const lens = new THREE.Mesh(
           new THREE.CylinderGeometry(0.036, 0.036, 0.018, 18),
-          allLightsOn ? fSpot3000kOn : fSpot3000kOff
+          wsOn ? fSpot3000kOn : fSpot3000kOff
         );
         lens.position.set(0, -0.062, 0);
+        lens.userData.roomZone = 'workspace';
         canGrp.add(lens);
         openCeilingGroup.add(canGrp);
         dynamicSpotLenses.push(lens);
@@ -6662,6 +6333,25 @@
     let currentKelvin = 3000;
     let dynamicSpotLenses = [];
     let dynamicLinearDiffusers = [];
+    const roomLightsState = {
+      reception: true,
+      workspace: true,
+      director:  true,
+      meeting:   true,
+      manager1:  true,
+      manager2:  true,
+      sports:    true,
+      pantry:    true,
+      washing:   true,
+      toilet:    true,
+      server:    true,
+      booth:     true
+    };
+    function isRoomZoneLit(zone) {
+      if (!allLightsOn) return false;
+      if (!zone) return true;
+      return roomLightsState[zone] !== false;
+    }
 
     // Physically inspired Kelvin (2700K–6500K) to architectural RGB converter
     function kelvinToPalette(kelvin) {
@@ -6722,17 +6412,16 @@
       lightFixturesGroup.traverse((obj) => {
         if (obj.isPointLight) obj.color.copy(pal.emitter);
       });
-      customAddedGroup.traverse((obj) => {
-        if (obj.isPointLight) obj.color.copy(pal.emitter);
-      });
 
       // Update luminaire diffusers, spotlights, cove LEDs, chandelier globes & ceiling emissive bounce
       fSpot3000kOn.color.copy(pal.diffuser);
       fLinearOnMat.color.copy(pal.diffuser);
       ceilingMat.emissive.copy(pal.ceilingEm);
+      if (recCoveGlowHaloMat) recCoveGlowHaloMat.color.copy(pal.ledStrip);
+      if (recCoveCeilHaloMat) recCoveCeilHaloMat.color.copy(pal.ledStrip);
       if (allLightsOn) {
         fWarmLed.color.copy(pal.ledStrip);
-        fChandelierGlobeMat.color.copy(pal.globe);
+        fChandelierGlobeMat.color.copy(isRoomZoneLit('reception') ? pal.globe : new THREE.Color(0xb5bcc6));
       }
 
       // Sync UI slider readout, live color swatch & preset buttons (if DOM already initialized)
@@ -6750,6 +6439,11 @@
       });
     }
 
+    // Architectural Hanging Pendant Shade Materials (Matte Charcoal-Bronze Exterior + Warm Brushed Champagne-Brass Trim + Warm Reflective Liner)
+    const fPendantShadeExt = new THREE.MeshStandardMaterial({ color: 0x22262e, roughness: 0.36, metalness: 0.52 });
+    const fPendantBrass    = new THREE.MeshStandardMaterial({ color: 0xd9af5b, roughness: 0.22, metalness: 0.88 });
+    const fPendantInner    = new THREE.MeshStandardMaterial({ color: 0xf7e1b5, roughness: 0.32, metalness: 0.35, side: THREE.BackSide });
+
     function buildLighting(ceilingH) {
       linearFixtureGroup.clear();
       ceilingSpotGroup.clear();
@@ -6757,31 +6451,28 @@
       dynamicSpotLenses = [];
       dynamicLinearDiffusers = [];
 
-      // --- A) BRIGHT SUSPENDED MATTE-BLACK LINEAR LED BOX PENDANTS (Open Workspace + Director Room) ---
-      // No ceiling spotlights in these zones; each linear bar carries 2 evenly distributed warm 3000K emitters!
-      function addLinearPendantDynamic(x, z, len, rotY = 0, intensityPerEmitter = 3.8, dist = 9.5, targetParent = linearFixtureGroup) {
+      // --- A1) SUSPENDED LINEAR LED PENDANTS FOR OPEN WORKSPACE (6 Industrial Bars over 30 Workstations) ---
+      function addLinearPendantDynamic(x, z, len, rotY = 0, intensityPerEmitter = 2.0, dist = 6.2, roomZone = 'workspace') {
         const lg = new THREE.Group();
         const hangY = Math.max(2.18, ceilingH - 0.34);
         const wireH = Math.max(0.08, ceilingH - hangY);
+        const zLit = isRoomZoneLit(roomZone);
         lg.position.set(x, hangY, z);
         lg.rotation.y = rotY;
-        lg.userData.editMeta = { cat: 'lights', type: 'linearPendant', mount: 'ceiling', stdH: hangY, len, label: `Linear LED Pendant (${len.toFixed(1)}m)` };
 
-        // Matte-black extruded aluminum box fixture
         const body = new THREE.Mesh(new THREE.BoxGeometry(len, 0.065, 0.075), fBlackMetal);
         body.castShadow = true;
         lg.add(body);
 
-        // Bright warm 3000K LED glowing diffuser underside
         const diff = new THREE.Mesh(
           new THREE.BoxGeometry(len - 0.02, 0.014, 0.064),
-          allLightsOn ? fLinearOnMat : fLedOffMat
+          zLit ? fLinearOnMat : fLedOffMat
         );
         diff.position.y = -0.037;
+        diff.userData.roomZone = roomZone;
         lg.add(diff);
         dynamicLinearDiffusers.push(diff);
 
-        // Thin suspension aircraft wires reaching 0mm flush up to ceilingH
         for (const sx of [-len / 2 + 0.20, len / 2 - 0.20]) {
           const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, wireH, 6), fBlackMetal);
           wire.position.set(sx, wireH / 2 + 0.02, 0);
@@ -6790,32 +6481,152 @@
           cap.position.set(sx, wireH, 0);
           lg.add(cap);
         }
-        // Attach emitters inside lg so moving/rotating lg in Point Editor moves its warm 3000K light pools live!
         for (const off of [-len * 0.28, len * 0.28]) {
           const pt = new THREE.PointLight(0xffd79a, intensityPerEmitter, dist, 2.0);
           pt.position.set(off, -0.14, 0);
+          pt.userData.roomZone = roomZone;
+          pt.visible = zLit;
           lg.add(pt);
         }
-        targetParent.add(lg);
+        linearFixtureGroup.add(lg);
         return lg;
       }
 
-      // 4 Linear pendants evenly distributed over the 4 Open Workspace horizontal 6-seat islands
-      addLinearPendantDynamic(1.58, -9.69, 3.50, 0, 2.1, 6.2);
-      addLinearPendantDynamic(1.58, -6.69, 3.50, 0, 2.1, 6.2);
-      addLinearPendantDynamic(1.56, -3.69, 3.50, 0, 2.1, 6.2);
-      addLinearPendantDynamic(1.56, -0.69, 3.50, 0, 2.0, 6.0);
-      // 2 Linear pendants evenly distributed over the 2 West Assistant Manager workstation rows
-      addLinearPendantDynamic(-2.22, -9.69, 3.30, Math.PI / 2, 1.9, 5.8);
-      addLinearPendantDynamic(-2.22, -4.65, 3.30, Math.PI / 2, 1.9, 5.8);
-      // 2 Parallel linear pendants evenly distributed over Director Room's 4 executive desks
-      addLinearPendantDynamic(3.42, 3.22, 3.40, 0, 2.1, 5.8);
-      addLinearPendantDynamic(3.40, 5.38, 2.85, 0, 2.0, 5.8);
+      // 6 Linear LED Pendants in Open Workspace (4 Horizontal 6-seat islands + 2 West Assistant Manager rows)
+      addLinearPendantDynamic( 1.58, -9.69, 3.50, 0,           2.05, 6.2, 'workspace');
+      addLinearPendantDynamic( 1.58, -6.69, 3.50, 0,           2.05, 6.2, 'workspace');
+      addLinearPendantDynamic( 1.56, -3.69, 3.50, 0,           2.05, 6.2, 'workspace');
+      addLinearPendantDynamic( 1.56, -0.69, 3.50, 0,           2.00, 6.0, 'workspace');
+      addLinearPendantDynamic(-2.22, -9.69, 3.30, Math.PI / 2, 1.90, 5.8, 'workspace');
+      addLinearPendantDynamic(-2.22, -4.65, 3.30, Math.PI / 2, 1.90, 5.8, 'workspace');
 
-      // --- A2) SOFT SHADOW-CASTING 3000K INTERIOR DOWNLIGHTS (casts subtle grounded shadows from interior fixtures!) ---
-      const pendantEmitY = Math.max(2.06, ceilingH - 0.44);
+      // --- A2) ARCHITECTURAL HANGING-TYPE PENDANT LUMINAIRES FOR MEETING ROOM, DIRECTOR ROOM & MANAGER ROOMS 1 & 2 ---
+      function addHangingPendantLuminaire(x, z, canopyLen, shadeCount, shadeRadius, rotY, roomZone, intensityTotal = 2.6, dist = 5.8) {
+        const pg = new THREE.Group();
+        const shadeBottomY = Math.max(1.96, ceilingH - 0.68); // Sculptural hanging drop (~2.02m AFF at 2.70m ceiling)
+        const dropLen = Math.max(0.24, ceilingH - shadeBottomY);
+        const zLit = isRoomZoneLit(roomZone);
+        pg.position.set(x, ceilingH, z);
+        pg.rotation.y = rotY;
+
+        // Flush ceiling canopy bar (matte charcoal-black with slim brushed-brass trim bezel)
+        const canopy = new THREE.Mesh(new THREE.BoxGeometry(canopyLen, 0.022, 0.082), fPendantShadeExt);
+        canopy.position.y = -0.011;
+        canopy.castShadow = true;
+        pg.add(canopy);
+        const canopyTrim = new THREE.Mesh(new THREE.BoxGeometry(canopyLen + 0.010, 0.006, 0.088), fPendantBrass);
+        canopyTrim.position.y = -0.022;
+        pg.add(canopyTrim);
+
+        // Compute evenly spaced pendant drop positions along canopyLen
+        const offsets = [];
+        if (shadeCount <= 1) {
+          offsets.push(0);
+        } else {
+          const span = canopyLen - shadeRadius * 2.1;
+          for (let i = 0; i < shadeCount; i++) {
+            offsets.push(-span / 2 + (i / (shadeCount - 1)) * span);
+          }
+        }
+
+        const shadeH = 0.135;
+        const cordLen = Math.max(0.12, dropLen - shadeH - 0.055);
+        for (const ox of offsets) {
+          // Brushed-brass top cord grip under canopy
+          const topGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.022, 12), fPendantBrass);
+          topGrip.position.set(ox, -0.032, 0);
+          pg.add(topGrip);
+
+          // Slim vertical hanging textile suspension cord
+          const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0038, cordLen, 8), fBlackMetal);
+          cord.position.set(ox, -0.040 - cordLen / 2, 0);
+          pg.add(cord);
+
+          // Sculpted brushed-brass upper stem finial above dome shade
+          const stemY = -dropLen + shadeH + 0.026;
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.024, 0.052, 16), fPendantBrass);
+          stem.position.set(ox, stemY, 0);
+          stem.castShadow = true;
+          pg.add(stem);
+
+          // Flared modern architectural dome/bell pendant shade (open bottom)
+          const shadeY = -dropLen + shadeH / 2;
+          const shadeOuter = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.036, shadeRadius, shadeH, 28, 1, true),
+            fPendantShadeExt
+          );
+          shadeOuter.position.set(ox, shadeY, 0);
+          shadeOuter.castShadow = true;
+          pg.add(shadeOuter);
+
+          const shadeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.038, 0.008, 20), fPendantShadeExt);
+          shadeCap.position.set(ox, -dropLen + shadeH, 0);
+          pg.add(shadeCap);
+
+          const shadeLiner = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.034, shadeRadius - 0.004, shadeH - 0.004, 24, 1, true),
+            fPendantInner
+          );
+          shadeLiner.position.set(ox, shadeY, 0);
+          pg.add(shadeLiner);
+
+          // Brushed-brass bottom rim ring around shade mouth
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(shadeRadius - 0.002, 0.0045, 10, 28), fPendantBrass);
+          rim.rotation.x = Math.PI / 2;
+          rim.position.set(ox, -dropLen + 0.002, 0);
+          pg.add(rim);
+
+          // Warm 3000K frosted opal diffuser disc + soft glowing opal pearl bulb inside each hanging shade
+          const diffDisc = new THREE.Mesh(
+            new THREE.CylinderGeometry(shadeRadius * 0.84, shadeRadius * 0.84, 0.012, 24),
+            zLit ? fLinearOnMat : fLedOffMat
+          );
+          diffDisc.position.set(ox, -dropLen + 0.022, 0);
+          diffDisc.userData.roomZone = roomZone;
+          pg.add(diffDisc);
+          dynamicLinearDiffusers.push(diffDisc);
+
+          const opalDrop = new THREE.Mesh(
+            new THREE.SphereGeometry(shadeRadius * 0.30, 18, 12, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55),
+            zLit ? fSpot3000kOn : fSpot3000kOff
+          );
+          opalDrop.position.set(ox, -dropLen + 0.020, 0);
+          opalDrop.userData.roomZone = roomZone;
+          pg.add(opalDrop);
+          dynamicSpotLenses.push(opalDrop);
+        }
+
+        // Balanced warm 3000K PointLight emitters suspended directly under the pendant shades
+        const emitPositions = shadeCount >= 3 ? [offsets[0] * 0.7, offsets[offsets.length - 1] * 0.7] : [0];
+        const perEmit = intensityTotal / emitPositions.length;
+        for (const ex of emitPositions) {
+          const pt = new THREE.PointLight(0xffd79a, perEmit, dist, 2.0);
+          pt.position.set(ex, -dropLen - 0.08, 0);
+          pt.userData.roomZone = roomZone;
+          pt.visible = zLit;
+          pg.add(pt);
+        }
+
+        linearFixtureGroup.add(pg);
+        return pg;
+      }
+
+      // 1. Meeting Room: 3-Dome Architectural Hanging Conference Pendant aligned at -0.534 rad over the 2.55m conference table
+      addHangingPendantLuminaire(1.46,  8.95, 1.66, 3, 0.145, -0.534,      'meeting',  2.8, 6.0);
+      // 2. Director Room: 4 Executive Twin-Dome Hanging Pendants centered over each of the 4 Directors' tables!
+      addHangingPendantLuminaire(2.38,  3.22, 0.92, 2, 0.125,  0,          'director', 1.45, 5.2);
+      addHangingPendantLuminaire(4.46,  3.22, 0.92, 2, 0.125,  0,          'director', 1.45, 5.2);
+      addHangingPendantLuminaire(2.62,  5.38, 0.86, 2, 0.120,  0,          'director', 1.40, 5.2);
+      addHangingPendantLuminaire(4.18,  5.38, 0.86, 2, 0.120,  0,          'director', 1.40, 5.2);
+      // 3. Manager Room 1: Twin Wide-Dome Hanging Conference Pendant centered over the 2.00m 6-seater table
+      addHangingPendantLuminaire(6.12, -4.72, 1.26, 2, 0.145,  0,          'manager1', 2.2, 5.6);
+      // 4. Manager Room 2: Twin Executive Hanging Pendant centered & aligned over the 1.45m Manager desk
+      addHangingPendantLuminaire(5.85, -1.95, 0.92, 2, 0.125,  Math.PI / 2,'manager2', 2.0, 5.4);
+
+      // --- A3) SOFT SHADOW-CASTING 3000K INTERIOR DOWNLIGHTS (tagged per room zone!) ---
+      const pendantEmitY = Math.max(2.04, ceilingH - 0.46);
       const spotShadowRes = isMobileDevice ? 512 : 1024;
-      function addInteriorShadowSpot(x, y, z, intensity, distance, angleDeg = 68, penumbra = 0.85) {
+      function addInteriorShadowSpot(x, y, z, intensity, distance, angleDeg, penumbra, roomZone) {
         const sp = new THREE.SpotLight(0xffdca2, intensity, distance, THREE.MathUtils.degToRad(angleDeg), penumbra, 1.55);
         sp.position.set(x, y, z);
         sp.castShadow = true;
@@ -6824,25 +6635,26 @@
         sp.shadow.camera.far = distance + 0.8;
         sp.shadow.bias = -0.0005;
         sp.shadow.normalBias = 0.025;
+        sp.userData.roomZone = roomZone;
+        sp.visible = isRoomZoneLit(roomZone);
         const tgt = new THREE.Object3D();
         tgt.position.set(x, 0, z);
         lightEmittersGroup.add(tgt);
         sp.target = tgt;
         lightEmittersGroup.add(sp);
       }
-      // 5 strategic 3000K architectural shadow-casting spots across the primary open & enclosed zones
-      addInteriorShadowSpot( 0.85, pendantEmitY, -8.20, 8.8, 10.5, 72, 0.86); // Open Workspace North
-      addInteriorShadowSpot( 0.90, pendantEmitY, -2.20, 8.8, 10.5, 72, 0.86); // Open Workspace South
-      addInteriorShadowSpot( 3.40, pendantEmitY,  4.30, 7.6,  8.5, 68, 0.86); // Director Room
-      addInteriorShadowSpot( 1.95, ceilingH - 0.10, 8.80, 8.2, 8.5, 66, 0.85); // Meeting Room
-      addInteriorShadowSpot(-3.75, ceilingH - 0.10, 5.45, 8.8, 9.5, 70, 0.86); // Reception & Client Lounge
+      addInteriorShadowSpot( 0.85, pendantEmitY,      -8.20, 8.6, 10.5, 72, 0.86, 'workspace');
+      addInteriorShadowSpot( 0.90, pendantEmitY,      -2.20, 8.6, 10.5, 72, 0.86, 'workspace');
+      addInteriorShadowSpot( 3.40, pendantEmitY,       4.30, 7.2,  8.5, 68, 0.86, 'director');
+      addInteriorShadowSpot( 1.46, ceilingH - 0.14,    8.95, 7.8,  8.5, 66, 0.85, 'meeting');
+      addInteriorShadowSpot(-3.65, ceilingH - 0.10,    5.35, 8.4,  9.5, 70, 0.86, 'reception');
 
-      // --- B) 7cm (Ø70mm) RECESSED CEILING SPOTLIGHTS (Grouped per fixture so each spotlight can be selected & moved cleanly!) ---
-      function add7cmSpotFixture(x, z, targetParent = ceilingSpotGroup, withEmitter = false) {
+      // --- B) STRICTLY ALIGNED, EQUAL-SPACING Ø70mm CEILING SPOTLIGHTS & BALANCED LIGHT DISTRIBUTION ---
+      function add7cmSpotFixture(x, z, roomZone) {
         const cy = getLocalCeilingY(x, z, ceilingH);
+        const zLit = isRoomZoneLit(roomZone);
         const sg = new THREE.Group();
         sg.position.set(x, cy, z);
-        sg.userData.editMeta = { cat: 'lights', type: 'spot7cm', mount: 'ceiling', label: 'Recessed Ø70mm Spotlight' };
         const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.014, 18), fSpotTrimMat);
         trim.position.y = -0.007;
         sg.add(trim);
@@ -6851,79 +6663,41 @@
         sg.add(baffle);
         const lens = new THREE.Mesh(
           new THREE.CylinderGeometry(0.031, 0.031, 0.019, 18),
-          allLightsOn ? fSpot3000kOn : fSpot3000kOff
+          zLit ? fSpot3000kOn : fSpot3000kOff
         );
         lens.position.y = -0.011;
+        lens.userData.roomZone = roomZone;
         sg.add(lens);
         dynamicSpotLenses.push(lens);
-        if (withEmitter) {
-          const pt = new THREE.PointLight(0xffd79a, 1.35, 4.8, 2.0);
-          pt.position.y = -0.15;
-          sg.add(pt);
-        }
-        targetParent.add(sg);
+        ceilingSpotGroup.add(sg);
         return sg;
       }
 
-      // Helper: place 4 x 7cm spotlights in a crisp 2x2 architectural grid inside a room + warm 3000K localized fill
-      function addRoom4Spots(cx, cz, dx, dz, lightIntensity = 3.2, dist = 5.8) {
-        const offsets = [[-dx, -dz], [dx, -dz], [-dx, dz], [dx, dz]];
-        for (const [ox, oz] of offsets) {
-          add7cmSpotFixture(cx + ox, cz + oz);
-        }
-        // Localized warm 3000K PointLight pair (decay = 2.0 keeps light pools natural without washing out cast shadows!)
-        const pt1 = new THREE.PointLight(0xffd79a, lightIntensity * 0.50, dist, 2.0);
-        pt1.position.set(cx - dx * 0.5, ceilingH - 0.16, cz - dz * 0.5);
-        lightEmittersGroup.add(pt1);
-        const pt2 = new THREE.PointLight(0xffd79a, lightIntensity * 0.50, dist, 2.0);
-        pt2.position.set(cx + dx * 0.5, ceilingH - 0.16, cz + dz * 0.5);
-        lightEmittersGroup.add(pt2);
+      function addZonePointLight(x, z, intensity, dist, roomZone, decay = 2.0) {
+        const pt = new THREE.PointLight(0xffd79a, intensity, dist, decay);
+        pt.position.set(x, ceilingH - 0.16, z);
+        pt.userData.roomZone = roomZone;
+        pt.visible = isRoomZoneLit(roomZone);
+        lightEmittersGroup.add(pt);
+        return pt;
       }
 
-      // 1. Meeting Room: 6 x 7cm spotlights in a room-aligned -30.6° rotated 3x2 grid evenly over the 2.55m conference table!
-      for (const [mx, mz] of [
-        [1.048, 7.641], [1.926, 8.160], [2.804, 8.679],
-        [0.316, 8.881], [1.194, 9.400], [2.072, 9.919]
-      ]) add7cmSpotFixture(mx, mz);
-      {
-        const ptM1 = new THREE.PointLight(0xffd79a, 1.6, 5.8, 2.0);
-        ptM1.position.set(1.12, ceilingH - 0.16, 8.52);
-        lightEmittersGroup.add(ptM1);
-        const ptM2 = new THREE.PointLight(0xffd79a, 1.6, 5.8, 2.0);
-        ptM2.position.set(2.00, ceilingH - 0.16, 9.04);
-        lightEmittersGroup.add(ptM2);
-      }
-      // 2. Manager Room 1: 4 x 7cm spotlights in symmetrical 2x2 grid over the 6-seater table (0 MEP clashes!)
-      addRoom4Spots(6.05, -4.62, 0.88, 0.68, 3.6, 5.8);
-      // 3. Manager Room 2: 4 x 7cm spotlights in symmetrical 2x2 grid (0 MEP clashes!)
-      addRoom4Spots(5.80, -1.92, 0.92, 0.56, 3.4, 5.5);
-      // 4. Sports Room / Playing Area: 4 x 7cm spotlights balanced around structural column & AC diffusers
-      for (const [sx, sz] of [[4.78, 0.14], [6.12, 0.82], [4.78, 1.38], [6.02, 1.42]]) add7cmSpotFixture(sx, sz);
-      {
-        const ptSp = new THREE.PointLight(0xffd79a, 3.0, 5.5, 2.0);
-        ptSp.position.set(5.45, ceilingH - 0.16, 0.85);
-        lightEmittersGroup.add(ptSp);
-      }
-      // 5. Pantry: 4 x 7cm spotlights symmetrically illuminating both opposite wall-fixed tables (clear of SD-02!)
-      for (const [px, pz] of [[-3.45, -0.38], [-1.98, -0.38], [-3.45, 1.36], [-1.95, 1.44]]) add7cmSpotFixture(px, pz);
-      {
-        const ptPan = new THREE.PointLight(0xffd79a, 3.4, 5.6, 2.0);
-        ptPan.position.set(-2.75, ceilingH - 0.16, 0.45);
-        lightEmittersGroup.add(ptPan);
-      }
-      // 6. Reception & Client Lounge: 8 wisely distributed 7cm downlights (2 Entrance Foyer + 3 Lounge/Pods + 3 Angled CNC World Map Wall-Washers) + Designer Chandelier
+      // 1. Reception & Client Lounge: Strictly Aligned Orthogonal 1.55m × 1.40m Grid (8 Spots — ZERO random coordinates!)
       for (const [rx, rz] of [
-        [-5.65, 3.30], [-4.35, 3.55],                  // Entrance Foyer welcome pair
-        [-5.15, 5.15], [-3.15, 4.95], [-1.95, 6.20],   // Curved Bouclé Lounge & Customer Pods
-        [-4.370, 6.682], [-3.252, 7.308], [-2.133, 7.934] // 3 Angled 3D CNC Wooden World Map Wall-Washers
-      ]) add7cmSpotFixture(rx, rz);
+        [-5.15, 2.95], [-5.15, 4.35], [-5.15, 5.75], // West column (x = -5.15, exact Δz = 1.40m)
+        [-3.60, 4.35], [-3.60, 5.75], [-3.60, 7.15], // Center column (x = -3.60, exact Δz = 1.40m)
+        [-2.05, 5.75], [-2.05, 7.15]                 // East column (x = -2.05, exact Δz = 1.40m)
+      ]) add7cmSpotFixture(rx, rz, 'reception');
+      addZonePointLight(-5.15, 4.35, 1.55, 5.8, 'reception');
+      addZonePointLight(-3.60, 5.75, 1.65, 6.0, 'reception');
+      addZonePointLight(-2.05, 6.45, 1.55, 5.8, 'reception');
 
-      // 6b. Reception Area Ceiling CORNER LED COB Downlights (6 crisp Ø92mm deep-baffle anti-glare matte-black COB fixtures flush on Cove Pelmet!)
-      function addCornerCobLight(x, z, intensity = 1.25, dist = 4.4, targetParent = ceilingSpotGroup) {
+      // 1b. Reception Area Ceiling Corner LED COB Downlights (6 Symmetric Corner COBs flush on flat 2.70m ceiling!)
+      function addCornerCobLight(x, z, intensity = 1.10, dist = 4.4, roomZone = 'reception') {
         const cy = getLocalCeilingY(x, z, ceilingH);
+        const zLit = isRoomZoneLit(roomZone);
         const cg = new THREE.Group();
         cg.position.set(x, cy, z);
-        cg.userData.editMeta = { cat: 'lights', type: 'cornerCob', mount: 'ceiling', label: 'Reception Corner LED COB' };
         const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.016, 20), fBlackMetal);
         trim.position.y = -0.008;
         cg.add(trim);
@@ -6932,60 +6706,89 @@
         cg.add(baffle);
         const cobLens = new THREE.Mesh(
           new THREE.CylinderGeometry(0.040, 0.040, 0.016, 20),
-          allLightsOn ? fSpot3000kOn : fSpot3000kOff
+          zLit ? fSpot3000kOn : fSpot3000kOff
         );
         cobLens.position.y = -0.018;
+        cobLens.userData.roomZone = roomZone;
         cg.add(cobLens);
         dynamicSpotLenses.push(cobLens);
         const pt = new THREE.PointLight(0xffd79a, intensity, dist, 2.0);
         pt.position.y = -0.14;
+        pt.userData.roomZone = roomZone;
+        pt.visible = zLit;
         cg.add(pt);
-        targetParent.add(cg);
+        ceilingSpotGroup.add(cg);
         return cg;
       }
       for (const [cx, cz] of [
-        [-6.20, 2.98], // NW Main Entrance / DB Corner
-        [-1.66, 2.38], // NE Reception Feature Wall Corner
-        [-6.20, 6.02], // SW Lounge / FACP / Column Corner
-        [-1.66, 4.54], // SE Reception / Corridor Glass Corner
-        [-1.52, 8.74], // South Lounge / World Map / Meeting Corner
-        [-5.58, 6.48]  // West World Map Wall Corner
-      ]) addCornerCobLight(cx, cz);
-      {
-        const ptRec1 = new THREE.PointLight(0xffd79a, 1.8, 6.0, 2.0);
-        ptRec1.position.set(-4.35, ceilingH - 0.16, 5.15);
-        lightEmittersGroup.add(ptRec1);
-        const ptRec2 = new THREE.PointLight(0xffd79a, 1.8, 6.0, 2.0);
-        ptRec2.position.set(-2.90, ceilingH - 0.16, 6.65);
-        lightEmittersGroup.add(ptRec2);
-      }
-      // 7. Director Room West Entry / Accent Wall-Wash Pair (2 spots complementing the 2 Linear Pendants!)
-      add7cmSpotFixture(1.82, 2.75); add7cmSpotFixture(1.82, 5.38);
-      // 8. Main Corridor Uniform Centerline Downlights (3 spots @ 1.60m even spacing!)
-      add7cmSpotFixture(-0.08, 2.55); add7cmSpotFixture(-0.08, 4.15); add7cmSpotFixture(-0.08, 5.75);
-      // 9. Toilet (2 spots) & Pantry Washing Area Dual-Slab Walkway (2 spots)
-      add7cmSpotFixture(-7.12, 0.50); add7cmSpotFixture(-7.12, 1.42);
-      add7cmSpotFixture(-5.22, 0.52); add7cmSpotFixture(-5.22, 1.42);
-      const ptToilet = new THREE.PointLight(0xffd79a, 2.4, 5.2, 1.9);
-      ptToilet.position.set(-6.10, ceilingH - 0.16, 0.98);
-      lightEmittersGroup.add(ptToilet);
-      // 10. Server Room (2 balanced spots) & Phone Booth (1 spot) + dedicated warm interior PointLight fills so both compact rooms are brightly lit in Walkthrough!
-      add7cmSpotFixture(-3.58, -2.15); add7cmSpotFixture(-2.78, -2.38);
-      add7cmSpotFixture(-1.82, -2.36);
-      {
-        const ptSrv = new THREE.PointLight(0xffd79a, 3.2, 4.8, 1.8);
-        ptSrv.position.set(-3.35, ceilingH - 0.18, -2.15);
-        lightEmittersGroup.add(ptSrv);
-        const ptBth = new THREE.PointLight(0xffd79a, 2.5, 4.0, 1.8);
-        ptBth.position.set(-1.82, ceilingH - 0.18, -2.05);
-        lightEmittersGroup.add(ptBth);
-      }
-      // Open Workspace (exposed 3.20m gray open ceiling): 10 sleek matte-black suspended COB cans are rendered inside buildOpenCeiling() (Walkthrough ONLY)!
-      const ptCorr = new THREE.PointLight(0xffd79a, 2.4, 5.8, 1.9);
-      ptCorr.position.set(-0.08, ceilingH - 0.16, 4.15);
-      lightEmittersGroup.add(ptCorr);
+        [-6.15, 2.98], [-1.75, 2.48], // NW & NE Reception Corners
+        [-6.15, 5.95], [-1.75, 4.35], // SW Entrance & SE Feature-Wall Corners
+        [-1.56, 8.55], [-5.38, 6.45]  // South & West World-Map Corners
+      ]) addCornerCobLight(cx, cz, 1.05, 4.4, 'reception');
 
-      // Subtle warm 3000K architectural interior bounce (kept low so cast light shadows stay gently visible!)
+      // 2. Meeting Room: Exact -0.534 rad Rotated 3×2 Equal-Spaced Grid (Δx' = 0.92m, Δz' = 1.76m) framing the 3-Dome Hanging Pendant
+      for (const [mx, mz] of [
+        [1.116, 7.724], [1.908, 8.193], [2.700,  8.661],
+        [0.220, 9.239], [1.012, 9.707], [1.804, 10.176]
+      ]) add7cmSpotFixture(mx, mz, 'meeting');
+      addZonePointLight(1.06, 8.71, 1.35, 5.6, 'meeting');
+      addZonePointLight(1.86, 9.18, 1.35, 5.6, 'meeting');
+
+      // 3. Director Room: Exact 2×2 Symmetric Rectangular Perimeter Grid (2.85m × 3.40m) framing the 4 Hanging Executive Pendants
+      for (const [dx, dz] of [
+        [1.85, 2.55], [4.70, 2.55],
+        [1.85, 5.95], [4.70, 5.95]
+      ]) add7cmSpotFixture(dx, dz, 'director');
+      addZonePointLight(2.05, 4.25, 1.35, 5.6, 'director');
+      addZonePointLight(4.55, 4.25, 1.35, 5.6, 'director');
+
+      // 4. Manager Room 1: Exact 2×2 Equal-Spaced Rectangular Grid (1.88m × 1.60m) framing the Twin-Dome Hanging Pendant
+      for (const [m1x, m1z] of [
+        [5.18, -5.52], [7.06, -5.52],
+        [5.18, -3.92], [7.06, -3.92]
+      ]) add7cmSpotFixture(m1x, m1z, 'manager1');
+      addZonePointLight(5.45, -4.72, 1.35, 5.4, 'manager1');
+      addZonePointLight(6.75, -4.72, 1.35, 5.4, 'manager1');
+
+      // 5. Manager Room 2: Exact 2×2 Equal-Spaced Rectangular Grid (1.80m × 1.14m) framing the Executive Hanging Pendant
+      for (const [m2x, m2z] of [
+        [4.95, -2.52], [6.75, -2.52],
+        [4.95, -1.38], [6.75, -1.38]
+      ]) add7cmSpotFixture(m2x, m2z, 'manager2');
+      addZonePointLight(5.20, -1.95, 1.30, 5.2, 'manager2');
+      addZonePointLight(6.50, -1.95, 1.30, 5.2, 'manager2');
+
+      // 6. Sports Room / Playing Area: Exact 2×2 Equal-Spaced Rectangular Grid (1.46m × 1.28m)
+      for (const [sx, sz] of [
+        [4.72, 0.18], [6.18, 0.18],
+        [4.72, 1.46], [6.18, 1.46]
+      ]) add7cmSpotFixture(sx, sz, 'sports');
+      addZonePointLight(5.45, 0.82, 2.9, 5.5, 'sports');
+
+      // 7. Pantry: Exact 2×2 Equal-Spaced Rectangular Grid (1.44m × 1.80m) symmetrically over both wall-fixed counters
+      for (const [px, pz] of [
+        [-3.46, -0.38], [-2.02, -0.38],
+        [-3.46,  1.42], [-2.02,  1.42]
+      ]) add7cmSpotFixture(px, pz, 'pantry');
+      addZonePointLight(-2.74, 0.52, 3.2, 5.6, 'pantry');
+
+      // 8. Main Corridor: Exact Axial 1×3 Row on Centerline x = -0.08 @ exact 1.60m spacing!
+      for (const cz of [2.55, 4.15, 5.75]) add7cmSpotFixture(-0.08, cz, 'reception');
+      addZonePointLight(-0.08, 4.15, 2.3, 5.8, 'reception', 1.9);
+
+      // 9. Toilet (2 aligned spots @ x = -7.12) & Pantry Washing Area (2 aligned spots @ x = -5.22), exact shared z = 0.48, 1.44!
+      add7cmSpotFixture(-7.12, 0.48, 'toilet');  add7cmSpotFixture(-7.12, 1.44, 'toilet');
+      add7cmSpotFixture(-5.22, 0.48, 'washing'); add7cmSpotFixture(-5.22, 1.44, 'washing');
+      addZonePointLight(-7.12, 0.96, 1.8, 4.5, 'toilet',  1.9);
+      addZonePointLight(-5.22, 0.96, 1.8, 4.5, 'washing', 1.9);
+
+      // 10. Server Room (1×2 aligned pair @ z = -2.18) & Phone Booth (1 centered spot @ -1.84, -2.42)
+      add7cmSpotFixture(-3.64, -2.18, 'server'); add7cmSpotFixture(-2.80, -2.18, 'server');
+      add7cmSpotFixture(-1.84, -2.42, 'booth');
+      addZonePointLight(-3.22, -2.12, 3.0, 4.8, 'server', 1.8);
+      addZonePointLight(-1.84, -2.05, 2.4, 4.0, 'booth',  1.8);
+
+      // Subtle warm 3000K architectural interior bounce
       const warmBounce = new THREE.AmbientLight(0xffe2b5, 0.14);
       lightEmittersGroup.add(warmBounce);
 
@@ -6995,147 +6798,183 @@
     }
 
     // =========================================================================
-    // RECEPTION & CLIENT LOUNGE ARCHITECTURAL PERIMETER CEILING COVE LIGHTING
-    // - Dropped 44cm white gypsum perimeter pelmet band (ceilingH - 7.5cm)
-    // - Concealed continuous warm 3000K LED cove trough + soft inward ceiling wash
-    // - Visible automatically in Walkthrough / interior view; invisible from overhead 3D!
+    // RECEPTION & CLIENT LOUNGE PHOTO-MATCHED FLUSH PERIMETER WALL-GRAZING COVE LIGHTING
+    // - ZERO dropped bulkheads (100% flat ceiling at ceilingH = 2.70m!)
+    // - Narrow 5.8cm recessed wall-ceiling perimeter shadow-gap cove channel
+    // - Concealed continuous warm 3000K linear LED strip + smooth downward vertical
+    //   wall-grazing golden light wash down the upper walls (matches reference photo 1:1!)
     // =========================================================================
     let recCoveGlowHaloMat = null;
-    function createCoveWashGradientTexture() {
+    let recCoveCeilHaloMat = null;
+    function createWallGrazeGradientTexture() {
       const c = document.createElement('canvas');
-      c.width = 64; c.height = 128;
+      c.width = 64; c.height = 256;
       const ctx = c.getContext('2d');
-      const g = ctx.createLinearGradient(0, 0, 0, 128);
-      g.addColorStop(0.00, 'rgba(255,222,166,0.88)');
-      g.addColorStop(0.32, 'rgba(255,214,148,0.42)');
-      g.addColorStop(0.70, 'rgba(255,208,140,0.12)');
-      g.addColorStop(1.00, 'rgba(255,205,135,0.00)');
+      // V=1 (top of PlaneGeometry at ceilingH) -> bright warm golden-cream wall graze fading smoothly down to V=0!
+      const g = ctx.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0.00, 'rgba(255,255,255,0.92)');
+      g.addColorStop(0.14, 'rgba(255,246,225,0.68)');
+      g.addColorStop(0.38, 'rgba(255,235,198,0.34)');
+      g.addColorStop(0.72, 'rgba(255,224,176,0.09)');
+      g.addColorStop(1.00, 'rgba(255,218,164,0.00)');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 64, 128);
+      ctx.fillRect(0, 0, 64, 256);
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
-    const coveWashTex = createCoveWashGradientTexture();
+    const wallGrazeTex = createWallGrazeGradientTexture();
 
     function buildReceptionCove(ceilingH) {
       receptionCoveGroup.clear();
-      const pelmetY = ceilingH - REC_PELMET_DROP;
-      const pelmetSoffitMat = new THREE.MeshStandardMaterial({
+      const recOn = isRoomZoneLit('reception');
+      const pal = kelvinToPalette(currentKelvin);
+
+      const coveRecessDarkMat = new THREE.MeshBasicMaterial({ color: recOn ? 0x3b2f20 : 0x1e242d, side: THREE.DoubleSide });
+      const coveEdgeTrimMat = new THREE.MeshStandardMaterial({
         color: 0xf4f5f7,
         emissive: 0xffe8c2,
-        emissiveIntensity: allLightsOn ? 0.16 : 0.03,
-        roughness: 0.88,
-        metalness: 0.0,
-        side: THREE.BackSide
-      });
-      const pelmetFasciaMat = new THREE.MeshStandardMaterial({
-        color: 0xeef0f4,
-        emissive: 0xffe2b3,
-        emissiveIntensity: allLightsOn ? 0.22 : 0.03,
-        roughness: 0.84,
-        metalness: 0.0,
-        side: THREE.DoubleSide
+        emissiveIntensity: recOn ? 0.24 : 0.03,
+        roughness: 0.85,
+        metalness: 0.0
       });
       recCoveGlowHaloMat = new THREE.MeshBasicMaterial({
-        map: coveWashTex,
-        color: 0xffffff,
+        map: wallGrazeTex,
+        color: pal.ledStrip.clone(),
         transparent: true,
-        opacity: allLightsOn ? 0.88 : 0.0,
+        opacity: recOn ? 0.86 : 0.0,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      recCoveCeilHaloMat = new THREE.MeshBasicMaterial({
+        map: wallGrazeTex,
+        color: pal.ledStrip.clone(),
+        transparent: true,
+        opacity: recOn ? 0.48 : 0.0,
         side: THREE.DoubleSide,
         depthWrite: false
       });
 
-      // 1) Dropped white gypsum perimeter pelmet soffit ring (outer loop minus inner coffer opening)
-      const pShape = new THREE.Shape();
-      pShape.moveTo(REC_COVE_OUTER_XZ[0][0], -REC_COVE_OUTER_XZ[0][1]);
-      for (let i = 1; i < REC_COVE_OUTER_XZ.length; i++) {
-        pShape.lineTo(REC_COVE_OUTER_XZ[i][0], -REC_COVE_OUTER_XZ[i][1]);
-      }
-      pShape.closePath();
-      const pHole = new THREE.Path();
-      pHole.moveTo(REC_COVE_INNER_XZ[0][0], -REC_COVE_INNER_XZ[0][1]);
-      for (let i = 1; i < REC_COVE_INNER_XZ.length; i++) {
-        pHole.lineTo(REC_COVE_INNER_XZ[i][0], -REC_COVE_INNER_XZ[i][1]);
-      }
-      pHole.closePath();
-      pShape.holes.push(pHole);
+      // 5 Reception & Client Lounge Perimeter Wall Segments: [x1, z1, x2, z2, inwardNx, inwardNz, washDropH]
+      const recPerimeterCoves = [
+        [-6.485, 2.176, -1.472, 2.176,  0.0000,  1.0000, 0.36], // 1. North Reception Jotun Wall
+        [-1.472, 2.176, -1.472, 4.542, -1.0000,  0.0000, 0.36], // 2. East BVS Feature Stone & Fluted Oak Wall
+        [ 0.064, 6.543, -1.446, 9.098, -0.8608, -0.5090, 0.36], // 3. South-East Welcome TV Wall (Meeting backside)
+        [-1.446, 9.098, -5.722, 6.706,  0.4892, -0.8722, 0.34], // 4. South-West 3D Wooden World Map Wall (to column)
+        [-6.485, 6.240, -6.485, 2.176,  1.0000,  0.0000, 0.27]  // 5. West Main Entrance Wall (clears 2.41m EXIT sign!)
+      ];
 
-      const pGeo = new THREE.ShapeGeometry(pShape);
-      pGeo.rotateX(-Math.PI / 2);
-      const pelmetMesh = new THREE.Mesh(pGeo, pelmetSoffitMat);
-      pelmetMesh.position.y = pelmetY;
-      receptionCoveGroup.add(pelmetMesh);
-
-      // Close the open East corridor boundary edge of the pelmet cleanly
-      {
-        const [ax, az] = REC_COVE_OUTER_XZ[2], [bx, bz] = REC_COVE_OUTER_XZ[3];
-        const len = Math.hypot(bx - ax, bz - az);
-        const cap = new THREE.Mesh(new THREE.PlaneGeometry(len, REC_PELMET_DROP + 0.005), pelmetFasciaMat);
-        cap.position.set((ax + bx) / 2, pelmetY + REC_PELMET_DROP / 2, (az + bz) / 2);
-        cap.rotation.y = -Math.atan2(bz - az, bx - ax);
-        receptionCoveGroup.add(cap);
-      }
-
-      // 2) Inner Coffer Cove Lip + Continuous Glowing 3000K Hidden LED Strip + Soft Ceiling Light-Wash Halo
-      let cxSum = 0, czSum = 0;
-      for (const [px, pz] of REC_COVE_INNER_XZ) { cxSum += px; czSum += pz; }
-      const cofferCx = cxSum / REC_COVE_INNER_XZ.length, cofferCz = czSum / REC_COVE_INNER_XZ.length;
-
-      for (let i = 0; i < REC_COVE_INNER_XZ.length; i++) {
-        const [x1, z1] = REC_COVE_INNER_XZ[i];
-        const [x2, z2] = REC_COVE_INNER_XZ[(i + 1) % REC_COVE_INNER_XZ.length];
+      const slotW = 0.058; // Crisp 58mm recessed ceiling-to-wall shadow-gap cove slot
+      for (const [x1, z1, x2, z2, nx, nz, washH] of recPerimeterCoves) {
         const dx = x2 - x1, dz = z2 - z1;
         const len = Math.hypot(dx, dz);
         if (len < 0.05) continue;
         const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
-        const ang = -Math.atan2(dz, dx);
+        const wallRotY = Math.atan2(nx, nz); // Local +Z points strictly along (nx, nz) into Reception!
 
-        // Inward normal pointing toward center of Reception coffer
-        let nx = -dz / len, nz = dx / len;
-        if (nx * (cofferCx - mx) + nz * (cofferCz - mz) < 0) { nx = -nx; nz = -nz; }
+        // 1) Recessed 5.8cm perimeter cove channel groove flush at ceilingH right along the wall top edge
+        const slotGroove = new THREE.Mesh(new THREE.PlaneGeometry(len, slotW), coveRecessDarkMat);
+        slotGroove.rotation.order = 'YXZ';
+        slotGroove.rotation.y = wallRotY;
+        slotGroove.rotation.x = Math.PI / 2;
+        slotGroove.position.set(mx + nx * (slotW / 2), ceilingH - 0.0015, mz + nz * (slotW / 2));
+        receptionCoveGroup.add(slotGroove);
 
-        // Lower crisp cove lip (4.4cm up from pelmetY, leaving a 3.1cm recessed glowing shadow-gap cove slot at top!)
-        const lipH = 0.044;
-        const lip = new THREE.Mesh(new THREE.BoxGeometry(len + 0.02, lipH, 0.024), pelmetFasciaMat);
-        lip.position.set(mx, pelmetY + lipH / 2, mz);
-        lip.rotation.y = ang;
-        receptionCoveGroup.add(lip);
+        // 2) Crisp 14mm white plaster ceiling-edge return lip bordering the room side of the recessed cove slot
+        const trimEdge = new THREE.Mesh(new THREE.BoxGeometry(len, 0.015, 0.014), coveEdgeTrimMat);
+        trimEdge.rotation.y = wallRotY;
+        trimEdge.position.set(mx + nx * (slotW + 0.005), ceilingH - 0.0075, mz + nz * (slotW + 0.005));
+        receptionCoveGroup.add(trimEdge);
 
-        // Continuous glowing warm 3000K LED cove strip tucked right behind the cove lip!
+        // 3) Concealed continuous warm 3000K linear LED cove strip tucked inside the 5.8cm perimeter slot!
         const ledBar = new THREE.Mesh(
-          new THREE.BoxGeometry(len, 0.015, 0.018),
-          allLightsOn ? fSpot3000kOn : fSpot3000kOff
+          new THREE.BoxGeometry(len - 0.01, 0.011, 0.016),
+          recOn ? fSpot3000kOn : fSpot3000kOff
         );
-        ledBar.position.set(mx - nx * 0.016, ceilingH - 0.020, mz - nz * 0.016);
-        ledBar.rotation.y = ang;
+        ledBar.rotation.y = wallRotY;
+        ledBar.position.set(mx + nx * 0.022, ceilingH - 0.0045, mz + nz * 0.022);
+        ledBar.userData.roomZone = 'reception';
         receptionCoveGroup.add(ledBar);
         dynamicSpotLenses.push(ledBar);
 
-        // Soft 32cm wide feathered warm cove light-wash across the 2.70m Reception ceiling coffer!
-        const haloW = 0.34;
-        const halo = new THREE.Mesh(new THREE.PlaneGeometry(len, haloW), recCoveGlowHaloMat);
-        halo.rotation.order = 'YXZ';
-        halo.rotation.y = ang;
-        halo.rotation.x = Math.PI / 2;
-        // Align V=0 (bright edge) at cove lip and V=1 (transparent edge) inward toward coffer center
-        const localPlusZ_X = -Math.sin(ang), localPlusZ_Z = Math.cos(ang);
-        if (localPlusZ_X * nx + localPlusZ_Z * nz < 0) halo.rotation.z = Math.PI;
-        halo.position.set(mx + nx * (haloW / 2 - 0.01), ceilingH - 0.003, mz + nz * (haloW / 2 - 0.01));
-        receptionCoveGroup.add(halo);
+        // 4) Smooth Vertical Downward Warm 3000K Wall-Grazing Light Wash down the upper wall (exact match to photo!)
+        const wallWash = new THREE.Mesh(new THREE.PlaneGeometry(len, washH), recCoveGlowHaloMat);
+        wallWash.rotation.y = wallRotY;
+        wallWash.position.set(mx + nx * 0.004, ceilingH - washH / 2 - 0.002, mz + nz * 0.004);
+        receptionCoveGroup.add(wallWash);
+
+        // 5) Subtle 11cm warm perimeter glow kissing the flat ceiling edge beside the recessed cove slot
+        const ceilHaloW = 0.11;
+        const ceilWash = new THREE.Mesh(new THREE.PlaneGeometry(len, ceilHaloW), recCoveCeilHaloMat);
+        ceilWash.rotation.order = 'YXZ';
+        ceilWash.rotation.y = wallRotY;
+        ceilWash.rotation.x = Math.PI / 2;
+        ceilWash.position.set(mx + nx * (slotW + ceilHaloW / 2), ceilingH - 0.0025, mz + nz * (slotW + ceilHaloW / 2));
+        receptionCoveGroup.add(ceilWash);
       }
 
-      // 3) Distributed soft warm 3000K Cove Bounce PointLights bathing the Reception & Lounge ceiling
-      for (const [lx, lz] of [[-3.95, 2.85], [-5.65, 4.35], [-1.95, 3.65], [-3.45, 7.15]]) {
-        const cpt = new THREE.PointLight(0xffd79a, 1.05, 4.8, 2.0);
-        cpt.position.set(lx, ceilingH - 0.09, lz);
-        cpt.visible = allLightsOn;
+      // 6) Soft warm perimeter wall-grazing PointLights bathing the upper Reception & Lounge walls evenly
+      for (const [lx, lz] of [[-4.00, 2.45], [-1.72, 3.36], [-0.85, 7.65], [-3.55, 7.60], [-6.20, 4.45]]) {
+        const cpt = new THREE.PointLight(0xffd79a, 0.72, 4.2, 2.0);
+        cpt.position.set(lx, ceilingH - 0.10, lz);
+        cpt.userData.roomZone = 'reception';
+        cpt.visible = recOn;
         receptionCoveGroup.add(cpt);
       }
     }
 
+    function syncRoomSwitchesAndZonesUI() {
+      const pal = kelvinToPalette(currentKelvin);
+      for (const sw of roomSwitchControls) {
+        const zOn = isRoomZoneLit(sw.zone);
+        sw.rocker.rotation.x = zOn ? -0.15 : 0.15;
+        sw.indicator.material = zOn ? ePowerDot : eSwitchOffDot;
+      }
+      for (const lens of dynamicSpotLenses) {
+        lens.material = isRoomZoneLit(lens.userData.roomZone) ? fSpot3000kOn : fSpot3000kOff;
+      }
+      for (const diff of dynamicLinearDiffusers) {
+        diff.material = isRoomZoneLit(diff.userData.roomZone) ? fLinearOnMat : fLedOffMat;
+      }
+      const recOn = isRoomZoneLit('reception');
+      for (const m of bvsSignLedMeshes) m.visible = recOn;
+      fChandelierGlobeMat.color.copy(recOn ? pal.globe : new THREE.Color(0xb5bcc6));
+      if (recCoveGlowHaloMat) recCoveGlowHaloMat.opacity = recOn ? 0.86 : 0.0;
+      if (recCoveCeilHaloMat) recCoveCeilHaloMat.opacity = recOn ? 0.48 : 0.0;
+
+      scene.traverse((obj) => {
+        if (obj.isPointLight || obj.isSpotLight) {
+          const z = obj.userData && obj.userData.roomZone;
+          if (z) obj.visible = isRoomZoneLit(z);
+          else if (obj.parent !== lightEmittersGroup) obj.visible = recOn;
+        }
+      });
+
+      const anyRoomLit = allLightsOn && Object.values(roomLightsState).some(Boolean);
+      const icoLights = document.getElementById('ico-lights');
+      if (icoLights) {
+        icoLights.dataset.on = anyRoomLit ? '1' : '0';
+        icoLights.classList.toggle('is-on', anyRoomLit);
+      }
+    }
+
+    function toggleRoomLights(zone) {
+      if (!zone) return;
+      if (!allLightsOn) {
+        allLightsOn = true;
+        for (const k of Object.keys(roomLightsState)) roomLightsState[k] = false;
+        roomLightsState[zone] = true;
+        lightEmittersGroup.visible = true;
+      } else {
+        roomLightsState[zone] = !roomLightsState[zone];
+      }
+      syncRoomSwitchesAndZonesUI();
+    }
+
     function setAllLights3000k(isOn) {
       allLightsOn = isOn;
+      for (const k of Object.keys(roomLightsState)) roomLightsState[k] = isOn;
       const pal = kelvinToPalette(currentKelvin);
       lightEmittersGroup.visible = isOn;
       hemiLight.intensity = isOn ? 0.44 : 0.60;
@@ -7145,26 +6984,10 @@
       ceilingMat.emissiveIntensity = isOn ? 0.28 : 0.05;
       if (isOn) {
         fWarmLed.color.copy(pal.ledStrip);
-        fChandelierGlobeMat.color.copy(pal.globe);
       } else {
         fWarmLed.color.setHex(0x64748b);
-        fChandelierGlobeMat.color.setHex(0xb5bcc6);
       }
-      for (const lens of dynamicSpotLenses) {
-        lens.material = isOn ? fSpot3000kOn : fSpot3000kOff;
-      }
-      for (const diff of dynamicLinearDiffusers) {
-        diff.material = isOn ? fLinearOnMat : fLedOffMat;
-      }
-      for (const m of bvsSignLedMeshes) {
-        m.visible = isOn;
-      }
-      if (recCoveGlowHaloMat) recCoveGlowHaloMat.opacity = isOn ? 0.88 : 0.0;
-      scene.traverse((obj) => {
-        if (obj.isPointLight && obj.parent !== lightEmittersGroup) {
-          obj.visible = isOn;
-        }
-      });
+      syncRoomSwitchesAndZonesUI();
     }
 
     function setAllWorkstationsPower(isOn) {
@@ -7336,9 +7159,8 @@
       buildLighting(currentHeight);
       buildOpenCeiling(currentHeight);
       syncCeilingHeight(currentHeight);
-      setAllLights3000k(allLightsOn);
+      syncRoomSwitchesAndZonesUI();
       applyLightColorTemp(currentKelvin);
-      if (typeof refreshPointEditorRegistry === 'function') refreshPointEditorRegistry(true);
     });
 
     kelvinInput.addEventListener('input', (e) => {
@@ -7885,10 +7707,39 @@
       }
     });
 
+    // Interactive Room Wall Switch Click Raycaster (click any room's single wall switch in 3D or Walkthrough to turn that room's lights ON or OFF!)
+    const swRaycaster = new THREE.Raycaster();
+    const swPtrNdc = new THREE.Vector2();
+    let swDownPos = { x: 0, y: 0, t: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      swDownPos = { x: e.clientX, y: e.clientY, t: performance.now() };
+    });
+    function tryClickRoomWallSwitch(clientX, clientY) {
+      if (!electricalGroup.visible || !roomSwitchPickMeshes.length) return false;
+      const rect = renderer.domElement.getBoundingClientRect();
+      swPtrNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      swPtrNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      swRaycaster.setFromCamera(swPtrNdc, camera);
+      const hits = swRaycaster.intersectObjects(roomSwitchPickMeshes, false);
+      if (hits.length > 0 && hits[0].distance < 18) {
+        const zone = hits[0].object.userData && hits[0].object.userData.switchZone;
+        if (zone) {
+          toggleRoomLights(zone);
+          return true;
+        }
+      }
+      return false;
+    }
+
     window.addEventListener('pointerup', (e) => {
+      if (e.target === renderer.domElement && Math.hypot(e.clientX - swDownPos.x, e.clientY - swDownPos.y) < 7 && (performance.now() - swDownPos.t) < 460) {
+        if (tryClickRoomWallSwitch(e.clientX, e.clientY)) {
+          wtDragging = false;
+          return;
+        }
+      }
       if (!wtActive || !wtDragging) { wtDragging = false; return; }
       wtDragging = false;
-      if (typeof pointEditorOpen !== 'undefined' && pointEditorOpen) return;
       // Clean click or tap (< 8px drag) on floor -> smoothly walk straight to that spot!
       if (wtMovedPx < 8 && (performance.now() - wtDownTime) < 460 && e.target === renderer.domElement) {
         const hit = raycastWalkFloor(e.clientX, e.clientY);
@@ -8090,608 +7941,11 @@
       receptionCoveGroup.visible = showUnderCeiling;
       // Exposed 3.20m gray workstation open ceiling (FCUs, ducts, CHW/condensate piping, firefighting, fire alarm, cable tray & lighting drops) — strictly Walkthrough ONLY!
       openCeilingGroup.visible = wtActive;
-      if (typeof updateEditGizmoPulse === 'function') updateEditGizmoPulse(dt);
 
       renderer.render(scene, camera);
     }
 
-    // =========================================================================
-    // INTERACTIVE 3D POINT & ELEMENT EDITOR ENGINE
-    // Select, Pick/Move on Walls/Floors/Ceilings, Rotate, Add, Delete, Undo &
-    // Save/Export Lighting, Wall Switches, Sockets, Floor Boxes, AC/Fire & Furniture!
-    // =========================================================================
-    const PE_STORAGE_KEY = 'bvs_fp312_point_edits_v1';
-    var pointEditorOpen = false;
-    let pePickingActive = false;
-    let peActiveCat     = 'all';
-    let peSelectedId    = null;
-    let peRegistry      = [];      // [{ id, cat, type, mount, stdH, label, room, obj, orig:{x,y,z,rotY,visible} }]
-    let peRegistryById  = new Map();
-    let peEdits         = { moved: {}, deleted: {}, added: [] };
-    const peUndoStack   = [];
-
-    // 3D Glowing Selection Ring + Vertical Beacon Gizmo
-    const peGizmo = new THREE.Group();
-    peGizmo.visible = false;
-    const peRing1 = new THREE.Mesh(
-      new THREE.RingGeometry(0.18, 0.25, 32),
-      new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.95, depthTest: false })
-    );
-    peRing1.rotation.x = -Math.PI / 2;
-    const peSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(0.065, 16, 12),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.9, depthTest: false })
-    );
-    const peBeam = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.008, 0.008, 2.6, 8),
-      new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.42, depthTest: false })
-    );
-    peGizmo.add(peRing1, peSphere, peBeam);
-    peGizmo.renderOrder = 999;
-    scene.add(peGizmo);
-
-    let pePulseT = 0;
-    function updateEditGizmoPulse(dt) {
-      if (!peGizmo.visible || !peSelectedId) return;
-      const rec = peRegistryById.get(peSelectedId);
-      if (!rec || !rec.obj || !rec.obj.visible) { peGizmo.visible = false; return; }
-      pePulseT += dt * 5.0;
-      const box = new THREE.Box3().setFromObject(rec.obj);
-      const ctr = new THREE.Vector3();
-      if (!box.isEmpty()) box.getCenter(ctr); else rec.obj.getWorldPosition(ctr);
-      peGizmo.position.copy(ctr);
-      const s = 1.0 + Math.sin(pePulseT) * 0.14;
-      peRing1.scale.set(s, s, 1);
-      peBeam.position.y = -ctr.y / 2;
-      peBeam.scale.y = Math.max(0.1, ctr.y / 2.6);
-    }
-
-    function classifySceneGroupItem(obj, fallbackCat, fallbackType, fallbackMount, fallbackLabel) {
-      const m = obj.userData && obj.userData.editMeta;
-      return {
-        cat:   (m && m.cat)   || fallbackCat,
-        type:  (m && m.type)  || fallbackType,
-        mount: (m && m.mount) || fallbackMount,
-        stdH:  (m && m.stdH !== undefined) ? m.stdH : obj.position.y,
-        label: (m && m.label) || fallbackLabel
-      };
-    }
-
-    function spawnCustomAddedPoint(ad) {
-      const p = customAddedGroup;
-      let g = null;
-      if (ad.type === 'floorBox') {
-        g = addFloorBox(ad.x, ad.z, p, ad.label || 'Added Floor Box');
-        g.position.y = ad.y ?? 0.008;
-      } else if (ad.type === 'wallSwitch') {
-        g = addWallSocket(ad.x, ad.y ?? 1.20, ad.z, ad.rotY || 0, true, ad.extra || 2, p);
-      } else if (ad.type === 'wallSocket') {
-        g = addWallSocket(ad.x, ad.y ?? 0.45, ad.z, ad.rotY || 0, false, ad.extra ?? 1, p);
-      } else if (ad.type === 'cornerCob') {
-        const cy = ad.y ?? getLocalCeilingY(ad.x, ad.z, currentHeight);
-        g = new THREE.Group();
-        g.position.set(ad.x, cy, ad.z);
-        g.userData.editMeta = { cat: 'lights', type: 'cornerCob', mount: 'ceiling', label: ad.label || 'Added LED COB Light' };
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.016, 20), fBlackMetal));
-        const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.040, 0.018, 20), allLightsOn ? fSpot3000kOn : fSpot3000kOff);
-        lens.position.y = -0.012; g.add(lens); dynamicSpotLenses.push(lens);
-        const pt = new THREE.PointLight(0xffd79a, 1.25, 4.4, 2.0); pt.position.y = -0.14; g.add(pt);
-        p.add(g);
-      } else if (ad.type === 'linearPendant') {
-        const len = ad.len || 2.8;
-        const hangY = ad.y ?? Math.max(2.18, currentHeight - 0.34);
-        g = new THREE.Group();
-        g.position.set(ad.x, hangY, ad.z);
-        g.rotation.y = ad.rotY || 0;
-        g.userData.editMeta = { cat: 'lights', type: 'linearPendant', mount: 'ceiling', stdH: hangY, len, label: ad.label || 'Added Linear LED' };
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(len, 0.065, 0.075), fBlackMetal));
-        const diff = new THREE.Mesh(new THREE.BoxGeometry(len - 0.02, 0.014, 0.064), allLightsOn ? fLinearOnMat : fLedOffMat);
-        diff.position.y = -0.037; g.add(diff); dynamicLinearDiffusers.push(diff);
-        const pt = new THREE.PointLight(0xffd79a, 2.0, 5.8, 2.0); pt.position.y = -0.14; g.add(pt);
-        p.add(g);
-      } else {
-        // Default: Recessed Ø70mm Spotlight
-        const cy = ad.y ?? getLocalCeilingY(ad.x, ad.z, currentHeight);
-        g = new THREE.Group();
-        g.position.set(ad.x, cy, ad.z);
-        g.userData.editMeta = { cat: ad.cat || 'lights', type: ad.type || 'spot7cm', mount: 'ceiling', label: ad.label || 'Added Ø70mm Spotlight' };
-        const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.014, 18), fSpotTrimMat);
-        trim.position.y = -0.007; g.add(trim);
-        const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.019, 18), allLightsOn ? fSpot3000kOn : fSpot3000kOff);
-        lens.position.y = -0.011; g.add(lens); dynamicSpotLenses.push(lens);
-        const pt = new THREE.PointLight(0xffd79a, 1.35, 4.8, 2.0); pt.position.y = -0.15; g.add(pt);
-        p.add(g);
-      }
-      g.userData.isCustomAdded = true;
-      g.userData.customId = ad.id;
-      return g;
-    }
-
-    function refreshPointEditorRegistry(reapplySaved = true) {
-      peRegistry = [];
-      peRegistryById.clear();
-      const counters = {};
-      const nextId = (prefix) => {
-        counters[prefix] = (counters[prefix] || 0) + 1;
-        return `${prefix}-${String(counters[prefix]).padStart(2, '0')}`;
-      };
-      const registerObj = (obj, prefix, fbCat, fbType, fbMount, fbLabel) => {
-        if (!obj) return;
-        const info = classifySceneGroupItem(obj, fbCat, fbType, fbMount, fbLabel);
-        const id = obj.userData.customId || nextId(prefix);
-        obj.traverse((ch) => { ch.userData.editId = id; });
-        obj.userData.editId = id;
-        const box = new THREE.Box3().setFromObject(obj);
-        const ctr = new THREE.Vector3();
-        if (!box.isEmpty()) box.getCenter(ctr); else obj.getWorldPosition(ctr);
-        const rec = {
-          id,
-          cat: info.cat,
-          type: info.type,
-          mount: info.mount,
-          stdH: info.stdH,
-          label: info.label,
-          room: getRoomNameAt(ctr.x, ctr.z),
-          obj,
-          isAdded: !!obj.userData.isCustomAdded,
-          orig: { x: obj.position.x, y: obj.position.y, z: obj.position.z, rotY: obj.rotation.y }
-        };
-        peRegistry.push(rec);
-        peRegistryById.set(id, rec);
-      };
-
-      // 1) Lights: Linear Pendants, Ceiling Spotlights & Corner COBs, Open-Ceiling Suspended COBs
-      for (const ch of linearFixtureGroup.children) registerObj(ch, 'LIN', 'lights', 'linearPendant', 'ceiling', 'Linear LED Pendant');
-      for (const ch of ceilingSpotGroup.children) {
-        const t = ch.userData?.editMeta?.type;
-        registerObj(ch, t === 'cornerCob' ? 'COB' : 'SPT', 'lights', t || 'spot7cm', 'ceiling', 'Ceiling Spotlight');
-      }
-      for (const ch of openCeilingGroup.children) {
-        if (ch.userData?.editMeta?.type === 'openCob') {
-          registerObj(ch, 'OCB', 'lights', 'openCob', 'openCeil', 'Open-Ceiling Suspended COB');
-        }
-      }
-
-      // 2) Switches, Sockets, Floor Boxes & Main DB
-      for (const ch of electricalGroup.children) {
-        const t = ch.userData?.editMeta?.type || 'elec';
-        const pref = t === 'wallSwitch' ? 'SW' : (t === 'wallSocket' ? 'SK' : (t === 'floorBox' ? 'FB' : 'DB'));
-        registerObj(ch, pref, ch.userData?.editMeta?.cat || 'sockets', t, ch.userData?.editMeta?.mount || 'wall', 'Electrical Point');
-      }
-
-      // 3) AC & Fire MEP (Wall thermostats, FACP, MCP, Extinguishers, Exit Signs & Ceiling Diffusers/Sprinklers/Smoke/Speakers)
-      for (const ch of mepWallGroup.children) registerObj(ch, 'MWL', 'mep', 'mepWall', 'wall', 'Wall Fire/AC Unit');
-      for (const ch of mepCeilingGroup.children) registerObj(ch, 'MCL', 'mep', 'mepCeil', 'ceiling', 'Ceiling AC/Fire Fixture');
-
-      // 4) Furniture & Built-in Cabinets & Wall Feature TVs
-      for (const ch of furnitureGroup.children) {
-        if (ch === fullHeightCabGroup || ch === dirCabinetGroup) continue;
-        registerObj(ch, 'FRN', 'furniture', 'furniture', 'floor', 'Furniture Unit');
-      }
-      for (const ch of fullHeightCabGroup.children) registerObj(ch, 'CAB', 'furniture', 'cabinet', 'floor', 'Full-Height Cabinet');
-      if (dirCabinetGroup.children.length) registerObj(dirCabinetGroup, 'DCB', 'furniture', 'cabinet', 'floor', 'Director Executive Bookcase');
-
-      // 5) Rebuild & register any custom user-added points
-      customAddedGroup.clear();
-      for (const ad of peEdits.added) {
-        const g = spawnCustomAddedPoint(ad);
-        registerObj(g, 'ADD', ad.cat || 'lights', ad.type || 'spot7cm', ad.mount || 'ceiling', ad.label || 'Added Point');
-      }
-
-      // 6) Re-apply saved moves & deletions
-      if (reapplySaved) {
-        for (const [id, mv] of Object.entries(peEdits.moved)) {
-          const rec = peRegistryById.get(id);
-          if (rec && rec.obj) {
-            rec.obj.position.set(mv.x, mv.y, mv.z);
-            if (mv.rotY !== undefined) rec.obj.rotation.y = mv.rotY;
-            const c = new THREE.Vector3(); new THREE.Box3().setFromObject(rec.obj).getCenter(c);
-            rec.room = getRoomNameAt(c.x, c.z);
-          }
-        }
-        for (const id of Object.keys(peEdits.deleted)) {
-          const rec = peRegistryById.get(id);
-          if (rec && rec.obj) rec.obj.visible = false;
-        }
-      }
-      renderPeList();
-      syncPeInspector();
-    }
-
-    // Load saved edits from localStorage on startup
-    try {
-      const raw = localStorage.getItem(PE_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          peEdits.moved   = parsed.moved   || {};
-          peEdits.deleted = parsed.deleted || {};
-          peEdits.added   = Array.isArray(parsed.added) ? parsed.added : [];
-        }
-      }
-    } catch (_) {}
-
-    function persistPeEditsLocal() {
-      try { localStorage.setItem(PE_STORAGE_KEY, JSON.stringify(peEdits)); } catch (_) {}
-    }
-
-    function pushPeUndo() {
-      peUndoStack.push(JSON.stringify(peEdits));
-      if (peUndoStack.length > 40) peUndoStack.shift();
-    }
-
-    function countPeEdits() {
-      return Object.keys(peEdits.moved).length + Object.keys(peEdits.deleted).length + peEdits.added.length;
-    }
-
-    // Point Editor DOM references
-    const btnEditPoints = document.getElementById('btn-edit-points');
-    const peWin         = document.getElementById('point-editor-win');
-    const peCloseBtn    = document.getElementById('pe-close-btn');
-    const peBanner      = document.getElementById('pe-banner');
-    const peModBadge    = document.getElementById('pe-mod-badge');
-    const peTabs        = Array.from(document.querySelectorAll('#pe-tabs .pe-tab'));
-    const peSearchInp   = document.getElementById('pe-search');
-    const peListEl      = document.getElementById('pe-list');
-    const peSelLbl      = document.getElementById('pe-sel-label');
-    const peLockH       = document.getElementById('pe-lock-h');
-    const peXInp        = document.getElementById('pe-x');
-    const peYInp        = document.getElementById('pe-y');
-    const peZInp        = document.getElementById('pe-z');
-    const pePickBtn     = document.getElementById('pe-pick-btn');
-    const peRotBtn      = document.getElementById('pe-rot-btn');
-    const peDelBtn      = document.getElementById('pe-del-btn');
-    const peAddBtn      = document.getElementById('pe-add-btn');
-    const peUndoBtn     = document.getElementById('pe-undo-btn');
-    const peResetBtn    = document.getElementById('pe-reset-btn');
-    const peSaveBtn     = document.getElementById('pe-save-btn');
-    const peExportBox   = document.getElementById('pe-export-box');
-    const peExportTxt   = document.getElementById('pe-export-text');
-    const peSaveMsg     = document.getElementById('pe-save-msg');
-    const peDlJsonBtn   = document.getElementById('pe-dl-json');
-
-    function setPePickingMode(on) {
-      pePickingActive = !!on;
-      pePickBtn.classList.toggle('active', pePickingActive);
-      container.classList.toggle('pe-crosshair', pePickingActive);
-      if (pePickingActive && peSelectedId) {
-        const rec = peRegistryById.get(peSelectedId);
-        peBanner.classList.add('picking');
-        peBanner.innerHTML = `🎯 <strong>PICK MODE ACTIVE:</strong> Click any wall, floor or ceiling in 3D to place <strong>${rec ? rec.id : ''}</strong> (${rec ? rec.label : ''}).`;
-      } else {
-        peBanner.classList.remove('picking');
-        peBanner.innerHTML = `Click any light, switch, socket, box, AC/fire unit or furniture in 3D (or list), then click <strong>🎯 Pick Position in 3D</strong> to move it.`;
-      }
-    }
-
-    function renderPeList() {
-      const nMod = countPeEdits();
-      peModBadge.textContent = `${nMod} edited`;
-      const q = (peSearchInp.value || '').trim().toLowerCase();
-      peListEl.innerHTML = '';
-      for (const rec of peRegistry) {
-        if (peEdits.deleted[rec.id]) continue;
-        if (peActiveCat !== 'all' && rec.cat !== peActiveCat) continue;
-        if (q && !(rec.id.toLowerCase().includes(q) || rec.label.toLowerCase().includes(q) || rec.room.toLowerCase().includes(q))) continue;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pe-item' + (rec.id === peSelectedId ? ' selected' : '');
-        const isMod = !!(peEdits.moved[rec.id] || rec.isAdded);
-        btn.innerHTML = `<span><strong>${rec.id}</strong> · ${rec.label}${isMod ? '<span class="mod-dot">●</span>' : ''}</span><span style="color:#94a3b8;font-size:10px;">${rec.room.split(' ')[0]}</span>`;
-        btn.addEventListener('click', () => selectPeItem(rec.id, true));
-        peListEl.appendChild(btn);
-      }
-    }
-
-    function syncPeInspector() {
-      const rec = peSelectedId ? peRegistryById.get(peSelectedId) : null;
-      if (!rec || peEdits.deleted[rec.id]) {
-        peSelLbl.textContent = 'Select an item in 3D or list...';
-        peXInp.value = ''; peYInp.value = ''; peZInp.value = '';
-        peGizmo.visible = false;
-        return;
-      }
-      peSelLbl.textContent = `${rec.id} · ${rec.label}`;
-      peXInp.value = rec.obj.position.x.toFixed(3);
-      peYInp.value = rec.obj.position.y.toFixed(3);
-      peZInp.value = rec.obj.position.z.toFixed(3);
-      peGizmo.visible = pointEditorOpen;
-      updateEditGizmoPulse(0.016);
-    }
-
-    function selectPeItem(id, autoScroll = false) {
-      peSelectedId = id;
-      const rec = peRegistryById.get(id);
-      if (rec && rec.cat === 'mep' && !mepGroup.visible) {
-        mepGroup.visible = true;
-        const mBtn = document.getElementById('ico-mep');
-        if (mBtn) { mBtn.dataset.on = '1'; mBtn.classList.add('is-on'); }
-      }
-      renderPeList();
-      syncPeInspector();
-      if (autoScroll) {
-        const selEl = peListEl.querySelector('.pe-item.selected');
-        if (selEl) selEl.scrollIntoView({ block: 'nearest' });
-      }
-    }
-
-    function recordMoveForRec(rec) {
-      const p = rec.obj.position;
-      const c = new THREE.Vector3(); new THREE.Box3().setFromObject(rec.obj).getCenter(c);
-      rec.room = getRoomNameAt(c.x, c.z);
-      if (rec.isAdded) {
-        const ad = peEdits.added.find((a) => a.id === rec.id);
-        if (ad) { ad.x = +p.x.toFixed(3); ad.y = +p.y.toFixed(3); ad.z = +p.z.toFixed(3); ad.rotY = +rec.obj.rotation.y.toFixed(4); }
-      } else {
-        peEdits.moved[rec.id] = {
-          label: rec.label,
-          type: rec.type,
-          room: rec.room,
-          from: [+rec.orig.x.toFixed(3), +rec.orig.y.toFixed(3), +rec.orig.z.toFixed(3)],
-          x: +p.x.toFixed(3),
-          y: +p.y.toFixed(3),
-          z: +p.z.toFixed(3),
-          rotY: +rec.obj.rotation.y.toFixed(4)
-        };
-      }
-      persistPeEditsLocal();
-      renderPeList();
-      syncPeInspector();
-    }
-
-    // Toggle Point Editor Window
-    function togglePointEditor(forceOpen = null) {
-      pointEditorOpen = forceOpen !== null ? forceOpen : !pointEditorOpen;
-      peWin.classList.toggle('open', pointEditorOpen);
-      btnEditPoints.classList.toggle('active', pointEditorOpen);
-      if (!pointEditorOpen) {
-        setPePickingMode(false);
-        peGizmo.visible = false;
-      } else {
-        renderPeList();
-        syncPeInspector();
-      }
-    }
-    btnEditPoints.addEventListener('click', () => togglePointEditor());
-    peCloseBtn.addEventListener('click', () => togglePointEditor(false));
-
-    peTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        peActiveCat = tab.dataset.cat;
-        peTabs.forEach((t) => t.classList.toggle('active', t === tab));
-        if (peActiveCat === 'mep' && !mepGroup.visible) {
-          mepGroup.visible = true;
-          const mBtn = document.getElementById('ico-mep');
-          if (mBtn) { mBtn.dataset.on = '1'; mBtn.classList.add('is-on'); }
-        }
-        renderPeList();
-      });
-    });
-    peSearchInp.addEventListener('input', renderPeList);
-    pePickBtn.addEventListener('click', () => {
-      if (!peSelectedId && peRegistry.length) selectPeItem(peRegistry[0].id);
-      setPePickingMode(!pePickingActive);
-    });
-
-    // Numeric X/Y/Z fine edits
-    for (const [inp, axis] of [[peXInp, 'x'], [peYInp, 'y'], [peZInp, 'z']]) {
-      inp.addEventListener('change', () => {
-        const rec = peSelectedId ? peRegistryById.get(peSelectedId) : null;
-        const val = parseFloat(inp.value);
-        if (!rec || Number.isNaN(val)) return;
-        pushPeUndo();
-        rec.obj.position[axis] = val;
-        recordMoveForRec(rec);
-      });
-    }
-
-    peRotBtn.addEventListener('click', () => {
-      const rec = peSelectedId ? peRegistryById.get(peSelectedId) : null;
-      if (!rec) return;
-      pushPeUndo();
-      rec.obj.rotation.y = (rec.obj.rotation.y + Math.PI / 4) % (Math.PI * 2);
-      recordMoveForRec(rec);
-    });
-
-    peDelBtn.addEventListener('click', () => {
-      const rec = peSelectedId ? peRegistryById.get(peSelectedId) : null;
-      if (!rec) return;
-      pushPeUndo();
-      rec.obj.visible = false;
-      if (rec.isAdded) {
-        peEdits.added = peEdits.added.filter((a) => a.id !== rec.id);
-      } else {
-        peEdits.deleted[rec.id] = { label: rec.label, type: rec.type, orig: rec.orig };
-      }
-      persistPeEditsLocal();
-      peSelectedId = null;
-      setPePickingMode(false);
-      renderPeList();
-      syncPeInspector();
-    });
-
-    peAddBtn.addEventListener('click', () => {
-      pushPeUndo();
-      const baseRec = peSelectedId ? peRegistryById.get(peSelectedId) : null;
-      let type = 'spot7cm', cat = 'lights', mount = 'ceiling', label = 'Added Ø70mm Spotlight', y = currentHeight, extra = 2;
-      if (baseRec && ['spot7cm', 'cornerCob', 'linearPendant', 'wallSwitch', 'wallSocket', 'floorBox'].includes(baseRec.type)) {
-        type = baseRec.type; cat = baseRec.cat; mount = baseRec.mount; label = 'Added ' + baseRec.label; y = baseRec.obj.position.y;
-      } else if (peActiveCat === 'switches') {
-        type = 'wallSwitch'; cat = 'switches'; mount = 'wall'; label = 'Added Light Switch'; y = 1.20;
-      } else if (peActiveCat === 'sockets') {
-        type = 'wallSocket'; cat = 'sockets'; mount = 'wall'; label = 'Added Wall Power Socket'; y = 0.45;
-      }
-      const newId = 'ADD-' + String(Date.now()).slice(-4);
-      const cx = baseRec ? baseRec.obj.position.x + 0.35 : -2.50;
-      const cz = baseRec ? baseRec.obj.position.z + 0.35 : 3.50;
-      const ad = { id: newId, cat, type, mount, label, x: +cx.toFixed(3), y: +y.toFixed(3), z: +cz.toFixed(3), rotY: baseRec ? baseRec.obj.rotation.y : 0, extra };
-      peEdits.added.push(ad);
-      persistPeEditsLocal();
-      refreshPointEditorRegistry(true);
-      selectPeItem(newId, true);
-      setPePickingMode(true);
-    });
-
-    peUndoBtn.addEventListener('click', () => {
-      if (!peUndoStack.length) return;
-      peEdits = JSON.parse(peUndoStack.pop());
-      persistPeEditsLocal();
-      // Restore originals before re-applying remaining edits
-      for (const rec of peRegistry) {
-        if (!rec.isAdded) {
-          rec.obj.position.set(rec.orig.x, rec.orig.y, rec.orig.z);
-          rec.obj.rotation.y = rec.orig.rotY;
-          rec.obj.visible = true;
-        }
-      }
-      refreshPointEditorRegistry(true);
-    });
-
-    peResetBtn.addEventListener('click', () => {
-      pushPeUndo();
-      peEdits = { moved: {}, deleted: {}, added: [] };
-      persistPeEditsLocal();
-      for (const rec of peRegistry) {
-        if (!rec.isAdded) {
-          rec.obj.position.set(rec.orig.x, rec.orig.y, rec.orig.z);
-          rec.obj.rotation.y = rec.orig.rotY;
-          rec.obj.visible = true;
-        }
-      }
-      refreshPointEditorRegistry(true);
-      peExportBox.classList.remove('open');
-    });
-
-    function buildPeExportPayload() {
-      return {
-        project: 'BVS Global FP-312 3D Point Edits',
-        timestamp: new Date().toISOString(),
-        summary: {
-          movedCount: Object.keys(peEdits.moved).length,
-          addedCount: peEdits.added.length,
-          deletedCount: Object.keys(peEdits.deleted).length
-        },
-        moved: peEdits.moved,
-        added: peEdits.added,
-        deleted: peEdits.deleted
-      };
-    }
-
-    peSaveBtn.addEventListener('click', async () => {
-      persistPeEditsLocal();
-      const jsonStr = JSON.stringify(buildPeExportPayload(), null, 2);
-      peExportTxt.value = jsonStr;
-      peExportBox.classList.add('open');
-      peExportTxt.focus();
-      peExportTxt.select();
-      try {
-        await navigator.clipboard.writeText(jsonStr);
-        peSaveMsg.textContent = '✓ Saved & Copied! Paste in chat to update 3D & DWG:';
-      } catch (_) {
-        peSaveMsg.textContent = '✓ Saved in 3D! Copy text below & paste in chat:';
-      }
-    });
-
-    peDlJsonBtn.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(buildPeExportPayload(), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'bvs_fp312_modified_points.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    });
-
-    // 3D Viewport Click-to-Select & Click-to-Pick-Position Raycasting!
-    const peRay = new THREE.Raycaster();
-    const peNdc = new THREE.Vector2();
-    let peDownPos = { x: 0, y: 0 };
-    renderer.domElement.addEventListener('pointerdown', (e) => {
-      peDownPos = { x: e.clientX, y: e.clientY };
-    });
-    renderer.domElement.addEventListener('pointerup', (e) => {
-      if (!pointEditorOpen) return;
-      if (Math.hypot(e.clientX - peDownPos.x, e.clientY - peDownPos.y) > 7) return;
-      const rect = renderer.domElement.getBoundingClientRect();
-      peNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      peNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      peRay.setFromCamera(peNdc, camera);
-
-      // A) If Pick Position Mode is armed (or Shift+Click with a selected item) -> Place item at clicked 3D surface!
-      if ((pePickingActive || e.shiftKey) && peSelectedId) {
-        const rec = peRegistryById.get(peSelectedId);
-        if (rec && rec.obj) {
-          if (rec.mount === 'wall') {
-            const wallHits = peRay.intersectObjects([wallGroup, glassGroup], true);
-            if (wallHits.length > 0) {
-              const h = wallHits[0];
-              const nrm = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize() : new THREE.Vector3(0, 0, 1);
-              nrm.y = 0;
-              if (nrm.lengthSq() > 0.01) nrm.normalize(); else nrm.set(0, 0, 1);
-              pushPeUndo();
-              const targetY = peLockH.checked ? rec.stdH : THREE.MathUtils.clamp(h.point.y, 0.20, currentHeight - 0.15);
-              rec.obj.position.set(h.point.x + nrm.x * 0.002, targetY, h.point.z + nrm.z * 0.002);
-              rec.obj.rotation.y = Math.atan2(nrm.x, nrm.z);
-              recordMoveForRec(rec);
-              setPePickingMode(false);
-              return;
-            }
-          } else if (rec.mount === 'ceiling' || rec.mount === 'openCeil') {
-            // Works in Walkthrough (ceiling slab hit) AND in Top/3D Cutaway (floor hit directly below desired ceiling point!)
-            const targets = wtActive && ceilingMesh ? [ceilingMesh, ...walkableFloorMeshes] : walkableFloorMeshes;
-            const hits = peRay.intersectObjects(targets, true);
-            if (hits.length > 0) {
-              const pt = hits[0].point;
-              pushPeUndo();
-              let ny = rec.obj.position.y;
-              if (peLockH.checked) {
-                if (rec.type === 'linearPendant') ny = Math.max(2.18, currentHeight - 0.34);
-                else if (rec.type === 'openCob') ny = currentHeight - 0.02;
-                else ny = getLocalCeilingY(pt.x, pt.z, currentHeight);
-              }
-              rec.obj.position.set(pt.x, ny, pt.z);
-              recordMoveForRec(rec);
-              setPePickingMode(false);
-              return;
-            }
-          } else {
-            // Floor boxes & Furniture
-            const fHits = peRay.intersectObjects(walkableFloorMeshes, false);
-            if (fHits.length > 0) {
-              const pt = fHits[0].point;
-              pushPeUndo();
-              if (rec.cat === 'furniture') {
-                const box = new THREE.Box3().setFromObject(rec.obj);
-                const ctr = new THREE.Vector3(); box.getCenter(ctr);
-                rec.obj.position.x += (pt.x - ctr.x);
-                rec.obj.position.z += (pt.z - ctr.z);
-              } else {
-                rec.obj.position.set(pt.x, peLockH.checked ? 0.008 : rec.obj.position.y, pt.z);
-              }
-              recordMoveForRec(rec);
-              setPePickingMode(false);
-              return;
-            }
-          }
-        }
-      }
-
-      // B) Otherwise: Click directly on ANY 3D fixture, switch, socket, box, MEP or furniture to select it!
-      const pickPools = [electricalGroup, lightFixturesGroup, openCeilingGroup, mepGroup, customAddedGroup, furnitureGroup];
-      const hits = peRay.intersectObjects(pickPools, true);
-      for (const h of hits) {
-        let cur = h.object;
-        while (cur && !cur.userData?.editId) cur = cur.parent;
-        if (cur && cur.userData?.editId && peRegistryById.has(cur.userData.editId)) {
-          selectPeItem(cur.userData.editId, true);
-          return;
-        }
-      }
-    });
-
-    // Initialize the editable element registry right after initial 3D scene build!
-    refreshPointEditorRegistry(true);
-
+    try { localStorage.removeItem('bvs_fp312_point_edits_v1'); } catch (_) {}
     animate();
   </script>
 </body>
