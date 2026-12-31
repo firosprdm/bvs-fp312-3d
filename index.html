@@ -5039,13 +5039,44 @@
     // 12. Phone Booth (1 Light Switch + 1 Power/Data Socket beside Phone Booth glass door)
     addDoorSwitchAndSocket(-1.60,  -2.749, 0,           1, true);
 
-    // Main Electrical Distribution Board (DB) + IT Patch Cabinet on Server Room West wall (BOQ 4.a)
-    const dbBox = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.65, 0.48), eSteelMat);
-    dbBox.position.set(-3.98, 1.62, -2.25);
-    electricalGroup.add(dbBox);
-    const dbLed = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.04, 0.08), fLedGreen);
-    dbLed.position.set(-3.90, 1.80, -2.25);
-    electricalGroup.add(dbLed);
+    // Main Electrical Distribution Board (MAIN DB-FP312, DEWA 3-Phase Flush Steel Panel)
+    // Mounted on LEFT side of Main Entrance Door on the North Reception Wall (x = -4.85, z = 2.160, facing +Z South into Reception, clear of door swing & Reception Desk!)
+    {
+      const dbGroup = new THREE.Group();
+      dbGroup.position.set(-4.85, 1.56, 2.160);
+      const dbCabinet = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.10), eSteelMat);
+      dbCabinet.position.z = 0.05;
+      dbCabinet.castShadow = true;
+      dbCabinet.receiveShadow = true;
+      dbGroup.add(dbCabinet);
+      const dbDoor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.64, 0.014), ePlateMat);
+      dbDoor.position.set(0, 0, 0.104);
+      dbGroup.add(dbDoor);
+      // Lockable chrome T-latch handle on right side of DB door
+      const dbLatch = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.075, 0.018), fSteel);
+      dbLatch.position.set(0.18, -0.02, 0.114);
+      dbGroup.add(dbLatch);
+      // DEWA 400V Hazard Warning Plaque + Main DB Nameplate
+      const dbWarnMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.1 });
+      const dbWarn = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.075, 0.006), dbWarnMat);
+      dbWarn.position.set(0, 0.14, 0.112);
+      dbGroup.add(dbWarn);
+      const dbTag = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.036, 0.006), fBlackMetal);
+      dbTag.position.set(0, 0.23, 0.112);
+      dbGroup.add(dbTag);
+      // R-Y-B 3-Phase Indicator Pilot LEDs
+      const ledCols = [0xff3b30, 0xfacc15, 0x2563eb];
+      for (let li = 0; li < 3; li++) {
+        const pLed = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.009, 0.009, 0.008, 12),
+          new THREE.MeshBasicMaterial({ color: ledCols[li] })
+        );
+        pLed.rotation.x = Math.PI / 2;
+        pLed.position.set(-0.05 + li * 0.05, 0.04, 0.113);
+        dbGroup.add(pLed);
+      }
+      electricalGroup.add(dbGroup);
+    }
 
     // =========================================================================
     // HEIGHT-SYNCED MEP SYSTEM: FIREFIGHTING, FIRE ALARM & HVAC VENTS
@@ -5353,71 +5384,74 @@
       }
 
       // --- PLACE EXACT 1:1 CAD HVAC DIFFUSERS FROM "FP-312 AC Separate.dwg" ---
-      // 13 Supply Air Diffusers (CAD block SD1-300X300 — exact 1:1 coordinates & radial tower rotations!)
+      // All 15 Supply Air Diffusers (CAD block SD1-300X300 — exact 1:1 coordinates & radial tower rotations!)
       const cadSupplyDiffusers = [
-        [-4.048,   5.510, 1.192], // Reception / Client Lounge
-        [-2.281,   1.022, 4.334], // Pantry
-        [-2.589, -10.186, 3.028], // Open Workspace NW
-        [ 1.652, -10.302, 1.458], // Open Workspace North
-        [-0.396,  -8.113, 1.458], // Open Workspace NW-Center
-        [ 2.183,  -0.443, 2.766], // Open Workspace South
-        [ 0.176,   5.150, 1.192], // Main Corridor (relocated clear of glass entry partition per BOQ 11.a)
-        [ 2.629,   8.149, 2.763], // Meeting Room
-        [ 4.404,   3.680, 2.763], // Director Room
-        [ 3.210,  -7.720, 1.458], // Open Workspace NE
-        [-0.965,  -3.319, 4.599], // Open Workspace Central Aisle
-        [ 6.223,  -2.516, 4.599], // Manager Room 2
-        [ 2.899,  -5.312, 4.599]  // Open Workspace East
+        [-4.047,   5.510, 1.192], // Reception / Client Lounge West
+        [-1.035,   5.435, 1.192], // Client Lounge East / Corridor South
+        [-2.280,   1.022, 4.334], // Pantry
+        [-2.588, -10.186, 3.028], // Open Workspace NW
+        [ 1.653, -10.302, 1.458], // Open Workspace North
+        [-0.395,  -8.114, 1.458], // Open Workspace NW-Center
+        [ 3.211,  -7.720, 1.458], // Open Workspace NE
+        [-0.512,  -5.412, 4.599], // Open Workspace Central-North Aisle
+        [ 2.900,  -5.312, 4.599], // Open Workspace East
+        [ 2.184,  -0.444, 2.766], // Open Workspace South
+        [ 5.615,  -5.312, 4.599], // Manager Room 1
+        [ 6.224,  -2.516, 4.599], // Manager Room 2
+        [ 5.680,   0.236, 2.766], // Sports Room
+        [ 4.405,   3.680, 2.763], // Director Room
+        [ 2.630,   8.149, 2.763]  // Meeting Room
       ];
       for (const [x, z, rot] of cadSupplyDiffusers) addSupplyDiffuserCAD(x, z, rot, 0.54);
 
-      // 13 Return Air Diffusers (CAD block 6-8-XREF$0$RD — exact 1:1 coordinates & rotations!)
+      // 14 Return Air Diffusers (CAD block 6-8-XREF$0$RD — exact 1:1 coordinates & rotations!)
       const cadReturnDiffusers = [
-        [-0.705,   6.816, 1.200], // Client Lounge SE / Meeting Entry
-        [-3.172,   3.245, 2.770], // Reception Desk
-        [ 3.528,   5.897, 1.200], // Director Room South
-        [ 0.450,   2.353, 1.200], // Main Corridor North (relocated clear of Director West wall per BOQ 11.a)
+        [-0.704,   6.816, 1.200], // Client Lounge SE / Meeting Entry
+        [-3.171,   3.245, 2.771], // Reception Desk
+        [ 3.529,   5.897, 1.200], // Director Room South
+        [ 0.450,   2.352, 1.200], // Main Corridor North (relocated clear of Director West wall per BOQ 11.a)
         [ 5.523,   0.890, 1.200], // Sports Room
-        [-1.820,  -1.950, 1.200], // Phone Booth (centered clear of Pantry wall per BOQ 11.a)
-        [ 2.644,  -2.923, 1.465], // Open Workspace Mid-East
-        [ 6.495,  -4.919, 1.465], // Manager Room 1
-        [-0.134, -10.494, 1.465], // Open Workspace North
-        [ 3.449, -10.085, 1.465], // Open Workspace NE Corner
-        [-2.782,  -8.400, 1.465], // Open Workspace West-North
-        [ 1.387,  -7.908, 1.465], // Open Workspace Center-North
-        [-3.056,  -5.989, 1.465]  // Open Workspace West-South
+        [-1.820,  -1.900, 1.200], // Phone Booth (centered clear of Pantry wall per BOQ 11.a)
+        [ 2.645,  -2.924, 1.465], // Open Workspace Mid-East
+        [ 6.496,  -4.919, 1.465], // Manager Room 1
+        [-0.133, -10.494, 1.465], // Open Workspace North
+        [ 3.450, -10.086, 1.465], // Open Workspace NE Corner
+        [-2.781,  -8.400, 1.465], // Open Workspace West-North
+        [ 1.388,  -7.908, 1.465], // Open Workspace Center-North
+        [-3.055,  -5.989, 1.465], // Open Workspace West-South
+        [-0.768,  -3.024, 1.465]  // Open Workspace Central-South
       ];
       for (const [x, z, rot] of cadReturnDiffusers) addReturnDiffuserCAD(x, z, rot, 0.56);
 
       // 2 Exact CAD Rectangular Exhaust/Return Grilles (CAD block RA) + Wet-Area Exhaust Vents
-      addRectGrilleCAD(-6.222,  2.590, 0);          // Reception Main Entrance CAD RA Grille
-      addRectGrilleCAD(-3.939, -1.622, 0);          // Server Room Dedicated Exhaust/Cooling CAD RA Grille
-      addRoundExhaustVent(-7.10, 1.00, 0.13);       // Toilet Exhaust
-      addRoundExhaustVent(-5.25, 1.00, 0.12);       // Sink Vestibule Exhaust
+      addRectGrilleCAD(-6.221,  2.589, 0);               // Reception Main Entrance CAD RA Grille
+      addRectGrilleCAD(-3.880, -1.622, Math.PI / 2);     // Server Room Dedicated Exhaust/Cooling CAD RA Grille (parallel & clear of West wall)
+      addRoundExhaustVent(-7.10, 0.96, 0.13);            // Toilet Exhaust
+      addRoundExhaustVent(-5.25, 0.98, 0.12);            // Sink Vestibule Exhaust
 
       // 7 × 600×600mm Gypsum Ceiling Access Panels (BOQ 5.b — directly under the 3 CAD FCUs & chilled-water valve manifolds!)
       const accessPanels = [
-        [-4.413,  4.550], // CAD FCU-T2 (Reception / Entrance zone)
-        [-3.116, -9.961], // CAD FCU3 #1 (Open Workspace North zone)
-        [-2.643, -0.450], // CAD FCU3 #2 (Pantry / Central zone service access)
-        [-3.750, -7.920], // CAD Chilled Water Valve T2 North
-        [-3.750, -4.450], // CAD Chilled Water Valve T1 Mid
-        [-4.200,  2.820], // CAD Chilled Water Valve V1 Reception
-        [-0.150,  3.750]  // Main Corridor MEP Service Access
+        [-4.412,  4.550], // CAD FCU-T1 (Reception / Entrance zone)
+        [-3.115, -9.961], // CAD FCU-T3 #1 (Open Workspace North zone)
+        [-2.642, -0.450], // CAD FCU-T3 #2 (Pantry / Central zone service access)
+        [-3.745, -7.925], // CAD Chilled Water Valve T2 North
+        [-3.745, -4.450], // CAD Chilled Water Valve T1 Mid
+        [-4.201,  2.818], // CAD Chilled Water Valve V1 Reception
+        [-0.150,  3.400]  // Main Corridor MEP Service Access
       ];
       for (const [ax, az] of accessPanels) addCeilingAccessPanel(ax, az, 0);
 
-      // BOQ 3.f — Recessed Ceiling Speakers (Distributed background audio across primary zones!)
+      // BOQ 3.f — Recessed Ceiling Speakers (8 NOS — zero-clash distributed background audio across primary zones!)
       const speakerCoords = [
-        [-4.45,  4.05], [-2.55,  6.20], // Reception & Client Lounge
-        [ 1.65,  9.30], [ 3.45,  4.30], // Meeting Room & Director Room
-        [ 0.45, -8.35], [ 0.45, -4.85], [ 0.45, -1.35], // Open Workspace
+        [-4.65,  3.85], [-2.45,  6.05], // Reception & Client Lounge
+        [ 1.65,  9.35], [ 3.85,  4.30], // Meeting Room & Director Room
+        [ 0.45, -8.35], [ 0.45, -4.25], [ 0.45, -0.15], // Open Workspace
         [-2.75,  0.43]                  // Pantry
       ];
       for (const [sx, sz] of speakerCoords) addCeilingSpeaker(sx, sz);
 
       // Wall-Mounted Digital AC Thermostats (ONLY the 3 exact CAD AC-FCU-TS units from "FP-312 AC Separate.dwg" — all extra unwanted thermostats removed!)
-      addHvacThermostat(-6.488, 1.44,  3.980, Math.PI / 2); // CAD TR #1: Reception West wall (left side of Main Entrance above light switch!)
+      addHvacThermostat(-6.488, 1.44,  3.980, Math.PI / 2); // CAD TR #1: Reception West wall (side of Main Entrance above light switch!)
       addHvacThermostat(-4.038, 1.44, -9.496, Math.PI / 2); // CAD TR #2: Open Workspace North West wall!
       addHvacThermostat(-4.038, 1.44, -2.980, Math.PI / 2); // CAD TR #3: Open Workspace South West wall!
 
@@ -5437,27 +5471,26 @@
       for (const [sx, sz] of sprinklerCoords) addFireSprinkler(sx, sz, false);
       addFireSprinkler(-3.00, -1.80, true); // Server Room Dedicated FM-200 Clean-Agent Nozzle
 
-      // --- PLACE OPTICAL FIRE ALARM SMOKE DETECTORS IN EVERY ROOM ---
+      // --- PLACE 16 DE-CLASHED OPTICAL FIRE ALARM SMOKE DETECTORS IN EVERY ROOM ---
       const smokeCoords = [
-        [ 0.45, -9.20], [ 0.45, -5.10], [ 0.45, -1.10], [-2.55, -7.20],
-        [-3.65,  3.45], [-3.95,  5.85],
-        [ 1.95,  8.80], [ 3.45,  4.30], [ 6.05, -5.25], [ 5.78, -1.45], [ 5.45,  1.15],
-        [-2.75,  1.10], [-3.50, -2.25], [-1.82, -1.80], [-0.15,  4.75], [-5.80,  1.00]
+        [ 0.45, -9.20], [ 0.45, -5.10], [ 0.45, -1.10], [-2.45, -7.20],
+        [-3.55,  2.75], [-3.25,  5.85],
+        [ 1.85,  8.55], [ 3.10,  4.30], [ 6.10, -4.72], [ 5.45, -1.85], [ 4.95,  0.95],
+        [-2.85,  0.95], [-3.45, -1.65], [-1.66, -1.56], [-0.15,  4.75], [-4.85,  0.98]
       ];
       for (const [dx, dz] of smokeCoords) addSmokeDetector(dx, dz);
 
-      // --- FIRE ALARM CALL POINT (MCP), STROBE SOUNDER & FACP — ONLY NEAR MAIN ENTRANCE DOOR (Left Side)! ---
-      // (All interior office MCPs & Sounders removed; FACP relocated cleanly to left side of Main Entrance door!)
-      addFireAlarmWallStation(-6.488, 4.24, Math.PI / 2); // Main Entrance Left Side: Manual Call Point (1.40m) + Strobe/Sounder (2.24m)
+      // --- FIRE ALARM CALL POINT (MCP), STROBE SOUNDER & FACP — ONLY NEAR MAIN ENTRANCE DOOR! ---
+      addFireAlarmWallStation(-6.488, 4.24, Math.PI / 2); // Main Entrance: Manual Call Point (1.40m) + Strobe/Sounder (2.24m)
 
       // Illuminated Green LED EXIT Signs above main exits
       addExitSign(-6.45, 2.34, 3.26, Math.PI / 2);  // Above Main Entrance Door (facing into Reception)
       addExitSign( 0.37, 2.34, 4.49, Math.PI);      // Above Open Workspace Double-Swing Glass Door
 
-      // Wall-Mounted Red Fire Extinguishers (ABC Dry Powder & Server Room CO2)
-      addFireExtinguisher(-5.95,  2.176, 0);          // Reception North wall beside Main Entrance
+      // Wall-Mounted Red Fire Extinguishers (ABC Dry Powder & Server Room CO2 — 100% clear of all door swings & openings!)
+      addFireExtinguisher(-6.488, 5.16,  Math.PI / 2); // Reception West wall beside FACP (clear of Main Door swing & Main DB!)
       addFireExtinguisher(-1.312, 1.85,  Math.PI / 2); // Main Corridor near Pantry & Workspace
-      addFireExtinguisher(-3.72, -2.865, Math.PI);    // Outside Server Room (CO2 Extinguisher)
+      addFireExtinguisher(-2.750, -2.865, Math.PI);    // Flush on solid wall outside Server Room door (CO2 Extinguisher)
 
       // Red Fire Alarm Control Panel (FACP) mounted flush on LEFT side of Main Entrance Door (x = -6.488, z = 4.64, facing +X into Reception!)
       {
@@ -5714,39 +5747,72 @@
         lightEmittersGroup.add(pt2);
       }
 
-      // 1. Meeting Room: 4 x 7cm spotlights in 2x2 grid over the 2.80m conference table
-      addRoom4Spots(1.95, 8.80, 0.85, 1.15, 2.8, 5.8);
-      // 2. Manager Room 1: 4 x 7cm spotlights in 2x2 grid over the 6-seater table
-      addRoom4Spots(6.05, -4.72, 0.95, 0.65, 3.6, 5.8);
-      // 3. Manager Room 2: 4 x 7cm spotlights in 2x2 grid
-      addRoom4Spots(5.78, -1.98, 0.85, 0.62, 3.4, 5.5);
-      // 4. Sports Room / Playing Area: 4 x 7cm spotlights in 2x2 grid
-      addRoom4Spots(5.45, 0.66, 0.72, 0.62, 3.2, 5.5);
-      // 5. Pantry: 4 x 7cm spotlights in 2x2 grid
-      addRoom4Spots(-2.75, 0.43, 0.75, 0.82, 3.5, 5.6);
-      // 6. Reception & Client Lounge: 4 x 7cm spotlights over lounge & pods + 4 perimeter entrance/world-map accent downlights (plus Reception chandelier!)
-      addRoom4Spots(-3.95, 5.55, 1.05, 1.10, 2.8, 6.0);
-      add7cmSpotFixture(-5.70, 3.26); // Main Entrance welcome downlight
-      add7cmSpotFixture(-4.60, 2.75); // Reception entry path downlight
-      add7cmSpotFixture(-4.75, 6.95); // World Map wall-wash downlight left
-      add7cmSpotFixture(-2.55, 8.10); // World Map wall-wash downlight right
-      // 7. Toilet & Sink Vestibule: 4 x 7cm spotlights (2 in Toilet stall + 2 in Sink Vestibule)
-      add7cmSpotFixture(-7.10, 0.55); add7cmSpotFixture(-7.10, 1.45);
-      add7cmSpotFixture(-5.25, 0.55); add7cmSpotFixture(-5.25, 1.45);
+      // 1. Meeting Room: 6 x 7cm spotlights in a room-aligned -30.6° rotated 3x2 grid evenly over the 2.55m conference table!
+      for (const [mx, mz] of [
+        [1.048, 7.641], [1.926, 8.160], [2.804, 8.679],
+        [0.316, 8.881], [1.194, 9.400], [2.072, 9.919]
+      ]) add7cmSpotFixture(mx, mz);
+      {
+        const ptM1 = new THREE.PointLight(0xffd79a, 1.6, 5.8, 2.0);
+        ptM1.position.set(1.12, ceilingH - 0.16, 8.52);
+        lightEmittersGroup.add(ptM1);
+        const ptM2 = new THREE.PointLight(0xffd79a, 1.6, 5.8, 2.0);
+        ptM2.position.set(2.00, ceilingH - 0.16, 9.04);
+        lightEmittersGroup.add(ptM2);
+      }
+      // 2. Manager Room 1: 4 x 7cm spotlights in symmetrical 2x2 grid over the 6-seater table (0 MEP clashes!)
+      addRoom4Spots(6.05, -4.62, 0.88, 0.68, 3.6, 5.8);
+      // 3. Manager Room 2: 4 x 7cm spotlights in symmetrical 2x2 grid (0 MEP clashes!)
+      addRoom4Spots(5.80, -1.92, 0.92, 0.56, 3.4, 5.5);
+      // 4. Sports Room / Playing Area: 4 x 7cm spotlights balanced around structural column & AC diffusers
+      for (const [sx, sz] of [[4.78, 0.14], [6.12, 0.82], [4.78, 1.38], [6.02, 1.42]]) add7cmSpotFixture(sx, sz);
+      {
+        const ptSp = new THREE.PointLight(0xffd79a, 3.0, 5.5, 2.0);
+        ptSp.position.set(5.45, ceilingH - 0.16, 0.85);
+        lightEmittersGroup.add(ptSp);
+      }
+      // 5. Pantry: 4 x 7cm spotlights symmetrically illuminating both opposite wall-fixed tables (clear of SD-02!)
+      for (const [px, pz] of [[-3.45, -0.38], [-1.98, -0.38], [-3.45, 1.36], [-1.95, 1.44]]) add7cmSpotFixture(px, pz);
+      {
+        const ptPan = new THREE.PointLight(0xffd79a, 3.4, 5.6, 2.0);
+        ptPan.position.set(-2.75, ceilingH - 0.16, 0.45);
+        lightEmittersGroup.add(ptPan);
+      }
+      // 6. Reception & Client Lounge: 8 wisely distributed 7cm downlights (2 Entrance Foyer + 3 Lounge/Pods + 3 Angled CNC World Map Wall-Washers) + Designer Chandelier
+      for (const [rx, rz] of [
+        [-5.65, 3.30], [-4.35, 3.55],                  // Entrance Foyer welcome pair
+        [-5.15, 5.15], [-3.15, 4.95], [-1.95, 6.20],   // Curved Bouclé Lounge & Customer Pods
+        [-4.370, 6.682], [-3.252, 7.308], [-2.133, 7.934] // 3 Angled 3D CNC Wooden World Map Wall-Washers
+      ]) add7cmSpotFixture(rx, rz);
+      {
+        const ptRec1 = new THREE.PointLight(0xffd79a, 1.8, 6.0, 2.0);
+        ptRec1.position.set(-4.35, ceilingH - 0.16, 5.15);
+        lightEmittersGroup.add(ptRec1);
+        const ptRec2 = new THREE.PointLight(0xffd79a, 1.8, 6.0, 2.0);
+        ptRec2.position.set(-2.90, ceilingH - 0.16, 6.65);
+        lightEmittersGroup.add(ptRec2);
+      }
+      // 7. Director Room West Entry / Accent Wall-Wash Pair (2 spots complementing the 2 Linear Pendants!)
+      add7cmSpotFixture(1.82, 2.75); add7cmSpotFixture(1.82, 5.38);
+      // 8. Main Corridor Uniform Centerline Downlights (3 spots @ 1.60m even spacing!)
+      add7cmSpotFixture(-0.08, 2.55); add7cmSpotFixture(-0.08, 4.15); add7cmSpotFixture(-0.08, 5.75);
+      // 9. Toilet (2 spots) & Pantry Washing Area Dual-Slab Walkway (2 spots)
+      add7cmSpotFixture(-7.12, 0.50); add7cmSpotFixture(-7.12, 1.42);
+      add7cmSpotFixture(-5.22, 0.52); add7cmSpotFixture(-5.22, 1.42);
       const ptToilet = new THREE.PointLight(0xffd79a, 2.4, 5.2, 1.9);
-      ptToilet.position.set(-6.10, ceilingH - 0.16, 1.00);
+      ptToilet.position.set(-6.10, ceilingH - 0.16, 0.98);
       lightEmittersGroup.add(ptToilet);
-      // 8. Server Room (4 spots), Phone Booth (1 spot), Main Corridor & Open Workspace Walkway Downlights (Exact 52 NOS BOQ 3.a!)
-      add7cmSpotFixture(-3.60, -2.35); add7cmSpotFixture(-2.85, -2.35);
-      add7cmSpotFixture(-3.60, -1.70); add7cmSpotFixture(-2.85, -1.70);
-      add7cmSpotFixture(-1.82, -2.04);
-      add7cmSpotFixture(-0.15,  2.85); add7cmSpotFixture(-0.15,  4.25); add7cmSpotFixture(-0.15, 5.55);
-      add7cmSpotFixture( 0.37,  3.85); // Inside Open Workspace double-swing glass entrance
-      add7cmSpotFixture(-0.78, -9.20); add7cmSpotFixture(-0.78, -6.70); add7cmSpotFixture(-0.78, -4.20); add7cmSpotFixture(-0.78, -1.70); add7cmSpotFixture(-0.78, 0.85); // Open Workspace central aisle
-      add7cmSpotFixture(-3.55, -8.20); add7cmSpotFixture(-3.55, -5.20); // Open Workspace West limewash quote wall-wash downlights
-      add7cmSpotFixture( 3.75, -7.20); add7cmSpotFixture( 3.75, -5.00); add7cmSpotFixture( 3.75, -2.40); add7cmSpotFixture( 3.75, 0.55); // East Executive glass promenade downlights
+      // 10. Server Room (2 balanced spots), Phone Booth (1 spot), & Open Workspace Architectural Circulation/Accent (10 spots) -> Exact 52 NOS BOQ 3.a!
+      add7cmSpotFixture(-3.58, -2.15); add7cmSpotFixture(-2.78, -2.38);
+      add7cmSpotFixture(-1.82, -2.36);
+      // Open Workspace: 4 uniform Central Spine walkway spots + 3 symmetrical West CNC Quote wall-washers + 3 East Cabin-Door promenade spots
+      for (const [wx, wz] of [
+        [-0.82, -10.75], [-0.82, -7.85], [-0.82, -4.65], [-0.82, -1.55],
+        [-3.45,  -9.05], [-3.45, -7.18], [-3.45, -5.30],
+        [ 3.68,  -3.85], [ 3.68, -1.18], [ 3.68,  0.66]
+      ]) add7cmSpotFixture(wx, wz);
       const ptCorr = new THREE.PointLight(0xffd79a, 2.4, 5.8, 1.9);
-      ptCorr.position.set(-0.15, ceilingH - 0.16, 3.80);
+      ptCorr.position.set(-0.08, ceilingH - 0.16, 4.15);
       lightEmittersGroup.add(ptCorr);
 
       // Subtle warm 3000K architectural interior bounce (kept low so cast light shadows stay gently visible!)
@@ -6324,6 +6390,7 @@
       wtT = Math.min(0.998, Math.max(0, targetT));
       wtManualPos = false;
       wtWalkTarget = null;
+      wtTargetRing.visible = false;
       wtWheelVel = 0;
       wtYawOffset = 0;
       wtPitchOffset = 0;
@@ -6339,6 +6406,7 @@
       if (wtPaused) {
         wtManualPos = false;
         wtWalkTarget = null;
+        wtTargetRing.visible = false;
         wtYawOffset = 0;
         wtPitchOffset = 0;
       }
