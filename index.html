@@ -1114,7 +1114,38 @@
       slabGeo.rotateX(-Math.PI / 2);
 
       // Matching architectural gypsum ceiling slab at ceilingH (BackSide -> downward-facing normal only!)
-      const ceilGeo = new THREE.ShapeGeometry(floorShape);
+      // Cut exact Open Workstation Area hole so the exposed 3.20m gray open ceiling opens cleanly ONLY above workstations!
+      const ceilShape = new THREE.Shape();
+      ceilShape.moveTo(DATA.floor_polygon[0][0], -DATA.floor_polygon[0][1]);
+      for (let i = 1; i < DATA.floor_polygon.length; i++) {
+        ceilShape.lineTo(DATA.floor_polygon[i][0], -DATA.floor_polygon[i][1]);
+      }
+      ceilShape.closePath();
+
+      const openCeilPolyXZ = [
+        [-4.073, -11.503],
+        [ 4.433, -11.503],
+        [ 4.433, -10.750],
+        [ 4.418,  -9.997],
+        [ 4.391,  -9.243],
+        [ 4.351,  -8.490],
+        [ 4.297,  -7.736],
+        [ 4.227,  -6.986],
+        [ 4.147,  -6.235],
+        [ 4.147,   1.943],
+        [-1.320,   1.943],
+        [-1.320,  -2.857],
+        [-4.073,  -2.857]
+      ];
+      const wsHole = new THREE.Path();
+      wsHole.moveTo(openCeilPolyXZ[0][0], -openCeilPolyXZ[0][1]);
+      for (let i = 1; i < openCeilPolyXZ.length; i++) {
+        wsHole.lineTo(openCeilPolyXZ[i][0], -openCeilPolyXZ[i][1]);
+      }
+      wsHole.closePath();
+      ceilShape.holes.push(wsHole);
+
+      const ceilGeo = new THREE.ShapeGeometry(ceilShape);
       ceilGeo.rotateX(-Math.PI / 2);
       ceilingMesh = new THREE.Mesh(ceilGeo, ceilingMat);
       ceilingMesh.position.y = 2.7;
@@ -1448,7 +1479,31 @@
     const mepGroup = new THREE.Group();                // Firefighting, Fire Alarm & HVAC Ceiling/Wall MEP systems
     const mepWallGroup = new THREE.Group();            // Always visible when Fire/AC is ON (extinguishers, alarms, EXIT signs, thermostats)
     const mepCeilingGroup = new THREE.Group();         // Ceiling HVAC vents, sprinklers & smoke detectors (auto-shown whenever ceiling is visible in Walkthrough / interior views!)
+    const openCeilingGroup = new THREE.Group();        // Workstation exposed 3.20m gray open ceiling + 1:1 CAD FCUs, ducts, CHW/condensate piping, firefighting, fire alarm & lighting drops (Walkthrough ONLY!)
+    openCeilingGroup.visible = false;
     mepGroup.add(mepWallGroup, mepCeilingGroup);
+    const OPEN_ROOF_H = 3.20;
+    const OPEN_CEIL_POLY_XZ = [
+      [-4.073, -11.503],
+      [ 4.433, -11.503],
+      [ 4.433, -10.750],
+      [ 4.418,  -9.997],
+      [ 4.391,  -9.243],
+      [ 4.351,  -8.490],
+      [ 4.297,  -7.736],
+      [ 4.227,  -6.986],
+      [ 4.147,  -6.235],
+      [ 4.147,   1.943],
+      [-1.320,   1.943],
+      [-1.320,  -2.857],
+      [-4.073,  -2.857]
+    ];
+    function isInOpenCeilingZone(x, z) {
+      if (z < -11.55 || z > 1.943) return false;
+      if (x < -4.15 || x > 4.46) return false;
+      if (z > -2.857 && x < -1.320) return false;
+      return true;
+    }
     const lights3000kGroup = new THREE.Group();
     const lightFixturesGroup = new THREE.Group();      // All physical light fixtures: linear pendants + ceiling spots + reception chandelier
     const receptionChandelierGroup = new THREE.Group();
@@ -1462,7 +1517,7 @@
     scene.add(
       wallGroup, glassGroup, curtainGroup, doorGroup, detailGroup,
       furnitureGroup, dimensionGroup, wallDesignGroup, receptionWallGroup,
-      electricalGroup, mepGroup, lights3000kGroup, lightFixturesGroup, recChandelierLightGroup
+      electricalGroup, mepGroup, openCeilingGroup, lights3000kGroup, lightFixturesGroup, recChandelierLightGroup
     );
 
     let doorPivots = [];
@@ -5402,7 +5457,9 @@
         [ 4.405,   3.680, 2.763], // Director Room
         [ 2.630,   8.149, 2.763]  // Meeting Room
       ];
-      for (const [x, z, rot] of cadSupplyDiffusers) addSupplyDiffuserCAD(x, z, rot, 0.54);
+      for (const [x, z, rot] of cadSupplyDiffusers) {
+        if (!isInOpenCeilingZone(x, z)) addSupplyDiffuserCAD(x, z, rot, 0.54);
+      }
 
       // 14 Return Air Diffusers (CAD block 6-8-XREF$0$RD — exact 1:1 coordinates & rotations!)
       const cadReturnDiffusers = [
@@ -5421,7 +5478,9 @@
         [-3.055,  -5.989, 1.465], // Open Workspace West-South
         [-0.768,  -3.024, 1.465]  // Open Workspace Central-South
       ];
-      for (const [x, z, rot] of cadReturnDiffusers) addReturnDiffuserCAD(x, z, rot, 0.56);
+      for (const [x, z, rot] of cadReturnDiffusers) {
+        if (!isInOpenCeilingZone(x, z)) addReturnDiffuserCAD(x, z, rot, 0.56);
+      }
 
       // 2 Exact CAD Rectangular Exhaust/Return Grilles (CAD block RA) + Wet-Area Exhaust Vents
       addRectGrilleCAD(-6.221,  2.589, 0);               // Reception Main Entrance CAD RA Grille
@@ -5429,26 +5488,30 @@
       addRoundExhaustVent(-7.10, 0.96, 0.13);            // Toilet Exhaust
       addRoundExhaustVent(-5.25, 0.98, 0.12);            // Sink Vestibule Exhaust
 
-      // 7 × 600×600mm Gypsum Ceiling Access Panels (BOQ 5.b — directly under the 3 CAD FCUs & chilled-water valve manifolds!)
+      // 7 × 600×600mm Gypsum Ceiling Access Panels (BOQ 5.b — directly under enclosed-ceiling FCUs & chilled-water valves!)
       const accessPanels = [
         [-4.412,  4.550], // CAD FCU-T1 (Reception / Entrance zone)
-        [-3.115, -9.961], // CAD FCU-T3 #1 (Open Workspace North zone)
+        [-3.115, -9.961], // CAD FCU-T3 #1 (Open Workspace — exposed directly in 3.20m open ceiling!)
         [-2.642, -0.450], // CAD FCU-T3 #2 (Pantry / Central zone service access)
-        [-3.745, -7.925], // CAD Chilled Water Valve T2 North
-        [-3.745, -4.450], // CAD Chilled Water Valve T1 Mid
+        [-3.745, -7.925], // CAD Chilled Water Valve T2 North (exposed directly in open ceiling!)
+        [-3.745, -4.450], // CAD Chilled Water Valve T1 Mid (exposed directly in open ceiling!)
         [-4.201,  2.818], // CAD Chilled Water Valve V1 Reception
         [-0.150,  3.400]  // Main Corridor MEP Service Access
       ];
-      for (const [ax, az] of accessPanels) addCeilingAccessPanel(ax, az, 0);
+      for (const [ax, az] of accessPanels) {
+        if (!isInOpenCeilingZone(ax, az)) addCeilingAccessPanel(ax, az, 0);
+      }
 
       // BOQ 3.f — Recessed Ceiling Speakers (8 NOS — zero-clash distributed background audio across primary zones!)
       const speakerCoords = [
         [-4.65,  3.85], [-2.45,  6.05], // Reception & Client Lounge
         [ 1.65,  9.35], [ 3.85,  4.30], // Meeting Room & Director Room
-        [ 0.45, -8.35], [ 0.45, -4.25], [ 0.45, -0.15], // Open Workspace
+        [ 0.45, -8.35], [ 0.45, -4.25], [ 0.45, -0.15], // Open Workspace (suspended in open ceiling!)
         [-2.75,  0.43]                  // Pantry
       ];
-      for (const [sx, sz] of speakerCoords) addCeilingSpeaker(sx, sz);
+      for (const [sx, sz] of speakerCoords) {
+        if (!isInOpenCeilingZone(sx, sz)) addCeilingSpeaker(sx, sz);
+      }
 
       // Wall-Mounted Digital AC Thermostats (ONLY the 3 exact CAD AC-FCU-TS units from "FP-312 AC Separate.dwg" — all extra unwanted thermostats removed!)
       addHvacThermostat(-6.488, 1.44,  3.980, Math.PI / 2); // CAD TR #1: Reception West wall (side of Main Entrance above light switch!)
@@ -5468,7 +5531,9 @@
         [ 2.193,   6.028], [-1.479,   7.155],
         [ 1.304,   8.268]
       ];
-      for (const [sx, sz] of sprinklerCoords) addFireSprinkler(sx, sz, false);
+      for (const [sx, sz] of sprinklerCoords) {
+        if (!isInOpenCeilingZone(sx, sz)) addFireSprinkler(sx, sz, false);
+      }
       addFireSprinkler(-3.00, -1.80, true); // Server Room Dedicated FM-200 Clean-Agent Nozzle
 
       // --- PLACE 16 DE-CLASHED OPTICAL FIRE ALARM SMOKE DETECTORS IN EVERY ROOM ---
@@ -5478,7 +5543,9 @@
         [ 1.85,  8.55], [ 3.10,  4.30], [ 6.10, -4.72], [ 5.45, -1.85], [ 4.95,  0.95],
         [-2.85,  0.95], [-3.45, -1.65], [-1.66, -1.56], [-0.15,  4.75], [-4.85,  0.98]
       ];
-      for (const [dx, dz] of smokeCoords) addSmokeDetector(dx, dz);
+      for (const [dx, dz] of smokeCoords) {
+        if (!isInOpenCeilingZone(dx, dz)) addSmokeDetector(dx, dz);
+      }
 
       // --- FIRE ALARM CALL POINT (MCP), STROBE SOUNDER & FACP — ONLY NEAR MAIN ENTRANCE DOOR! ---
       addFireAlarmWallStation(-6.488, 4.24, Math.PI / 2); // Main Entrance: Manual Call Point (1.40m) + Strobe/Sounder (2.24m)
@@ -5521,6 +5588,452 @@
           }
         }
         mepWallGroup.add(facpGroup);
+      }
+    }
+
+    // =========================================================================
+    // WORKSTATION EXPOSED OPEN CEILING (ROOF H = 3.20m, GRAY PAINT, WALKTHROUGH ONLY)
+    // Displays 1:1 CAD AC FCUs, Galvanized Double-Line Ducts, Fresh Air, Flex Drops,
+    // Diffusers, Insulated CHW & Condensate Piping, DCD Red Firefighting Sprinkler
+    // Network, Fire Alarm Conduits/Detectors, Cable Tray & Lighting Drop Rods!
+    // =========================================================================
+    function createGrayConcreteTexture() {
+      const s = 512;
+      const cv = document.createElement('canvas');
+      cv.width = s; cv.height = s;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#5c646e';
+      ctx.fillRect(0, 0, s, s);
+      let seed = 4219;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      for (let i = 0; i < 650; i++) {
+        const x = rnd() * s, y = rnd() * s, r = 10 + rnd() * 34;
+        const v = 82 + Math.floor(rnd() * 24);
+        ctx.fillStyle = `rgba(${v},${v + 5},${v + 12},0.10)`;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(48,54,62,0.28)';
+      ctx.lineWidth = 2;
+      for (const g of [128, 256, 384]) {
+        ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, s); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(s, g); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3.2, 4.4);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function buildOpenCeiling(ceilingH) {
+      openCeilingGroup.clear();
+      const roofH = Math.max(OPEN_ROOF_H, ceilingH + 0.50);
+      const concreteTex = createGrayConcreteTexture();
+
+      const ocSlabMat     = new THREE.MeshStandardMaterial({ map: concreteTex, color: 0xffffff, emissive: 0x262b32, emissiveIntensity: 0.22, roughness: 0.94, metalness: 0.02, side: THREE.BackSide });
+      const ocWallMat     = new THREE.MeshStandardMaterial({ color: 0x626a74, emissive: 0x24282f, emissiveIntensity: 0.16, roughness: 0.92, metalness: 0.02, side: THREE.DoubleSide });
+      const ocBeamMat     = new THREE.MeshStandardMaterial({ color: 0x4f565f, emissive: 0x1a1e24, emissiveIntensity: 0.14, roughness: 0.90, metalness: 0.04 });
+      const ocSoffitCap   = new THREE.MeshStandardMaterial({ color: 0x565e68, roughness: 0.88, metalness: 0.05 });
+
+      const ocGiDuctMat   = new THREE.MeshStandardMaterial({ color: 0xb2bcc5, roughness: 0.46, metalness: 0.66 });
+      const ocDuctFlange  = new THREE.MeshStandardMaterial({ color: 0x87929c, roughness: 0.42, metalness: 0.78 });
+      const ocFlexMat     = new THREE.MeshStandardMaterial({ color: 0xc2c9d0, roughness: 0.48, metalness: 0.55 });
+      const ocFcuBodyMat  = new THREE.MeshStandardMaterial({ color: 0x9aa4ae, roughness: 0.42, metalness: 0.65 });
+      const ocFcuTrimMat  = new THREE.MeshStandardMaterial({ color: 0x2a313a, roughness: 0.55, metalness: 0.45 });
+      const ocBlueLabel   = new THREE.MeshStandardMaterial({ color: 0x0c6aa8, roughness: 0.40, metalness: 0.15 });
+      const ocRodMat      = new THREE.MeshStandardMaterial({ color: 0x727c86, roughness: 0.42, metalness: 0.78 });
+      const ocRedPipeMat  = new THREE.MeshStandardMaterial({ color: 0xc42020, roughness: 0.34, metalness: 0.32 });
+      const ocChwInsMat   = new THREE.MeshStandardMaterial({ color: 0x2d333b, roughness: 0.78, metalness: 0.08 });
+      const ocChwsBandMat = new THREE.MeshStandardMaterial({ color: 0x1d78c8, roughness: 0.38, metalness: 0.18 });
+      const ocChwrBandMat = new THREE.MeshStandardMaterial({ color: 0x45608a, roughness: 0.40, metalness: 0.18 });
+      const ocDrainMat    = new THREE.MeshStandardMaterial({ color: 0xd0d5dc, roughness: 0.62, metalness: 0.08 });
+      const ocBrassMat    = new THREE.MeshStandardMaterial({ color: 0xc29842, roughness: 0.32, metalness: 0.85 });
+      const ocWhiteMat    = new THREE.MeshStandardMaterial({ color: 0xf0f3f6, roughness: 0.38, metalness: 0.10 });
+      const ocDarkPlenum  = new THREE.MeshStandardMaterial({ color: 0x171b20, roughness: 0.90 });
+      const ocRedGlowMat  = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
+      const ocTrayMat     = new THREE.MeshStandardMaterial({ color: 0x484f58, roughness: 0.52, metalness: 0.68 });
+      const ocCanBlack    = new THREE.MeshStandardMaterial({ color: 0x1d2228, roughness: 0.42, metalness: 0.58 });
+
+      // 1) EXPOSED 3.20m GRAY CONCRETE ROOF SLAB
+      const ocShape = new THREE.Shape();
+      ocShape.moveTo(OPEN_CEIL_POLY_XZ[0][0], -OPEN_CEIL_POLY_XZ[0][1]);
+      for (let i = 1; i < OPEN_CEIL_POLY_XZ.length; i++) {
+        ocShape.lineTo(OPEN_CEIL_POLY_XZ[i][0], -OPEN_CEIL_POLY_XZ[i][1]);
+      }
+      ocShape.closePath();
+      const ocSlabGeo = new THREE.ShapeGeometry(ocShape);
+      ocSlabGeo.rotateX(-Math.PI / 2);
+      const ocSlab = new THREE.Mesh(ocSlabGeo, ocSlabMat);
+      ocSlab.position.y = roofH;
+      openCeilingGroup.add(ocSlab);
+
+      const beamSpecs = [
+        { z: -10.80, x0: -4.07, x1: 4.42 },
+        { z:  -7.80, x0: -4.07, x1: 4.29 },
+        { z:  -4.80, x0: -4.07, x1: 4.14 },
+        { z:  -1.80, x0: -1.32, x1: 4.14 },
+        { z:   1.20, x0: -1.32, x1: 4.14 }
+      ];
+      for (const b of beamSpecs) {
+        const bw = b.x1 - b.x0;
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.11, 0.22), ocBeamMat);
+        beam.position.set((b.x0 + b.x1) / 2, roofH - 0.055, b.z);
+        openCeilingGroup.add(beam);
+      }
+
+      // 2) GRAY PERIMETER UPPER WALL & BULKHEAD FASCIA (seals 2.70m -> 3.20m tightly on all sides!)
+      const fasciaH = roofH - ceilingH;
+      for (let i = 0; i < OPEN_CEIL_POLY_XZ.length; i++) {
+        const [x1, z1] = OPEN_CEIL_POLY_XZ[i];
+        const [x2, z2] = OPEN_CEIL_POLY_XZ[(i + 1) % OPEN_CEIL_POLY_XZ.length];
+        const dx = x2 - x1, dz = z2 - z1;
+        const len = Math.hypot(dx, dz);
+        if (len < 0.02) continue;
+        const wallSeg = new THREE.Mesh(new THREE.PlaneGeometry(len + 0.02, fasciaH + 0.02), ocWallMat);
+        wallSeg.position.set((x1 + x2) / 2, ceilingH + fasciaH / 2, (z1 + z2) / 2);
+        wallSeg.rotation.y = -Math.atan2(dz, dx);
+        openCeilingGroup.add(wallSeg);
+      }
+      for (const [[x1, z1], [x2, z2]] of [
+        [[ 4.147,  1.943], [-1.320,  1.943]],
+        [[-1.320,  1.943], [-1.320, -2.857]],
+        [[-1.320, -2.857], [-4.073, -2.857]],
+        [[ 4.147, -6.235], [ 4.147,  1.943]]
+      ]) {
+        const dx = x2 - x1, dz = z2 - z1;
+        const len = Math.hypot(dx, dz);
+        const trim = new THREE.Mesh(new THREE.BoxGeometry(len + 0.06, 0.045, 0.06), ocSoffitCap);
+        trim.position.set((x1 + x2) / 2, ceilingH + 0.02, (z1 + z2) / 2);
+        trim.rotation.y = -Math.atan2(dz, dx);
+        openCeilingGroup.add(trim);
+      }
+
+      function addHangerRod(x, z, yBot, yTop = roofH, r = 0.005, mat = ocRodMat) {
+        const h = yTop - yBot;
+        if (h < 0.02) return;
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6), mat);
+        rod.position.set(x, yBot + h / 2, z);
+        openCeilingGroup.add(rod);
+      }
+
+      function addGalvDuct(x1, z1, x2, z2, w, h, centerY, hasFlanges = true) {
+        const dx = x2 - x1, dz = z2 - z1;
+        const len = Math.hypot(dx, dz);
+        if (len < 0.05) return;
+        const grp = new THREE.Group();
+        grp.position.set((x1 + x2) / 2, centerY, (z1 + z2) / 2);
+        grp.rotation.y = -Math.atan2(dz, dx);
+        grp.add(new THREE.Mesh(new THREE.BoxGeometry(len, h, w), ocGiDuctMat));
+        if (hasFlanges && len > 0.7) {
+          const step = 1.25;
+          const cnt = Math.max(1, Math.floor(len / step));
+          for (let i = 0; i <= cnt; i++) {
+            const fx = -len / 2 + 0.22 + (i * (len - 0.44) / Math.max(1, cnt));
+            const fl = new THREE.Mesh(new THREE.BoxGeometry(0.028, h + 0.036, w + 0.036), ocDuctFlange);
+            fl.position.x = fx;
+            grp.add(fl);
+            if (i % 2 === 0 || cnt <= 2) {
+              const bar = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.026, w + 0.095), ocDuctFlange);
+              bar.position.set(fx, -h / 2 - 0.015, 0);
+              grp.add(bar);
+              const cosR = Math.cos(grp.rotation.y), sinR = Math.sin(grp.rotation.y);
+              for (const sz of [-(w / 2 + 0.035), (w / 2 + 0.035)]) {
+                const wx = grp.position.x + fx * cosR + sz * sinR;
+                const wz = grp.position.z - fx * sinR + sz * cosR;
+                addHangerRod(wx, wz, centerY - h / 2 - 0.015, roofH, 0.0055, ocRodMat);
+              }
+            }
+          }
+        }
+        openCeilingGroup.add(grp);
+      }
+
+      function addPipe3D(x1, y1, z1, x2, y2, z2, r, mat, hangers = false, hMat = ocRodMat) {
+        const p1 = new THREE.Vector3(x1, y1, z1);
+        const p2 = new THREE.Vector3(x2, y2, z2);
+        const dir = new THREE.Vector3().subVectors(p2, p1);
+        const len = dir.length();
+        if (len < 0.02) return;
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), mat);
+        cyl.position.copy(p1).addScaledVector(dir, 0.5);
+        cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+        openCeilingGroup.add(cyl);
+        if (hangers && len > 0.65) {
+          const nH = Math.max(1, Math.floor(len / 1.9));
+          for (let i = 1; i <= nH; i++) {
+            const t = i / (nH + 1);
+            const px = x1 + (x2 - x1) * t;
+            const py = y1 + (y2 - y1) * t;
+            const pz = z1 + (z2 - z1) * t;
+            if (isInOpenCeilingZone(px, pz)) {
+              const collar = new THREE.Mesh(new THREE.TorusGeometry(r + 0.006, 0.006, 6, 12), hMat);
+              collar.position.set(px, py, pz);
+              collar.quaternion.copy(cyl.quaternion);
+              openCeilingGroup.add(collar);
+              addHangerRod(px, pz, py + r, roofH, 0.0045, hMat);
+            }
+          }
+        }
+      }
+
+      function addExposedFCU(cx, cz, w, d, rotY = 0) {
+        const fcuY = 2.94;
+        const fcuH = 0.28;
+        const fg = new THREE.Group();
+        fg.position.set(cx, fcuY, cz);
+        fg.rotation.y = rotY;
+        fg.add(new THREE.Mesh(new THREE.BoxGeometry(w, fcuH, d), ocFcuBodyMat));
+        const pan = new THREE.Mesh(new THREE.BoxGeometry(w + 0.03, 0.04, d + 0.03), ocFcuTrimMat);
+        pan.position.y = -fcuH / 2 + 0.015;
+        fg.add(pan);
+        const collar = new THREE.Mesh(new THREE.BoxGeometry(0.06, fcuH - 0.05, d * 0.72), ocFcuTrimMat);
+        collar.position.x = w / 2 + 0.025;
+        fg.add(collar);
+        const retBox = new THREE.Mesh(new THREE.BoxGeometry(0.24, fcuH - 0.02, d * 0.88), ocGiDuctMat);
+        retBox.position.x = -w / 2 - 0.12;
+        fg.add(retBox);
+        const badge = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.055, 0.012), ocBlueLabel);
+        badge.position.set(0, 0.02, d / 2 + 0.008);
+        fg.add(badge);
+        for (const vz of [-0.14, 0.14]) {
+          const val = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 10), ocBrassMat);
+          val.rotation.z = Math.PI / 2;
+          val.position.set(-w / 2 - 0.08, -0.02, vz);
+          fg.add(val);
+        }
+        openCeilingGroup.add(fg);
+        const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+        for (const rx of [-w / 2 + 0.06, w / 2 - 0.06]) {
+          for (const rz of [-d / 2 - 0.02, d / 2 + 0.02]) {
+            const wx = cx + rx * cosR + rz * sinR;
+            const wz = cz - rx * sinR + rz * cosR;
+            if (isInOpenCeilingZone(wx, wz)) {
+              addHangerRod(wx, wz, fcuY - fcuH / 2, roofH, 0.007, ocRodMat);
+            }
+          }
+        }
+      }
+
+      // 3) EXACT 1:1 CAD EXPOSED AC UNITS (2 × FCU-T3, 1,400 CFM)
+      addExposedFCU(-2.98, -9.20, 1.16, 0.72, 0);
+      addExposedFCU(-1.90, -2.02, 0.96, 0.68, 0);
+
+      // 4) EXACT 1:1 CAD GALVANIZED SUPPLY AIR DUCTWORK
+      addGalvDuct(-2.30, -9.20, -1.00, -9.20, 0.52, 0.28, 2.98);
+      addGalvDuct(-1.00, -9.20,  0.48, -9.20, 0.48, 0.24, 3.00);
+      addGalvDuct( 0.48, -9.20,  1.95, -9.20, 0.36, 0.22, 3.01);
+      addGalvDuct( 1.95, -9.20,  3.54, -9.20, 0.34, 0.18, 3.03);
+      addGalvDuct(-0.32, -9.05, -0.32, -7.85, 0.32, 0.15, 3.03, false);
+
+      addGalvDuct(-1.38, -2.02,  0.02, -2.02, 0.52, 0.28, 2.98);
+      addGalvDuct( 0.02, -2.02,  1.34, -2.02, 0.48, 0.24, 3.00);
+      addGalvDuct( 1.34, -2.02,  4.14, -2.02, 0.36, 0.20, 3.02);
+      addGalvDuct(-0.52, -2.26, -0.52, -4.95, 0.34, 0.16, 3.02);
+      addGalvDuct( 2.86, -2.26,  2.86, -5.32, 0.32, 0.16, 3.02);
+
+      // Fresh Air Duct (150x100mm along West side per CAD AC-FAD)
+      addGalvDuct(-3.50, -8.02, -3.50, -4.96, 0.16, 0.11, 3.08);
+      addGalvDuct(-4.07, -6.72, -3.35, -6.72, 0.34, 0.16, 3.06, false);
+
+      function addOpenSupplyDiffuser(x, z, rotY, ductX, ductZ, ductY = 2.98) {
+        const dy = 2.74;
+        const g = new THREE.Group();
+        g.position.set(x, dy, z);
+        g.rotation.y = rotY;
+        const plenum = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.42), ocGiDuctMat);
+        plenum.position.y = 0.08;
+        g.add(plenum);
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.018, 0.54), ocWhiteMat));
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.022, 0.42), ocDarkPlenum));
+        for (const frac of [0.64, 0.44, 0.22]) {
+          const ring = new THREE.Mesh(new THREE.BoxGeometry(0.54 * frac, 0.026, 0.54 * frac), ocWhiteMat);
+          ring.position.y = -0.005;
+          g.add(ring);
+        }
+        openCeilingGroup.add(g);
+        addHangerRod(x - 0.19, z - 0.19, dy + 0.14, roofH, 0.004, ocRodMat);
+        addHangerRod(x + 0.19, z + 0.19, dy + 0.14, roofH, 0.004, ocRodMat);
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(x, dy + 0.16, z),
+          new THREE.Vector3((x + ductX) / 2, (dy + 0.16 + ductY) / 2 + 0.06, (z + ductZ) / 2),
+          new THREE.Vector3(ductX, ductY - 0.04, ductZ)
+        ]);
+        openCeilingGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.105, 10, false), ocFlexMat));
+      }
+      addOpenSupplyDiffuser(-2.588, -10.186, 3.028, -2.05, -9.20, 2.98);
+      addOpenSupplyDiffuser( 1.653, -10.302, 1.458,  1.65, -9.20, 3.01);
+      addOpenSupplyDiffuser(-0.395,  -8.114, 1.458, -0.32, -8.25, 3.03);
+      addOpenSupplyDiffuser( 3.211,  -7.720, 1.458,  3.10, -9.20, 3.03);
+      addOpenSupplyDiffuser(-0.512,  -5.412, 4.599, -0.52, -4.85, 3.02);
+      addOpenSupplyDiffuser( 2.900,  -5.312, 4.599,  2.86, -4.90, 3.02);
+      addOpenSupplyDiffuser( 2.184,  -0.444, 2.766,  2.18, -2.02, 3.02);
+
+      for (const [rx, rz, rrot] of [
+        [ 2.645,  -2.924, 1.465], [-0.133, -10.494, 1.465], [ 3.450, -10.086, 1.465],
+        [-2.781,  -8.400, 1.465], [ 1.388,  -7.908, 1.465], [-3.055,  -5.989, 1.465],
+        [-0.768,  -3.024, 1.465]
+      ]) {
+        const ry = 2.76;
+        const rg = new THREE.Group();
+        rg.position.set(rx, ry, rz);
+        rg.rotation.y = rrot;
+        const pBox = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.14, 0.50), ocGiDuctMat);
+        pBox.position.y = 0.07;
+        rg.add(pBox);
+        rg.add(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.016, 0.56), ocWhiteMat));
+        const cav = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.020, 0.48), ocDarkPlenum);
+        cav.position.y = -0.003;
+        rg.add(cav);
+        for (let b = 0; b < 7; b++) {
+          const bl = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.022, 0.012), ocWhiteMat);
+          bl.position.set(0, -0.004, -0.20 + b * (0.40 / 6));
+          rg.add(bl);
+        }
+        openCeilingGroup.add(rg);
+        addHangerRod(rx - 0.22, rz - 0.22, ry + 0.12, roofH, 0.004, ocRodMat);
+        addHangerRod(rx + 0.22, rz + 0.22, ry + 0.12, roofH, 0.004, ocRodMat);
+      }
+
+      // 5) EXACT 1:1 CAD INSULATED CHILLED-WATER PIPING (CHWS / CHWR) + CONDENSATE DRAIN + BRASS VALVES
+      addPipe3D(-3.745, 3.04, -8.09, -3.745, 3.04, -3.13, 0.030, ocChwInsMat, true, ocRodMat);
+      addPipe3D(-3.896, 3.04, -8.09, -3.896, 3.04, -3.13, 0.030, ocChwInsMat, true, ocRodMat);
+      for (const bz of [-7.3, -5.8, -4.3]) {
+        const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0325, 0.08, 12), ocChwsBandMat);
+        b1.rotation.x = Math.PI / 2; b1.position.set(-3.745, 3.04, bz); openCeilingGroup.add(b1);
+        const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0325, 0.08, 12), ocChwrBandMat);
+        b2.rotation.x = Math.PI / 2; b2.position.set(-3.896, 3.04, bz); openCeilingGroup.add(b2);
+      }
+      addPipe3D(-3.745, 3.04, -7.93, -3.02, 2.94, -8.84, 0.024, ocChwInsMat);
+      addPipe3D(-3.896, 3.04, -8.09, -3.16, 2.94, -8.84, 0.024, ocChwInsMat);
+      addPipe3D(-3.745, 3.04, -3.30, -2.30, 2.94, -2.88, 0.024, ocChwInsMat);
+      addPipe3D(-3.896, 3.04, -3.13, -2.42, 2.94, -2.88, 0.024, ocChwInsMat);
+      for (const [vx, vz] of [[-3.745, -7.925], [-3.745, -4.402], [-3.745, -3.295]]) {
+        const vb = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.14), ocBrassMat);
+        vb.position.set(vx, 3.04, vz);
+        openCeilingGroup.add(vb);
+      }
+      addPipe3D(-3.12, 2.84, -8.90, -3.60, 2.78, -3.20, 0.017, ocDrainMat, true, ocRodMat);
+      addPipe3D(-3.60, 2.78, -3.20, -3.60, 2.76, -2.86, 0.017, ocDrainMat);
+
+      // 6) EXACT 1:1 CAD DCD SIGNAL-RED FIREFIGHTING SPRINKLER PIPING (B.O.P. +2.912m)
+      addPipe3D( 1.405, 2.928, -8.697,  1.405, 2.928,  1.943, 0.022, ocRedPipeMat, true, ocRedPipeMat);
+      addPipe3D(-2.079, 2.928, -9.604, -2.079, 2.928, -2.857, 0.022, ocRedPipeMat, true, ocRedPipeMat);
+      for (const [[bx1, bz1], [sx, sz]] of [
+        [[-2.079, -9.604], [-1.387, -10.038]],
+        [[ 1.405, -8.697], [ 2.789,  -9.563]],
+        [[-2.079, -6.458], [-1.794,  -6.458]],
+        [[ 1.405, -5.983], [ 2.382,  -5.983]],
+        [[-2.079, -3.620], [-1.605,  -3.620]],
+        [[ 1.405, -2.403], [ 1.975,  -2.403]],
+        [[ 1.405,  1.570], [ 0.734,   1.570]]
+      ]) {
+        addPipe3D(bx1, 2.928, bz1, sx, 2.928, sz, 0.017, ocRedPipeMat, false);
+        addPipe3D(sx, 2.928, sz, sx, 2.81, sz, 0.013, ocRedPipeMat, false);
+        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), ocRedPipeMat);
+        elbow.position.set(sx, 2.928, sz);
+        openCeilingGroup.add(elbow);
+        const spBody = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.036, 12), ocBrassMat);
+        spBody.position.set(sx, 2.795, sz);
+        openCeilingGroup.add(spBody);
+        const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.018, 8), ocRedGlowMat);
+        bulb.position.set(sx, 2.775, sz);
+        openCeilingGroup.add(bulb);
+        const defl = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.005, 14), ocBrassMat);
+        defl.position.set(sx, 2.765, sz);
+        openCeilingGroup.add(defl);
+      }
+
+      // 7) EXPOSED PERFORATED ELECTRICAL CABLE TRAY (central spine x = -0.82, y = 3.07m)
+      {
+        const tx = -0.82, ty = 3.07, tz0 = -11.05, tz1 = 1.94, tLen = tz1 - tz0;
+        const railL = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.055, tLen), ocTrayMat);
+        railL.position.set(tx - 0.11, ty, (tz0 + tz1) / 2);
+        const railR = railL.clone(); railR.position.x = tx + 0.11;
+        openCeilingGroup.add(railL, railR);
+        for (let rz = tz0 + 0.25; rz < tz1; rz += 0.45) {
+          const rung = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.010, 0.026), ocTrayMat);
+          rung.position.set(tx, ty - 0.022, rz);
+          openCeilingGroup.add(rung);
+        }
+        for (let hz = tz0 + 0.6; hz < tz1; hz += 2.2) {
+          addHangerRod(tx - 0.11, hz, ty - 0.02, roofH, 0.0045, ocRodMat);
+          addHangerRod(tx + 0.11, hz, ty - 0.02, roofH, 0.0045, ocRodMat);
+        }
+      }
+
+      // 8) EXPOSED FIRE ALARM 20mm GI CONDUITS, JUNCTION BOXES & 4 OPTICAL SMOKE DETECTORS
+      const faY = 3.12;
+      addPipe3D( 0.45, faY, -11.50,  0.45, faY,  1.94, 0.011, ocRedPipeMat, false);
+      addPipe3D( 0.45, faY,  -7.20, -4.07, faY, -7.20, 0.011, ocRedPipeMat, false);
+      for (const [dx, dz] of [[0.45, -9.20], [0.45, -5.10], [0.45, -1.10], [-2.45, -7.20]]) {
+        const jb = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.042, 8), ocGiDuctMat);
+        jb.position.set(dx, roofH - 0.022, dz);
+        openCeilingGroup.add(jb);
+        addPipe3D(dx, roofH - 0.04, dz, dx, 2.88, dz, 0.010, ocRedPipeMat, false);
+        const sg = new THREE.Group();
+        sg.position.set(dx, 2.87, dz);
+        sg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.058, 0.020, 20), ocWhiteMat));
+        const vent = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.015, 18), ocDarkPlenum);
+        vent.position.y = -0.014; sg.add(vent);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.016, 18), ocWhiteMat);
+        cap.position.y = -0.026; sg.add(cap);
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.007, 8, 8), ocRedGlowMat);
+        led.position.set(0.028, -0.028, 0); sg.add(led);
+        openCeilingGroup.add(sg);
+      }
+
+      // 9) 3 SUSPENDED MATTE-BLACK ARCHITECTURAL CEILING SPEAKERS
+      for (const [sx, sz] of [[0.45, -8.35], [0.45, -4.25], [0.45, -0.15]]) {
+        addHangerRod(sx, sz, 2.74, roofH, 0.004, ocCanBlack);
+        const can = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.12, 20), ocCanBlack);
+        can.position.set(sx, 2.74, sz);
+        openCeilingGroup.add(can);
+        const grille = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.010, 20), ocFcuBodyMat);
+        grille.position.set(sx, 2.678, sz);
+        openCeilingGroup.add(grille);
+      }
+
+      // 10) EXTENDED SUSPENSION RODS UP TO 3.20m SLAB FOR ALL 6 OPEN WORKSPACE LINEAR LED PENDANTS
+      for (const [px, pz, len, rotY] of [
+        [ 1.58, -9.69, 3.50, 0],
+        [ 1.58, -6.69, 3.50, 0],
+        [ 1.56, -3.69, 3.50, 0],
+        [ 1.56, -0.69, 3.50, 0],
+        [-2.22, -9.69, 3.30, Math.PI / 2],
+        [-2.22, -4.65, 3.30, Math.PI / 2]
+      ]) {
+        const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+        for (const off of [-len / 2 + 0.20, len / 2 - 0.20]) {
+          const wx = px + off * cosR;
+          const wz = pz - off * sinR;
+          addHangerRod(wx, wz, ceilingH - 0.01, roofH, 0.0045, ocCanBlack);
+          const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.016, 12), ocCanBlack);
+          canopy.position.set(wx, roofH - 0.008, wz);
+          openCeilingGroup.add(canopy);
+        }
+      }
+
+      // 11) 10 SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS (hung from 3.20m down to 2.68m!)
+      for (const [wx, wz] of [
+        [-0.82, -10.75], [-0.82, -7.85], [-0.82, -4.65], [-0.82, -1.55],
+        [-3.45,  -9.05], [-3.45, -7.18], [-3.45, -5.30],
+        [ 3.68,  -3.85], [ 3.68, -1.18], [ 3.68,  0.66]
+      ]) {
+        const canY = ceilingH - 0.02;
+        addHangerRod(wx, wz, canY + 0.06, roofH, 0.005, ocCanBlack);
+        const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.014, 12), ocCanBlack);
+        canopy.position.set(wx, roofH - 0.007, wz);
+        openCeilingGroup.add(canopy);
+        const canBody = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.13, 18), ocCanBlack);
+        canBody.position.set(wx, canY, wz);
+        openCeilingGroup.add(canBody);
+        const lens = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.036, 0.036, 0.018, 18),
+          allLightsOn ? fSpot3000kOn : fSpot3000kOff
+        );
+        lens.position.set(wx, canY - 0.062, wz);
+        openCeilingGroup.add(lens);
+        dynamicSpotLenses.push(lens);
       }
     }
 
@@ -5784,6 +6297,34 @@
         [-5.15, 5.15], [-3.15, 4.95], [-1.95, 6.20],   // Curved Bouclé Lounge & Customer Pods
         [-4.370, 6.682], [-3.252, 7.308], [-2.133, 7.934] // 3 Angled 3D CNC Wooden World Map Wall-Washers
       ]) add7cmSpotFixture(rx, rz);
+
+      // 6b. Reception Area Ceiling CORNER LED COB Downlights (6 crisp Ø92mm deep-baffle anti-glare matte-black COB fixtures!)
+      function addCornerCobLight(x, z, intensity = 1.25, dist = 4.4) {
+        const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.016, 20), fBlackMetal);
+        trim.position.set(x, ceilingH - 0.008, z);
+        ceilingSpotGroup.add(trim);
+        const baffle = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.044, 0.020, 20), fBlackMetal);
+        baffle.position.set(x, ceilingH - 0.011, z);
+        ceilingSpotGroup.add(baffle);
+        const cobLens = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.040, 0.040, 0.016, 20),
+          allLightsOn ? fSpot3000kOn : fSpot3000kOff
+        );
+        cobLens.position.set(x, ceilingH - 0.018, z);
+        ceilingSpotGroup.add(cobLens);
+        dynamicSpotLenses.push(cobLens);
+        const pt = new THREE.PointLight(0xffd79a, intensity, dist, 2.0);
+        pt.position.set(x, ceilingH - 0.14, z);
+        lightEmittersGroup.add(pt);
+      }
+      for (const [cx, cz] of [
+        [-6.18, 2.98], // NW Main Entrance / DB Corner
+        [-1.78, 2.48], // NE Reception Feature Wall Corner
+        [-6.18, 6.02], // SW Lounge / FACP / Column Corner
+        [-1.74, 4.82], // SE Reception / Corridor Glass Corner
+        [-1.66, 8.58], // South Lounge / World Map / Meeting Corner
+        [-5.30, 6.46]  // West World Map Wall Corner
+      ]) addCornerCobLight(cx, cz);
       {
         const ptRec1 = new THREE.PointLight(0xffd79a, 1.8, 6.0, 2.0);
         ptRec1.position.set(-4.35, ceilingH - 0.16, 5.15);
@@ -5805,12 +6346,7 @@
       // 10. Server Room (2 balanced spots), Phone Booth (1 spot), & Open Workspace Architectural Circulation/Accent (10 spots) -> Exact 52 NOS BOQ 3.a!
       add7cmSpotFixture(-3.58, -2.15); add7cmSpotFixture(-2.78, -2.38);
       add7cmSpotFixture(-1.82, -2.36);
-      // Open Workspace: 4 uniform Central Spine walkway spots + 3 symmetrical West CNC Quote wall-washers + 3 East Cabin-Door promenade spots
-      for (const [wx, wz] of [
-        [-0.82, -10.75], [-0.82, -7.85], [-0.82, -4.65], [-0.82, -1.55],
-        [-3.45,  -9.05], [-3.45, -7.18], [-3.45, -5.30],
-        [ 3.68,  -3.85], [ 3.68, -1.18], [ 3.68,  0.66]
-      ]) add7cmSpotFixture(wx, wz);
+      // Open Workspace (exposed 3.20m gray open ceiling): 10 sleek matte-black suspended COB cans are rendered inside buildOpenCeiling() (Walkthrough ONLY)!
       const ptCorr = new THREE.PointLight(0xffd79a, 2.4, 5.8, 1.9);
       ptCorr.position.set(-0.08, ceilingH - 0.16, 4.15);
       lightEmittersGroup.add(ptCorr);
@@ -5885,6 +6421,8 @@
     buildMEP(currentHeight);
     mepGroup.visible = false; // Keep Firefighting, Fire Alarm & HVAC OFF by default (toggle ON via top "Fire/AC" icon!)
     buildLighting(currentHeight);
+    buildOpenCeiling(currentHeight);
+    openCeilingGroup.visible = false; // Strictly shown inside Walkthrough ONLY!
     syncCeilingHeight(currentHeight);
     setAllLights3000k(true);
     applyLightColorTemp(currentKelvin);
@@ -6020,6 +6558,7 @@
       buildDimensions(currentHeight);
       buildMEP(currentHeight);
       buildLighting(currentHeight);
+      buildOpenCeiling(currentHeight);
       syncCeilingHeight(currentHeight);
       setAllLights3000k(allLightsOn);
       applyLightColorTemp(currentKelvin);
@@ -6099,11 +6638,11 @@
       { room: 'DIRECTOR ROOM',             pos: [ 1.45, WT_EYE_H,  5.38], look: [ 4.65, 1.42,  3.70], pace: 0.48 },
       { room: 'DIRECTOR ROOM',             pos: [ 2.10, WT_EYE_H,  4.32], look: [ 5.40, 1.42,  4.32], pace: 0.46 },
       { room: 'DIRECTOR ROOM',             pos: [ 1.10, WT_EYE_H,  5.30], look: [ 0.37, 1.46,  3.60], pace: 0.80 },
-      // 4. Open Workspace (Grand Wide Floor Panoramas — No Wall Closeups)
-      { room: 'OPEN WORKSPACE ENTRANCE',   pos: [ 0.37, WT_EYE_H,  4.65], look: [ 0.37, 1.46, -1.50], pace: 0.74 },
-      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.72, WT_EYE_H,  1.65], look: [ 0.85, 1.40, -6.50], pace: 0.82 },
-      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.78, WT_EYE_H, -3.50], look: [-2.10, 1.48, -8.50], pace: 0.62 },
-      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.78, WT_EYE_H, -7.80], look: [ 2.80, 1.40, -6.20], pace: 0.76 },
+      // 4. Open Workspace (Grand Wide Floor Panoramas — slight upward gaze reveals 3.20m gray exposed open ceiling, FCUs, ducts, piping, FF & FA!)
+      { room: 'OPEN WORKSPACE ENTRANCE',   pos: [ 0.37, WT_EYE_H,  4.65], look: [ 0.37, 1.88, -1.50], pace: 0.74 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.72, WT_EYE_H,  1.65], look: [ 0.85, 2.02, -6.50], pace: 0.78 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.78, WT_EYE_H, -3.50], look: [-2.10, 2.06, -8.50], pace: 0.58 },
+      { room: 'OPEN WORKSPACE (30 SEATS)', pos: [-0.78, WT_EYE_H, -7.80], look: [ 2.65, 1.96, -6.20], pace: 0.72 },
       // 5. East Glass Row: Manager Room 1, Manager Room 2 & Sports Room (Clean Interior Wide Room Views — Zero Door/Glass Obstruction)
       { room: 'EAST EXECUTIVE CORRIDOR',   pos: [ 3.30, WT_EYE_H, -3.95], look: [ 6.40, 1.38, -4.55], pace: 0.80 },
       { room: 'MANAGER ROOM 1',            pos: [ 4.68, WT_EYE_H, -5.50], look: [ 6.85, 1.36, -4.46], pace: 0.48 },
@@ -6465,7 +7004,7 @@
             wtFreePitch = THREE.MathUtils.clamp(wtFreePitch - dy * 0.0034, -0.72, 0.65);
           } else {
             wtYawOffset -= dx * 0.0042;
-            wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0032, -0.55, 0.55);
+            wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0032, -0.58, 0.82);
           }
         }
       } else if (e.pointerType === 'mouse' && e.target === renderer.domElement) {
@@ -6657,7 +7196,7 @@
           const baseYaw = Math.atan2(tmpDir.x, tmpDir.z);
           const basePitch = Math.asin(THREE.MathUtils.clamp(tmpDir.y, -0.95, 0.95));
           finalYaw = baseYaw + wtYawOffset;
-          finalPitch = THREE.MathUtils.clamp(basePitch + wtPitchOffset, -0.75, 0.65);
+          finalPitch = THREE.MathUtils.clamp(basePitch + wtPitchOffset, -0.75, 0.96);
         }
         wtLastFinalYaw = finalYaw;
         wtLastFinalPitch = finalPitch;
@@ -6674,6 +7213,8 @@
 
       // Show ceiling-mounted HVAC diffusers, fire sprinklers & smoke detectors whenever viewing below ceiling (Walkthrough / interior zoom) so overhead 3D cutaway stays crystal clean!
       mepCeilingGroup.visible = wtActive || (camera.position.y < currentHeight + 0.15);
+      // Exposed 3.20m gray workstation open ceiling (FCUs, ducts, CHW/condensate piping, firefighting, fire alarm, cable tray & lighting drops) — strictly Walkthrough ONLY!
+      openCeilingGroup.visible = wtActive;
 
       renderer.render(scene, camera);
     }
