@@ -6288,31 +6288,50 @@
       addExposedFCU(-2.98, -9.20, 1.16, 0.72, 0);
       addExposedFCU(-1.90, -2.02, 0.96, 0.68, 0);
 
-      // 4) EXACT 1:1 CAD GALVANIZED SUPPLY AIR DUCTWORK
+      // 4) EXACT 1:1 CAD SOLID GALVANIZED SUPPLY AIR DUCTWORK & RIGID BRANCHES (NO FLEXIBLE DUCTS — OPEN CEILING CONCEPT!)
       addGalvDuct(-2.30, -9.20, -1.00, -9.20, 0.52, 0.28, 2.98);
       addGalvDuct(-1.00, -9.20,  0.48, -9.20, 0.48, 0.24, 3.00);
       addGalvDuct( 0.48, -9.20,  1.95, -9.20, 0.36, 0.22, 3.01);
       addGalvDuct( 1.95, -9.20,  3.54, -9.20, 0.34, 0.18, 3.03);
-      addGalvDuct(-0.32, -9.05, -0.32, -7.85, 0.32, 0.15, 3.03, false);
 
       addGalvDuct(-1.38, -2.02,  0.02, -2.02, 0.52, 0.28, 2.98);
       addGalvDuct( 0.02, -2.02,  1.34, -2.02, 0.48, 0.24, 3.00);
       addGalvDuct( 1.34, -2.02,  4.14, -2.02, 0.36, 0.20, 3.02);
-      addGalvDuct(-0.52, -2.26, -0.52, -4.95, 0.34, 0.16, 3.02);
-      addGalvDuct( 2.86, -2.26,  2.86, -5.32, 0.32, 0.16, 3.02);
 
       // Fresh Air Duct (150x100mm along West side per CAD AC-FAD)
-      addGalvDuct(-3.50, -8.02, -3.50, -4.96, 0.16, 0.11, 3.08);
-      addGalvDuct(-4.07, -6.72, -3.35, -6.72, 0.34, 0.16, 3.06, false);
+      addGalvDuct(-3.50, -8.02, -3.50, -4.96, 0.16, 0.11, 3.06);
+      addGalvDuct(-4.07, -6.72, -3.35, -6.72, 0.34, 0.16, 3.05, false);
 
-      function addOpenSupplyDiffuser(x, z, rotY, ductX, ductZ, ductY = 2.98) {
+      // Solid Rectangular GI Branch Ducts + Square Vertical Plenum Drop Necks Directly into All 7 Open-Ceiling Supply Diffusers!
+      function addOpenSupplyDiffuser(x, z, rotY, branchPts, branchY = 3.01) {
         const dy = 2.74;
+        // 1. Solid rectangular galvanized branch duct segments (320×150mm) from main trunk straight over diffuser center (x, z)
+        for (let i = 0; i < branchPts.length - 1; i++) {
+          const [bx1, bz1] = branchPts[i];
+          const [bx2, bz2] = branchPts[i + 1];
+          addGalvDuct(bx1, bz1, bx2, bz2, 0.32, 0.15, branchY, true);
+        }
+        // End-cap collar box centered directly above diffuser at branchY
+        const capBox = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.38), ocGiDuctMat);
+        capBox.position.set(x, branchY, z);
+        openCeilingGroup.add(capBox);
+        const capFlange = new THREE.Mesh(new THREE.BoxGeometry(0.41, 0.024, 0.41), ocDuctFlange);
+        capFlange.position.set(x, branchY - 0.075, z);
+        openCeilingGroup.add(capFlange);
+
+        // 2. Solid rectangular vertical GI drop neck connecting bottom of rigid branch duct straight into diffuser plenum!
+        const neckTop = branchY - 0.075;
+        const neckBot = dy + 0.01;
+        const neckH = Math.max(0.08, neckTop - neckBot);
+        const neck = new THREE.Mesh(new THREE.BoxGeometry(0.36, neckH, 0.36), ocGiDuctMat);
+        neck.position.set(x, neckBot + neckH / 2, z);
+        neck.rotation.y = rotY;
+        openCeilingGroup.add(neck);
+
+        // 3. 4-Way Square Supply Diffuser Face (SD1-300×300) mounted directly on the bottom of the solid GI drop neck
         const g = new THREE.Group();
         g.position.set(x, dy, z);
         g.rotation.y = rotY;
-        const plenum = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.42), ocGiDuctMat);
-        plenum.position.y = 0.08;
-        g.add(plenum);
         g.add(new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.018, 0.54), ocWhiteMat));
         g.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.022, 0.42), ocDarkPlenum));
         for (const frac of [0.64, 0.44, 0.22]) {
@@ -6321,22 +6340,18 @@
           g.add(ring);
         }
         openCeilingGroup.add(g);
-        addHangerRod(x - 0.19, z - 0.19, dy + 0.14, roofH, 0.004, ocRodMat);
-        addHangerRod(x + 0.19, z + 0.19, dy + 0.14, roofH, 0.004, ocRodMat);
-        const curve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(x, dy + 0.16, z),
-          new THREE.Vector3((x + ductX) / 2, (dy + 0.16 + ductY) / 2 + 0.06, (z + ductZ) / 2),
-          new THREE.Vector3(ductX, ductY - 0.04, ductZ)
-        ]);
-        openCeilingGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.105, 10, false), ocFlexMat));
+        addHangerRod(x - 0.20, z - 0.20, branchY - 0.08, roofH, 0.0045, ocRodMat);
+        addHangerRod(x + 0.20, z + 0.20, branchY - 0.08, roofH, 0.0045, ocRodMat);
       }
-      addOpenSupplyDiffuser(-2.588, -10.186, 3.028, -2.05, -9.20, 2.98);
-      addOpenSupplyDiffuser( 1.653, -10.302, 1.458,  1.65, -9.20, 3.01);
-      addOpenSupplyDiffuser(-0.395,  -8.114, 1.458, -0.32, -8.25, 3.03);
-      addOpenSupplyDiffuser( 3.211,  -7.720, 1.458,  3.10, -9.20, 3.03);
-      addOpenSupplyDiffuser(-0.512,  -5.412, 4.599, -0.52, -4.85, 3.02);
-      addOpenSupplyDiffuser( 2.900,  -5.312, 4.599,  2.86, -4.90, 3.02);
-      addOpenSupplyDiffuser( 2.184,  -0.444, 2.766,  2.18, -2.02, 3.02);
+
+      // All 7 Open-Ceiling Supply Diffusers fed by 100% Solid Orthogonal Rectangular GI Branch Ducts!
+      addOpenSupplyDiffuser(-2.588, -10.186, 0, [[-1.65, -9.20], [-1.65, -10.186], [-2.588, -10.186]], 2.98);
+      addOpenSupplyDiffuser( 1.653, -10.302, 0, [[ 1.653, -9.20], [ 1.653, -10.302]], 3.01);
+      addOpenSupplyDiffuser(-0.395,  -8.114, 0, [[-0.395, -9.20], [-0.395,  -8.114]], 3.01);
+      addOpenSupplyDiffuser( 3.211,  -7.720, 0, [[ 3.211, -9.20], [ 3.211,  -7.720]], 3.03);
+      addOpenSupplyDiffuser(-0.512,  -5.412, 0, [[-0.512, -2.02], [-0.512,  -5.412]], 3.01);
+      addOpenSupplyDiffuser( 2.900,  -5.312, 0, [[ 2.900, -2.02], [ 2.900,  -5.312]], 3.02);
+      addOpenSupplyDiffuser( 2.184,  -0.444, 0, [[ 2.184, -2.02], [ 2.184,  -0.444]], 3.01);
 
       for (const [rx, rz, rrot] of [
         [ 2.645,  -2.924, 1.465], [-0.133, -10.494, 1.465], [ 3.450, -10.086, 1.465],
@@ -6413,7 +6428,7 @@
         openCeilingGroup.add(defl);
       }
 
-      // 7) EXPOSED PERFORATED ELECTRICAL CABLE TRAY (central spine x = -0.82, y = 3.07m)
+      // 7) EXPOSED PERFORATED ELECTRICAL CABLE TRAY + COMPLETE GALVANIZED ELECTRICAL CONDUIT PIPES (Ø25/Ø20mm GI)
       {
         const tx = -0.82, ty = 3.07, tz0 = -11.05, tz1 = 1.94, tLen = tz1 - tz0;
         const railL = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.055, tLen), ocTrayMat);
@@ -6428,6 +6443,119 @@
         for (let hz = tz0 + 0.6; hz < tz1; hz += 2.2) {
           addHangerRod(tx - 0.11, hz, ty - 0.02, roofH, 0.0045, ocRodMat);
           addHangerRod(tx + 0.11, hz, ty - 0.02, roofH, 0.0045, ocRodMat);
+        }
+
+        // Satin-galvanized steel electrical conduit pipe & circular 4-way GI junction box materials
+        const ocElecPipeMat = new THREE.MeshStandardMaterial({ color: 0xd6dee6, roughness: 0.28, metalness: 0.82 });
+        const ocElecBoxMat  = new THREE.MeshStandardMaterial({ color: 0xc4cdd6, roughness: 0.34, metalness: 0.78 });
+        const ocIsolYellow  = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.40, metalness: 0.15 });
+        const eY = 3.082; // Cleanly below 3.09m concrete beams & above all 2.98..3.04m ducts/pipes!
+
+        function addElecJB(jx, jz, jy = eY) {
+          const jb = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.030, 14), ocElecBoxMat);
+          jb.position.set(jx, jy, jz);
+          openCeilingGroup.add(jb);
+          addHangerRod(jx, jz, jy + 0.014, roofH, 0.004, ocRodMat);
+        }
+        function addElecConduit(x1, z1, x2, z2, r = 0.012, withClamps = true) {
+          addPipe3D(x1, eY, z1, x2, eY, z2, r, ocElecPipeMat, false);
+          if (withClamps) {
+            const len = Math.hypot(x2 - x1, z2 - z1);
+            const nC = Math.max(1, Math.floor(len / 1.35));
+            for (let i = 1; i <= nC; i++) {
+              const t = i / (nC + 1);
+              const cx = x1 + (x2 - x1) * t, cz = z1 + (z2 - z1) * t;
+              if (isInOpenCeilingZone(cx, cz)) addHangerRod(cx, cz, eY + r, roofH, 0.0038, ocTrayMat);
+            }
+          }
+        }
+
+        // A) 3-Pipe Main Ø25mm GI Electrical Trunk Bank along Central Spine (x = -1.04, -1.11, -1.18 from South Bulkhead z=+1.94 to z=-10.95)
+        for (const mx of [-1.04, -1.11, -1.18]) {
+          addElecConduit(mx, -10.95, mx, 1.94, 0.0145, true);
+        }
+        for (const bz of [-10.75, -9.69, -7.85, -6.69, -4.65, -3.69, -1.55, -0.69, 0.66]) {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.014, 0.022), ocTrayMat);
+          bar.position.set(-1.11, eY + 0.016, bz);
+          openCeilingGroup.add(bar);
+        }
+
+        // B) Ø20mm GI Lighting Branch Conduits feeding ALL 6 Linear LED Pendants (East islands + West rows)
+        for (const lz of [-9.69, -6.69, -3.69, -0.69]) {
+          addElecJB(-1.04, lz);
+          addElecConduit(-1.04, lz, 3.13, lz, 0.0115);
+          for (const cx of [0.03, 3.13]) {
+            addElecJB(cx, lz);
+            addPipe3D(cx, eY, lz, cx, roofH - 0.01, lz, 0.009, ocElecPipeMat, false);
+          }
+        }
+        for (const wz of [-11.14, -8.24, -6.10, -3.20]) {
+          addElecJB(-1.04, wz);
+          addElecConduit(-1.04, wz, -2.22, wz, 0.0115, false);
+          addElecJB(-2.22, wz);
+          addPipe3D(-2.22, eY, wz, -2.22, roofH - 0.01, wz, 0.009, ocElecPipeMat, false);
+        }
+
+        // C) Ø20mm GI Lighting Branch Conduits feeding ALL 10 Suspended Matte-Black COB Downlights
+        // - 4 Central Spine COBs (x = -0.82)
+        for (const cz of [-10.75, -7.85, -4.65, -1.55]) {
+          addElecConduit(-1.11, cz, -0.82, cz, 0.011, false);
+          addElecJB(-0.82, cz);
+          addPipe3D(-0.82, eY, cz, -0.82, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
+        }
+        // - 3 West Pistachio Quote-Wall Washer COBs (x = -3.45, z = -9.05, -7.18, -5.30)
+        addElecJB(-1.11, -7.18);
+        addElecConduit(-1.11, -7.18, -3.45, -7.18, 0.0115);
+        addElecConduit(-3.45, -9.05, -3.45, -5.30, 0.0115);
+        for (const cz of [-9.05, -7.18, -5.30]) {
+          addElecJB(-3.45, cz);
+          addPipe3D(-3.45, eY, cz, -3.45, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
+        }
+        // - 3 East Cabin-Promenade COBs (x = 3.68, z = -3.85, -1.18, +0.66) + East Cabin Switch/Power Cross-Feeds
+        addElecJB(-1.11, -1.18);
+        addElecConduit(-1.11, -1.18, 4.14, -1.18, 0.0115);
+        addElecConduit( 3.68, -3.85, 3.68,  0.66, 0.0115);
+        addElecConduit( 3.68, -3.42, 4.14, -3.42, 0.011, false);
+        addElecConduit( 3.68, -0.66, 4.14, -0.66, 0.011, false);
+        for (const cz of [-3.85, -1.18, 0.66]) {
+          addElecJB(3.68, cz);
+          addPipe3D(3.68, eY, cz, 3.68, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
+        }
+
+        // D) Ø20mm GI Power & Control Conduits to Both Exposed FCUs (with 20A Rotary Isolators), Speakers & Wall Drops!
+        // - FCU-T3 #1 (NW) power conduit + yellow/red 20A rotary isolator switch + TR-2 West wall conduit drop
+        addElecJB(-1.18, -9.48);
+        addElecConduit(-1.18, -9.48, -4.05, -9.48, 0.012);
+        {
+          const iso1 = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.08), ocIsolYellow);
+          iso1.position.set(-3.36, 3.01, -9.48);
+          openCeilingGroup.add(iso1);
+          const dial1 = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.095), ocRedPipeMat);
+          dial1.position.set(-3.36, 3.01, -9.48);
+          openCeilingGroup.add(dial1);
+          addPipe3D(-3.36, eY, -9.48, -3.36, 3.06, -9.48, 0.010, ocElecPipeMat);
+          addPipe3D(-3.36, 2.98, -9.48, -3.12, 2.96, -9.32, 0.010, ocTrayMat); // Liquid-tight whip to FCU-T3 #1
+          addPipe3D(-4.05, eY, -9.48, -4.05, ceilingH, -9.48, 0.011, ocElecPipeMat); // Wall drop to TR-2
+        }
+        // - FCU-T3 #2 (South) power conduit + 20A rotary isolator + TR-3 / Server / Booth wall switch drops
+        addElecJB(-1.18, -2.82);
+        addElecConduit(-1.18, -2.82, -4.05, -2.82, 0.012);
+        {
+          const iso2 = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.08), ocIsolYellow);
+          iso2.position.set(-2.44, 3.01, -2.82);
+          openCeilingGroup.add(iso2);
+          const dial2 = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.095), ocRedPipeMat);
+          dial2.position.set(-2.44, 3.01, -2.82);
+          openCeilingGroup.add(dial2);
+          addPipe3D(-2.44, 2.98, -2.82, -2.18, 2.96, -2.35, 0.010, ocTrayMat); // Whip to FCU-T3 #2
+          addPipe3D(-4.05, eY, -2.82, -4.05, ceilingH, -2.82, 0.011, ocElecPipeMat); // Wall drop to TR-3
+          addPipe3D(-2.72, eY, -2.82, -2.72, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Server switch
+          addPipe3D(-1.60, eY, -2.82, -1.60, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Booth switch
+        }
+        // - ELV Audio GI Conduits feeding the 3 Suspended Speakers (x = 0.45)
+        for (const sz of [-8.35, -4.25, -0.15]) {
+          addElecConduit(-0.82, sz, 0.45, sz, 0.010, false);
+          addElecJB(0.45, sz);
         }
       }
 
