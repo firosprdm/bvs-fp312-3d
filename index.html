@@ -476,84 +476,7 @@
       .ico-btn svg { width: 16px; height: 16px; }
       #walkthrough-bar { padding: 8px 10px 9px; gap: 6px; }
       .wt-subhint { font-size: 10px; }
-      #wt-pantilt-pad { right: 8px; bottom: 138px; transform: scale(0.92); transform-origin: bottom right; }
     }
-
-    /* Walkthrough Floating 360° Pan, Tilt, Zoom & Eye-Height Pad */
-    #wt-pantilt-pad {
-      position: fixed;
-      right: 16px;
-      bottom: 132px;
-      z-index: 38;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding: 9px 10px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      color: #e2e8f0;
-      user-select: none;
-    }
-    #wt-pantilt-pad.visible { display: flex; }
-    .pt-title {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: #94a3b8;
-      text-transform: uppercase;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .pt-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 32px) 8px 36px;
-      grid-template-rows: repeat(3, 30px);
-      gap: 4px;
-      align-items: center;
-    }
-    .pt-btn {
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      background: rgba(30, 41, 59, 0.9);
-      color: #f1f5f9;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      transition: background 0.14s, border-color 0.14s;
-    }
-    .pt-btn:hover, .pt-btn:active {
-      background: rgba(14, 165, 233, 0.32);
-      border-color: rgba(56, 189, 248, 0.75);
-    }
-    .pt-btn.pt-sub { font-size: 10px; color: #bae6fd; }
-    .pt-zoom-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      color: #cbd5e1;
-      padding-top: 2px;
-    }
-    .pt-zoom-row input[type="range"] {
-      flex: 1;
-      width: 92px;
-      height: 4px;
-      accent-color: #38bdf8;
-      cursor: pointer;
-    }
-
   </style>
   <script type="importmap">
     {
@@ -791,8 +714,6 @@
           <button id="wt-cam-wide" class="wt-lens-btn active" title="Wide-Angle Architectural Camera (74° FOV)">Wide</button>
           <button id="wt-cam-normal" class="wt-lens-btn" title="Normal Eye-Level Camera (52° FOV)">Normal</button>
         </div>
-        <button id="wt-scroll-mode" title="Switch Mouse-Wheel / Scroll between Walking and Camera Zoom">Scroll: Walk</button>
-        <button id="wt-pantilt-toggle" title="Show / Hide On-Screen 360° Pan, Tilt & Height Controls">Pan/Tilt</button>
         <button id="wt-step-fwd" class="step-btn" title="Hold to step forward">↑ Walk</button>
         <button id="wt-play-pause" title="Pause / Resume Auto Tour">⏸ Pause</button>
         <button id="wt-speed" title="Change walking speed">1.0×</button>
@@ -812,39 +733,7 @@
       <button class="wt-chip" data-t="0.74">Managers</button>
       <button class="wt-chip" data-t="0.88">Pantry</button>
     </div>
-    <div class="wt-subhint">Click floor to walk · Drag or use Pan/Tilt pad to look 360° &amp; up/down · Scroll to walk or zoom</div>
-  </div>
-
-  <!-- On-Screen Walkthrough Pan, Tilt, Zoom & Eye-Height Control Pad -->
-  <div id="wt-pantilt-pad">
-    <div class="pt-title">
-      <span>360° Pan · Tilt · Height</span>
-      <button id="pt-reset" class="pt-btn pt-sub" style="width:auto;height:20px;padding:0 6px;" title="Center Look & Eye Height">Center</button>
-    </div>
-    <div class="pt-grid">
-      <div></div>
-      <button class="pt-btn" data-pt="tilt-up" title="Tilt Camera Up (Inspect Ceiling)">▲</button>
-      <div></div>
-      <div></div>
-      <button class="pt-btn pt-sub" data-pt="eye-up" title="Raise Camera Height">↥ H+</button>
-
-      <button class="pt-btn" data-pt="pan-left" title="Pan / Turn Left">◀</button>
-      <button class="pt-btn pt-sub" data-pt="center" title="Reset Pan & Tilt">⦿</button>
-      <button class="pt-btn" data-pt="pan-right" title="Pan / Turn Right">▶</button>
-      <div></div>
-      <button class="pt-btn pt-sub" data-pt="eye-dn" title="Lower Camera Height">↧ H−</button>
-
-      <div></div>
-      <button class="pt-btn" data-pt="tilt-dn" title="Tilt Camera Down">▼</button>
-      <div></div>
-      <div></div>
-      <button class="pt-btn pt-sub" data-pt="turn-180" title="Turn 180° Around">180°</button>
-    </div>
-    <div class="pt-zoom-row">
-      <span>Zoom</span>
-      <input id="wt-fov-slider" type="range" min="32" max="88" step="1" value="74" title="Scroll / Zoom Field of View" />
-      <strong id="wt-fov-val">74°</strong>
-    </div>
+    <div class="wt-subhint">Click or tap floor to walk · Drag to look 360°</div>
   </div>
 
   <script type="module">
@@ -5645,7 +5534,7 @@
       // BOQ 3.f — Recessed Ceiling Speakers (8 NOS — zero-clash distributed background audio across primary zones!)
       const speakerCoords = [
         [-4.65,  3.85], [-2.45,  6.05], // Reception & Client Lounge
-        [ 1.65,  9.35], [ 3.85,  4.30], // Meeting Room & Director Room
+        [ 1.65,  9.35], [ 1.95,  4.30], // Meeting Room & Director Room (clear of central hanging pendant!)
         [ 0.45, -8.35], [ 0.45, -4.25], [ 0.45, -0.15], // Open Workspace (suspended in open ceiling!)
         [-2.75,  0.43]                  // Pantry
       ];
@@ -5680,7 +5569,7 @@
       const smokeCoords = [
         [ 0.45, -9.20], [ 0.45, -5.10], [ 0.45, -1.10], [-2.45, -7.20],
         [-3.55,  2.75], [-3.25,  5.85],
-        [ 1.85,  8.55], [ 3.10,  4.30], [ 4.72, -4.72], [ 4.65, -1.95], [ 4.95,  0.95],
+        [ 1.85,  8.55], [ 4.85,  4.30], [ 4.72, -4.72], [ 4.65, -1.95], [ 4.95,  0.95],
         [-2.85,  0.95], [-3.45, -1.65], [-1.66, -1.56], [-0.15,  4.75], [-4.85,  0.98]
       ];
       for (const [dx, dz] of smokeCoords) {
@@ -6181,13 +6070,13 @@
           addElecJB(-3.45, cz);
           addPipe3D(-3.45, eY, cz, -3.45, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
-        // - 3 East Cabin-Promenade COBs (x = 3.68, exact 2.20m equal spacing: z = -3.80, -1.60, +0.60) + East Cabin Switch Cross-Feeds
-        addElecJB(-1.11, -1.60);
-        addElecConduit(-1.11, -1.60, 4.14, -1.60, 0.0115);
-        addElecConduit( 3.68, -3.80, 3.68,  0.60, 0.0115);
+        // - 3 East Cabin-Promenade COBs (x = 3.68, exact 2.00m equal spacing north of Sports Room: z = -4.80, -2.80, -0.80)
+        addElecJB(-1.11, -2.80);
+        addElecConduit(-1.11, -2.80, 4.14, -2.80, 0.0115);
+        addElecConduit( 3.68, -4.80, 3.68, -0.66, 0.0115);
         addElecConduit( 3.68, -3.42, 4.14, -3.42, 0.011, false);
         addElecConduit( 3.68, -0.66, 4.14, -0.66, 0.011, false);
-        for (const cz of [-3.80, -1.60, 0.60]) {
+        for (const cz of [-4.80, -2.80, -0.80]) {
           addElecJB(3.68, cz);
           addPipe3D(3.68, eY, cz, 3.68, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
@@ -6281,11 +6170,11 @@
         }
       }
 
-      // 11) 10 EQUAL-SPACED SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS (hung from 3.20m down to 2.68m!)
+      // 11) 10 EQUAL-SPACED SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS (hung from 3.20m down to 2.68m; 0 in front of Sports Room!)
       for (const [wx, wz] of [
         [-0.82, -10.20], [-0.82, -7.20], [-0.82, -4.20], [-0.82, -1.20], // Central Spine: 4 @ exact 3.00m spacing
         [-3.45,  -9.18], [-3.45, -7.18], [-3.45, -5.18],                 // West Quote Wall: 3 @ exact 2.00m spacing
-        [ 3.68,  -3.80], [ 3.68, -1.60], [ 3.68,  0.60]                  // East Promenade: 3 @ exact 2.20m spacing
+        [ 3.68,  -4.80], [ 3.68, -2.80], [ 3.68, -0.80]                  // East Manager Promenade: 3 @ exact 2.00m spacing (clear of Sports Room!)
       ]) {
         const canY = ceilingH - 0.02;
         const canGrp = new THREE.Group();
@@ -6611,17 +6500,15 @@
         return pg;
       }
 
-      // 1. Meeting Room: 3-Dome Architectural Hanging Conference Pendant aligned at -0.534 rad over the 2.55m conference table
+      // 1. Meeting Room: 1 Architectural 3-Dome Hanging Conference Pendant aligned at -0.534 rad over the 2.55m conference table
       addHangingPendantLuminaire(1.46,  8.95, 1.66, 3, 0.145, -0.534,      'meeting',  2.8, 6.0);
-      // 2. Director Room: 4 Executive Twin-Dome Hanging Pendants centered over each of the 4 Directors' tables!
-      addHangingPendantLuminaire(2.38,  3.22, 0.92, 2, 0.125,  0,          'director', 1.45, 5.2);
-      addHangingPendantLuminaire(4.46,  3.22, 0.92, 2, 0.125,  0,          'director', 1.45, 5.2);
-      addHangingPendantLuminaire(2.62,  5.38, 0.86, 2, 0.120,  0,          'director', 1.40, 5.2);
-      addHangingPendantLuminaire(4.18,  5.38, 0.86, 2, 0.120,  0,          'director', 1.40, 5.2);
-      // 3. Manager Room 1: Twin Wide-Dome Hanging Conference Pendant centered over the 2.00m 6-seater table
+      // 2. Director Room: ONLY ONE (1) Central Architectural 3-Dome Executive Hanging Pendant centered in the room at (3.42, 4.30)!
+      addHangingPendantLuminaire(3.42,  4.30, 1.56, 3, 0.145,  0,          'director', 3.4, 6.6);
+      // 3. Manager Room 1: 1 Twin Wide-Dome Hanging Conference Pendant centered over the 2.00m 6-seater table
       addHangingPendantLuminaire(6.12, -4.72, 1.26, 2, 0.145,  0,          'manager1', 2.2, 5.6);
-      // 4. Manager Room 2: Twin Executive Hanging Pendant centered & aligned over the 1.45m Manager desk
+      // 4. Manager Room 2: 1 Twin Executive Hanging Pendant centered & aligned over the 1.45m Manager desk
       addHangingPendantLuminaire(5.85, -1.95, 0.92, 2, 0.125,  Math.PI / 2,'manager2', 2.0, 5.4);
+      // (Note: Sports Room has ZERO hanging lights — strictly 4 flush recessed ceiling spotlights only!)
 
       // --- A3) SOFT SHADOW-CASTING 3000K INTERIOR DOWNLIGHTS (tagged per room zone!) ---
       const pendantEmitY = Math.max(2.04, ceilingH - 0.46);
@@ -6734,13 +6621,15 @@
       addZonePointLight(1.06, 8.71, 1.35, 5.6, 'meeting');
       addZonePointLight(1.86, 9.18, 1.35, 5.6, 'meeting');
 
-      // 3. Director Room: Exact 2×2 Symmetric Rectangular Perimeter Grid (2.85m × 3.40m) framing the 4 Hanging Executive Pendants
+      // 3. Director Room: Exact 2×2 Symmetric Rectangular Grid (2.00m × 3.15m) over the 4 desks framing the 1 Central Hanging Pendant
       for (const [dx, dz] of [
-        [1.85, 2.55], [4.70, 2.55],
-        [1.85, 5.95], [4.70, 5.95]
+        [2.55, 2.70], [4.55, 2.70],
+        [2.55, 5.85], [4.55, 5.85]
       ]) add7cmSpotFixture(dx, dz, 'director');
-      addZonePointLight(2.05, 4.25, 1.35, 5.6, 'director');
-      addZonePointLight(4.55, 4.25, 1.35, 5.6, 'director');
+      addZonePointLight(2.45, 3.25, 1.35, 5.4, 'director');
+      addZonePointLight(4.45, 3.25, 1.35, 5.4, 'director');
+      addZonePointLight(2.55, 5.35, 1.25, 5.2, 'director');
+      addZonePointLight(4.25, 5.35, 1.25, 5.2, 'director');
 
       // 4. Manager Room 1: Exact 2×2 Equal-Spaced Rectangular Grid (1.88m × 1.60m) framing the Twin-Dome Hanging Pendant
       for (const [m1x, m1z] of [
@@ -7262,7 +7151,7 @@
       { room: 'MANAGER ROOM 1',            pos: [ 4.86, WT_EYE_H, -5.15], look: [ 6.90, 1.36, -4.38], pace: 0.50 },
       { room: 'EAST EXECUTIVE CORRIDOR',   pos: [ 3.35, WT_EYE_H, -1.42], look: [ 6.40, 1.38, -2.25], pace: 0.78 },
       { room: 'MANAGER ROOM 2',            pos: [ 4.64, WT_EYE_H, -1.62], look: [ 6.55, 1.38, -2.35], pace: 0.48 },
-      { room: 'SPORTS ROOM',               pos: [ 3.55, WT_EYE_H,  0.55], look: [ 5.95, 1.34,  0.72], pace: 0.56 },
+      { room: 'SPORTS ROOM',               pos: [ 4.38, WT_EYE_H,  0.58], look: [ 6.10, 1.32,  0.78], pace: 0.52 },
       // 8. Pantry, Dual Washing Slabs & Return to Reception
       { room: 'PANTRY APPROACH',           pos: [ 0.35, WT_EYE_H,  0.38], look: [-5.40, 1.28,  0.40], pace: 0.86 },
       { room: 'PANTRY & WASHING AREA',     pos: [-2.05, WT_EYE_H,  0.36], look: [-5.80, 1.18,  0.40], pace: 0.46 },
@@ -7328,11 +7217,6 @@
     const wtSpeedBtn    = document.getElementById('wt-speed');
     const wtExitBtn     = document.getElementById('wt-exit');
     const wtProgress    = document.getElementById('wt-progress');
-    const wtScrollBtn   = document.getElementById('wt-scroll-mode');
-    const wtPanTiltBtn  = document.getElementById('wt-pantilt-toggle');
-    const wtPanTiltPad  = document.getElementById('wt-pantilt-pad');
-    const wtFovSlider   = document.getElementById('wt-fov-slider');
-    const wtFovVal      = document.getElementById('wt-fov-val');
     const wtChips       = Array.from(document.querySelectorAll('.wt-chip'));
     // Map 8 quick-jump chips: Reception(0), Meeting(4), Director(7), Workspace(10), Phone Booth(19), Server Room(22), Managers(26), Pantry(32)
     const wtChipKfIdx   = [0, 4, 7, 10, 19, 22, 26, 32];
@@ -7346,62 +7230,15 @@
     const WT_FOV_NORMAL = 52; // Natural eye-level normal lens (zero wide distortion!)
     let wtCamMode       = 'wide';
     let wtCustomFov     = WT_FOV_WIDE;
-    let wtScrollMode    = 'walk'; // 'walk' = scroll moves forward/backward | 'zoom' = scroll zooms FOV!
-    let wtEyeOffset     = 0;      // Adjustable eye-level height offset (-0.50m .. +1.00m)
-    let wtPadVisible    = true;
-    const wtPtHold      = {};
 
-    function syncWtFovUI(fov) {
-      wtCustomFov = THREE.MathUtils.clamp(Math.round(fov), 32, 88);
-      if (wtFovSlider) wtFovSlider.value = String(wtCustomFov);
-      if (wtFovVal) wtFovVal.textContent = wtCustomFov + '°';
-    }
     function setWtCamMode(mode) {
       wtCamMode = mode === 'normal' ? 'normal' : 'wide';
       wtCamWideBtn.classList.toggle('active', wtCamMode === 'wide');
       wtCamNormBtn.classList.toggle('active', wtCamMode === 'normal');
-      syncWtFovUI(wtCamMode === 'wide' ? WT_FOV_WIDE : WT_FOV_NORMAL);
+      wtCustomFov = wtCamMode === 'wide' ? WT_FOV_WIDE : WT_FOV_NORMAL;
     }
     wtCamWideBtn.addEventListener('click', () => setWtCamMode('wide'));
     wtCamNormBtn.addEventListener('click', () => setWtCamMode('normal'));
-    wtFovSlider.addEventListener('input', (e) => {
-      wtCamWideBtn.classList.remove('active');
-      wtCamNormBtn.classList.remove('active');
-      syncWtFovUI(parseFloat(e.target.value));
-    });
-    wtScrollBtn.addEventListener('click', () => {
-      wtScrollMode = wtScrollMode === 'walk' ? 'zoom' : 'walk';
-      wtScrollBtn.textContent = wtScrollMode === 'walk' ? 'Scroll: Walk' : 'Scroll: Zoom';
-      wtScrollBtn.style.borderColor = wtScrollMode === 'zoom' ? 'rgba(56,189,248,0.75)' : '';
-    });
-    wtPanTiltBtn.addEventListener('click', () => {
-      wtPadVisible = !wtPadVisible;
-      wtPanTiltPad.classList.toggle('visible', wtActive && wtPadVisible);
-    });
-    document.getElementById('pt-reset').addEventListener('click', () => {
-      wtYawOffset = 0; wtPitchOffset = 0; wtEyeOffset = 0;
-      if (wtManualPos) wtFreePitch = 0;
-    });
-    document.querySelectorAll('#wt-pantilt-pad [data-pt]').forEach((btn) => {
-      const act = btn.dataset.pt;
-      if (act === 'center') {
-        btn.addEventListener('click', () => {
-          wtYawOffset = 0; wtPitchOffset = 0; wtEyeOffset = 0;
-          if (wtManualPos) wtFreePitch = 0;
-        });
-      } else if (act === 'turn-180') {
-        btn.addEventListener('click', () => {
-          if (wtManualPos) wtFreeYaw += Math.PI;
-          else wtYawOffset += Math.PI;
-        });
-      } else {
-        const stopH = () => { wtPtHold[act] = false; };
-        btn.addEventListener('pointerdown', (e) => { e.preventDefault(); wtPtHold[act] = true; });
-        btn.addEventListener('pointerup', stopH);
-        btn.addEventListener('pointerleave', stopH);
-        btn.addEventListener('pointercancel', stopH);
-      }
-    });
 
     let wtActive        = false;
     let wtPaused        = false;
@@ -7549,9 +7386,7 @@
       btnWalkQuick.classList.add('active');
       quickWalkLbl.textContent = 'Exit Walk';
       wtBar.classList.add('visible');
-      wtPanTiltPad.classList.toggle('visible', wtPadVisible);
-      wtEyeOffset = 0;
-      syncWtFovUI(wtCamMode === 'wide' ? WT_FOV_WIDE : WT_FOV_NORMAL);
+      wtCustomFov = wtCamMode === 'wide' ? WT_FOV_WIDE : WT_FOV_NORMAL;
       wtDot.classList.remove('paused');
       wtPlayPause.textContent = '⏸ Pause';
       wtProgress.value = Math.round(wtT * 1000);
@@ -7590,7 +7425,6 @@
       btnWalkQuick.classList.remove('active');
       quickWalkLbl.textContent = 'Walkthrough';
       wtBar.classList.remove('visible');
-      wtPanTiltPad.classList.remove('visible');
     }
 
     function toggleWtPause(forceState = null) {
@@ -7676,19 +7510,12 @@
         wtLastPtrY = e.clientY;
         wtMovedPx += Math.hypot(dx, dy);
         if (wtMovedPx > 3) {
-          if (e.shiftKey || e.buttons === 2) {
-            // Shift+Drag or Right-Drag pans camera laterally & raises/lowers height!
-            enterManualWalk();
-            const rightX = -Math.cos(wtFreeYaw), rightZ = Math.sin(wtFreeYaw);
-            wtCurPos.x = THREE.MathUtils.clamp(wtCurPos.x + dx * 0.006 * rightX, -7.75, 7.75);
-            wtCurPos.z = THREE.MathUtils.clamp(wtCurPos.z + dx * 0.006 * rightZ, -11.2, 11.1);
-            wtEyeOffset = THREE.MathUtils.clamp(wtEyeOffset + dy * 0.005, -0.50, 1.00);
-          } else if (wtManualPos) {
+          if (wtManualPos) {
             wtFreeYaw -= dx * 0.0044;
-            wtFreePitch = THREE.MathUtils.clamp(wtFreePitch - dy * 0.0036, -0.88, 1.28);
+            wtFreePitch = THREE.MathUtils.clamp(wtFreePitch - dy * 0.0036, -0.88, 0.92);
           } else {
             wtYawOffset -= dx * 0.0044;
-            wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0036, -0.88, 1.28);
+            wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0036, -0.88, 0.92);
           }
         }
       } else if (e.pointerType === 'mouse' && e.target === renderer.domElement) {
@@ -7745,28 +7572,12 @@
         const hit = raycastWalkFloor(e.clientX, e.clientY);
         if (hit) {
           enterManualWalk();
-          wtWalkTarget = new THREE.Vector3(hit.x, WT_EYE_H + wtEyeOffset, hit.z);
+          wtWalkTarget = new THREE.Vector3(hit.x, WT_EYE_H, hit.z);
           wtTargetRing.position.set(hit.x, 0.052, hit.z);
           wtTargetRing.visible = true;
         }
       }
     });
-
-    // Smooth Mouse-Wheel Walk OR View-Zoom during Walkthrough
-    renderer.domElement.addEventListener('wheel', (e) => {
-      if (!wtActive) return;
-      e.preventDefault();
-      if (wtScrollMode === 'zoom' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
-        wtCamWideBtn.classList.remove('active');
-        wtCamNormBtn.classList.remove('active');
-        syncWtFovUI(wtCustomFov + Math.sign(e.deltaY) * 2.5);
-        return;
-      }
-      enterManualWalk();
-      wtWalkTarget = null;
-      const step = -Math.sign(e.deltaY) * Math.min(2.6, Math.max(0.85, Math.abs(e.deltaY) * 0.015));
-      wtWheelVel = THREE.MathUtils.clamp(wtWheelVel + step, -3.5, 3.5);
-    }, { passive: false });
 
     // Keyboard shortcuts (M toggles top menu; Esc exits Walkthrough; Space pauses; WASD/Arrows walk)
     window.addEventListener('keydown', (e) => {
@@ -7805,20 +7616,11 @@
       if (wtActive) {
         wtElapsed += dt;
 
-        // Smooth camera FOV transition (Wide 74°, Normal 52°, or custom Scroll-Zoom 32°..88°)
+        // Smooth camera FOV transition (Wide 74° vs Normal 52°)
         if (Math.abs(camera.fov - wtCustomFov) > 0.05) {
           camera.fov += (wtCustomFov - camera.fov) * (1 - Math.exp(-dt * 7.0));
           camera.updateProjectionMatrix();
         }
-
-        // Apply on-screen Pan, Tilt & Eye-Height pad hold actions smoothly
-        const ptSpeed = 1.45 * dt;
-        if (wtPtHold['pan-left'])  { if (wtManualPos) wtFreeYaw += ptSpeed; else wtYawOffset += ptSpeed; }
-        if (wtPtHold['pan-right']) { if (wtManualPos) wtFreeYaw -= ptSpeed; else wtYawOffset -= ptSpeed; }
-        if (wtPtHold['tilt-up'])   { if (wtManualPos) wtFreePitch = Math.min(1.28, wtFreePitch + ptSpeed * 0.85); else wtPitchOffset = Math.min(1.28, wtPitchOffset + ptSpeed * 0.85); }
-        if (wtPtHold['tilt-dn'])   { if (wtManualPos) wtFreePitch = Math.max(-0.88, wtFreePitch - ptSpeed * 0.85); else wtPitchOffset = Math.max(-0.88, wtPitchOffset - ptSpeed * 0.85); }
-        if (wtPtHold['eye-up'])    { wtEyeOffset = Math.min(1.00, wtEyeOffset + 0.85 * dt); }
-        if (wtPtHold['eye-dn'])    { wtEyeOffset = Math.max(-0.50, wtEyeOffset - 0.85 * dt); }
 
         const kf = getWtKeyframeAt(wtT);
 
@@ -7907,8 +7709,7 @@
         const headBobY = Math.sin(wtStepPhase) * moveAmp + Math.sin(wtElapsed * 1.1) * 0.0025;
         const swayX = Math.cos(wtStepPhase * 0.5) * moveAmp * 0.35;
 
-        const activeEyeY = THREE.MathUtils.clamp(WT_EYE_H + wtEyeOffset, 1.05, Math.max(2.58, currentHeight - 0.12));
-        camera.position.set(wtCurPos.x + swayX, activeEyeY + headBobY, wtCurPos.z);
+        camera.position.set(wtCurPos.x + swayX, WT_EYE_H + headBobY, wtCurPos.z);
 
         // Compute gaze vector cleanly (free manual mode vs guided spline mode)
         let finalYaw, finalPitch;
