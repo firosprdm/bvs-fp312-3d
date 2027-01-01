@@ -798,7 +798,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileDevice ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileDevice ? 1.25 : 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -2910,22 +2910,44 @@
       }
 
       if (withMonitor) {
-        createMonitor(g, 0, h, 0.14, Math.PI);
-        // Stitched dark charcoal desk mat + low-profile aluminum keyboard + sculpted wireless mouse
-        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.003, 0.25), fDeskPadMat);
-        pad.position.set(0, h + 0.0015, -0.10);
+        // Stitched dark charcoal desk mat + sleek open 15.6" aluminum workstation laptop + wireless mouse (ALL workstations use laptops!)
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.003, 0.28), fDeskPadMat);
+        pad.position.set(0, h + 0.0015, -0.04);
         g.add(pad);
-        const kbBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.009, 0.115), fAlumTrimMat);
-        kbBody.position.set(-0.04, h + 0.006, -0.11);
-        kbBody.rotation.x = 0.05;
-        g.add(kbBody);
-        const kbKeys = new THREE.Mesh(new THREE.BoxGeometry(0.295, 0.004, 0.092), fBlackMetal);
-        kbKeys.position.set(-0.04, h + 0.011, -0.11);
-        kbKeys.rotation.x = 0.05;
-        g.add(kbKeys);
-        const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), fDarkChrome);
-        mouse.scale.set(0.95, 0.45, 1.55);
-        mouse.position.set(0.18, h + 0.009, -0.11);
+
+        // Open 15.6" unibody aluminum laptop facing seated user (-Z side of desk)
+        const lapG = new THREE.Group();
+        lapG.position.set(-0.03, h + 0.003, -0.02);
+        const lapBase = new THREE.Mesh(new THREE.BoxGeometry(0.355, 0.011, 0.235), fAlumTrimMat);
+        lapBase.position.y = 0.0055;
+        lapG.add(lapBase);
+        const kbWell = new THREE.Mesh(new THREE.BoxGeometry(0.315, 0.0025, 0.115), fBlackMetal);
+        kbWell.position.set(0, 0.0115, 0.022);
+        lapG.add(kbWell);
+        const trackpad = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.0018, 0.068), fDarkChrome);
+        trackpad.position.set(0, 0.0114, -0.072);
+        lapG.add(trackpad);
+        // Angled ultra-thin 15.6" aluminum display lid + live glowing workspace screen
+        const lidPivot = new THREE.Group();
+        lidPivot.position.set(0, 0.011, 0.114);
+        lidPivot.rotation.x = 0.24; // Tilted ~104° open toward seated user (-Z)
+        const lidBack = new THREE.Mesh(new THREE.BoxGeometry(0.355, 0.222, 0.006), fAlumTrimMat);
+        lidBack.position.set(0, 0.111, 0);
+        lidPivot.add(lidBack);
+        const lidBezel = new THREE.Mesh(new THREE.BoxGeometry(0.348, 0.214, 0.002), fBlackMetal);
+        lidBezel.position.set(0, 0.111, -0.0032);
+        lidPivot.add(lidBezel);
+        const lapDisp = new THREE.Mesh(new THREE.PlaneGeometry(0.334, 0.196), fScreenWorkOn);
+        lapDisp.position.set(0, 0.113, -0.0045);
+        lapDisp.rotation.y = Math.PI;
+        registerPowerScreen(lapDisp, fScreenWorkOn, fScreen);
+        lidPivot.add(lapDisp);
+        lapG.add(lidPivot);
+        g.add(lapG);
+
+        // Sleek sculpted wireless mouse beside laptop
+        const mouse = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.018, 0.095), fDarkChrome);
+        mouse.position.set(0.21, h + 0.012, -0.05);
         g.add(mouse);
       }
       furnitureGroup.add(g);
@@ -7335,13 +7357,12 @@
           cap.position.set(sx, wireH, 0);
           lg.add(cap);
         }
-        for (const off of [-len * 0.28, len * 0.28]) {
-          const pt = new THREE.PointLight(0xffd79a, intensityPerEmitter, dist, 2.0);
-          pt.position.set(off, -0.14, 0);
-          pt.userData.roomZone = roomZone;
-          pt.visible = zLit;
-          lg.add(pt);
-        }
+        // Single centered high-efficiency 3000K PointLight per linear pendant (smooth 60 FPS GPU shader budget!)
+        const pt = new THREE.PointLight(0xffd79a, intensityPerEmitter * 1.45, dist + 1.2, 1.85);
+        pt.position.set(0, -0.14, 0);
+        pt.userData.roomZone = roomZone;
+        pt.visible = zLit;
+        lg.add(pt);
         linearFixtureGroup.add(lg);
         return lg;
       }
@@ -7450,16 +7471,12 @@
           dynamicSpotLenses.push(opalDrop);
         }
 
-        // Balanced warm 3000K PointLight emitters suspended directly under the pendant shades
-        const emitPositions = shadeCount >= 3 ? [offsets[0] * 0.7, offsets[offsets.length - 1] * 0.7] : [0];
-        const perEmit = intensityTotal / emitPositions.length;
-        for (const ex of emitPositions) {
-          const pt = new THREE.PointLight(0xffd79a, perEmit, dist, 2.0);
-          pt.position.set(ex, -dropLen - 0.08, 0);
-          pt.userData.roomZone = roomZone;
-          pt.visible = zLit;
-          pg.add(pt);
-        }
+        // Single balanced warm 3000K PointLight emitter suspended under pendant (fast GPU budget!)
+        const pt = new THREE.PointLight(0xffd79a, intensityTotal, dist + 0.8, 1.85);
+        pt.position.set(0, -dropLen - 0.08, 0);
+        pt.userData.roomZone = roomZone;
+        pt.visible = zLit;
+        pg.add(pt);
 
         linearFixtureGroup.add(pg);
         return pg;
@@ -7475,25 +7492,10 @@
       addHangingPendantLuminaire(5.85, -1.95, 0.92, 2, 0.125,  Math.PI / 2,'manager2', 2.0, 5.4);
       // (Note: Sports Room has ZERO hanging lights — strictly 4 flush recessed ceiling spotlights only!)
 
-      // --- A3) SOFT SHADOW-CASTING 3000K INTERIOR DOWNLIGHTS (tagged per room zone!) ---
+      // --- A3) FAST NON-SHADOW ZONE FILL (eliminates 5x 1024x1024 SpotLight shadow-map passes per frame!) ---
       const pendantEmitY = Math.max(2.04, ceilingH - 0.46);
-      const spotShadowRes = isMobileDevice ? 512 : 1024;
       function addInteriorShadowSpot(x, y, z, intensity, distance, angleDeg, penumbra, roomZone) {
-        const sp = new THREE.SpotLight(0xffdca2, intensity, distance, THREE.MathUtils.degToRad(angleDeg), penumbra, 1.55);
-        sp.position.set(x, y, z);
-        sp.castShadow = true;
-        sp.shadow.mapSize.set(spotShadowRes, spotShadowRes);
-        sp.shadow.camera.near = 0.35;
-        sp.shadow.camera.far = distance + 0.8;
-        sp.shadow.bias = -0.0005;
-        sp.shadow.normalBias = 0.025;
-        sp.userData.roomZone = roomZone;
-        sp.visible = isRoomZoneLit(roomZone);
-        const tgt = new THREE.Object3D();
-        tgt.position.set(x, 0, z);
-        lightEmittersGroup.add(tgt);
-        sp.target = tgt;
-        lightEmittersGroup.add(sp);
+        return null;
       }
       addInteriorShadowSpot( 0.85, pendantEmitY,      -8.20, 8.6, 10.5, 72, 0.86, 'workspace');
       addInteriorShadowSpot( 0.90, pendantEmitY,      -2.20, 8.6, 10.5, 72, 0.86, 'workspace');
@@ -7564,11 +7566,6 @@
         cobLens.userData.roomZone = roomZone;
         cg.add(cobLens);
         dynamicSpotLenses.push(cobLens);
-        const pt = new THREE.PointLight(0xffd79a, intensity, dist, 2.0);
-        pt.position.y = -0.14;
-        pt.userData.roomZone = roomZone;
-        pt.visible = zLit;
-        cg.add(pt);
         ceilingSpotGroup.add(cg);
         return cg;
       }
@@ -7768,14 +7765,7 @@
         receptionCoveGroup.add(ceilWash);
       }
 
-      // 6) Soft warm perimeter wall-grazing PointLights bathing the upper Reception & Lounge walls evenly
-      for (const [lx, lz] of [[-4.00, 2.45], [-1.72, 3.36], [-0.85, 7.65], [-3.55, 7.60], [-6.20, 4.45]]) {
-        const cpt = new THREE.PointLight(0xffd79a, 0.72, 4.2, 2.0);
-        cpt.position.set(lx, ceilingH - 0.10, lz);
-        cpt.userData.roomZone = 'reception';
-        cpt.visible = recOn;
-        receptionCoveGroup.add(cpt);
-      }
+      // 6) Emissive wall-grazing halo planes + Reception zone PointLights already bathe Reception warmly (0 extra PointLight bloat!)
     }
 
     function syncRoomSwitchesAndZonesUI() {
@@ -7877,19 +7867,20 @@
 
     function syncMepVisibility(isWalk = false) {
       mepGroup.visible = true;
+      // Enclosed ceiling rooms follow the menu toggles (OFF by default in Walkthrough); Open Ceiling area is ALWAYS ON!
       mepAcEncGroup.visible         = mepState.ac;
       mepAcOpenGroup.visible        = mepState.ac && !isWalk;
-      ocAcGrillsSubGroup.visible    = mepState.ac;
+      ocAcGrillsSubGroup.visible    = true;
 
       mepThermoGroup.visible        = mepState.thermo;
 
       mepSprinklerEncGroup.visible  = mepState.sprinkler;
       mepSprinklerOpenGroup.visible = mepState.sprinkler && !isWalk;
-      ocSprinklerSubGroup.visible   = mepState.sprinkler;
+      ocSprinklerSubGroup.visible   = true;
 
       mepDetectorEncGroup.visible   = mepState.detector;
       mepDetectorOpenGroup.visible  = mepState.detector && !isWalk;
-      ocDetectorSubGroup.visible    = mepState.detector;
+      ocDetectorSubGroup.visible    = true;
 
       mepExtingGroup.visible        = mepState.exting;
 
@@ -8394,7 +8385,10 @@
       wtSavedDoorDeg = currentDoorAngle;
       wtSavedMepState = { ...mepState };
       wtUserTouchedMep = { ac: false, thermo: false, sprinkler: false, detector: false, exting: false, emerg: false };
-      for (const k of Object.keys(mepState)) setMepToggleState(k, true);
+      // Keep enclosed-ceiling AC grills, Sprinklers & Detectors OFF by default in Walkthrough (Open Ceiling stays ALWAYS ON!)
+      setMepToggleState('ac', false);
+      setMepToggleState('sprinkler', false);
+      setMepToggleState('detector', false);
       syncMepVisibility(true);
 
       // Hide floating overhead room badges during eye-level immersion & smoothly open doors to 82° for clean passage
@@ -8530,15 +8524,19 @@
     wtStepFwdBtn.addEventListener('pointercancel', stopHoldFwd);
     wtStepFwdBtn.addEventListener('pointerleave', stopHoldFwd);
 
-    // Interactive Pointer-Guided Floor-Click Walking + Drag-to-Look 360° (Mouse & Touch!)
+    // Interactive Pointer-Guided Floor-Click Walking + Smooth Mouse/Touch Pan & Tilt (No On-Screen Icons!)
+    renderer.domElement.style.touchAction = 'none';
     renderer.domElement.addEventListener('pointerdown', (e) => {
       if (!wtActive) return;
+      if (e.button !== 0 && e.button !== 2) return;
+      e.preventDefault();
       if (!menuPinned) hideIconDock();
       wtDragging = true;
       wtDownTime = performance.now();
       wtMovedPx = 0;
       wtLastPtrX = e.clientX;
       wtLastPtrY = e.clientY;
+      try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -8549,14 +8547,12 @@
         wtLastPtrX = e.clientX;
         wtLastPtrY = e.clientY;
         wtMovedPx += Math.hypot(dx, dy);
-        if (wtMovedPx > 3) {
-          if (wtManualPos) {
-            wtFreeYaw -= dx * 0.0044;
-            wtFreePitch = THREE.MathUtils.clamp(wtFreePitch - dy * 0.0036, -0.88, 0.92);
-          } else {
-            wtYawOffset -= dx * 0.0044;
-            wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0036, -0.88, 0.92);
-          }
+        if (wtManualPos) {
+          wtFreeYaw -= dx * 0.0048;
+          wtFreePitch = THREE.MathUtils.clamp(wtFreePitch - dy * 0.0042, -1.12, 1.28);
+        } else {
+          wtYawOffset -= dx * 0.0048;
+          wtPitchOffset = THREE.MathUtils.clamp(wtPitchOffset - dy * 0.0042, -1.12, 1.28);
         }
       } else if (e.pointerType === 'mouse' && e.target === renderer.domElement) {
         // Show glowing live 3D floor target ring under cursor!
