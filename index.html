@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>BVS Global Office Project 3D</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -511,6 +514,15 @@
           </svg>
           <span id="quick-walk-label">Walkthrough</span>
         </button>
+        <button id="btn-fullscreen" class="pill-btn" title="Toggle Full Screen View (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span id="fs-label" class="lbl-hide-sm">Full Screen</span>
+        </button>
         <button id="btn-menu-toggle" class="pill-btn" title="Show / Hide Controls Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -801,13 +813,18 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileDevice ? 1.25 : 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
+    controls.dampingFactor = 0.085;
+    controls.rotateSpeed = 0.78;
+    controls.zoomSpeed = 0.88;
+    controls.panSpeed = 0.82;
     controls.target.set(1, 0, 1);
 
     // --- Procedural Realistic Textures ---
@@ -983,86 +1000,85 @@
       t.anisotropy = 8;
       return t;
     }
-    const bvsMainFaceTex   = loadLogoTex('bvs-logo-bronze-face.png?v=3');
-    const bvsBronzeBumpTex = texLoader.load('bvs-logo-bronze-bump.png?v=3');
+    const bvsMainFaceTex   = loadLogoTex('bvs-logo-bronze-face.png?v=7');
+    const bvsBronzeBumpTex = texLoader.load('bvs-logo-bronze-bump.png?v=7');
     bvsBronzeBumpTex.anisotropy = 8;
-    const bvsTaglineTex    = loadLogoTex('bvs-logo-tagline-dark.png?v=3');
-    const bvsGoldTex       = loadLogoTex('bvs-logo-gold.png');
-    const bvsHaloTex       = loadLogoTex('bvs-logo-bronze-halo.png?v=3');
-    const bvsHaloAddTex    = loadLogoTex('bvs-logo-bronze-halo-add.png?v=3');
-    const bvsEdgeTex       = loadLogoTex('bvs-logo-bronze-edge.png?v=3');
+    const bvsTaglineTex    = loadLogoTex('bvs-logo-tagline-dark.png?v=7');
+    const bvsHaloTex       = loadLogoTex('bvs-logo-bronze-halo.png?v=7');
+    const bvsHaloAddTex    = loadLogoTex('bvs-logo-bronze-halo-add.png?v=7');
+    const bvsEdgeTex       = loadLogoTex('bvs-logo-bronze-edge.png?v=7');
 
-    // Photorealistic Multi-Tone CNC-Cut Wooden World Map Textures (Reception SW Angled Wall)
-    const worldMapFaceTex   = loadLogoTex('world-map-wood-face.png?v=1');
-    const worldMapEdgeTex   = loadLogoTex('world-map-wood-edge.png?v=1');
-    const worldMapHaloTex   = loadLogoTex('world-map-wood-halo.png?v=1');
-    const worldMapShadowTex = loadLogoTex('world-map-wood-shadow.png?v=1');
-    const worldMapBumpTex   = texLoader.load('world-map-wood-bump.png?v=1');
+    // Photorealistic Multi-Tone CNC-Cut Wooden World Map Textures (Reception SW Angled Wall — UNLIT)
+    const worldMapFaceTex   = loadLogoTex('world-map-wood-face.png?v=7');
+    const worldMapEdgeTex   = loadLogoTex('world-map-wood-edge.png?v=7');
+    const worldMapShadowTex = loadLogoTex('world-map-wood-shadow.png?v=7');
+    const worldMapBumpTex   = texLoader.load('world-map-wood-bump.png?v=7');
     worldMapBumpTex.anisotropy = 8;
 
     let bvsSignLedMeshes = [];
 
     // Reusable 3D Brushed Antique Bronze Side-Lit 3000K LED Channel-Letter Signage Builder:
-    // - Sculpted 3D beveled brushed bronze double-chevron & "BVS GLOBAL" with bright warm 3000K backlit/side-lit halo
+    // - Realistic subtle 3000K backlit halo + deep brushed-bronze metallic 3D channel letters (zero blown-out neon!)
     // - Bold matte dark-charcoal unlit 3D cutout letters (ZERO LED glow) for "Government Relations - Since 2010"
-    // Facing local +Z; attach & rotate on any wall!
-    function createSideLitBvsSign(widthM, useGoldFace = false) {
+    function createSideLitBvsSign(widthM) {
       const aspect = 623 / 1371;
       const heightM = widthM * aspect;
       const sg = new THREE.Group();
 
-      // Layer 0a: Crisp inner 3000K warm cream-gold backlit LED halo behind Logo + "BVS GLOBAL" ONLY
+      // Layer 0a: Subtle realistic 3000K warm backlit wall-wash halo behind Logo + "BVS GLOBAL"
       const haloMat = new THREE.MeshBasicMaterial({
         map: bvsHaloTex,
+        color: 0xffe4b0,
         transparent: true,
-        opacity: 0.96,
+        opacity: 0.54,
         depthWrite: false,
         side: THREE.DoubleSide
       });
-      const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM * 1.02, heightM * 1.02), haloMat);
+      const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM * 1.015, heightM * 1.015), haloMat);
       haloMesh.position.z = 0.002;
       sg.add(haloMesh);
       bvsSignLedMeshes.push(haloMesh);
 
-      // Layer 0b: Soft additive 3000K warm LED wall-wash bloom
+      // Layer 0b: Gentle warm additive rim bloom
       const haloAddMat = new THREE.MeshBasicMaterial({
         map: bvsHaloAddTex,
+        color: 0xffd27d,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.22,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide
       });
-      const haloAddMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM * 1.04, heightM * 1.04), haloAddMat);
+      const haloAddMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM * 1.03, heightM * 1.03), haloAddMat);
       haloAddMesh.position.z = 0.003;
       sg.add(haloAddMesh);
       bvsSignLedMeshes.push(haloAddMesh);
 
-      // Layers 1..9: Dense 25mm thick glowing 3000K side-lit acrylic side-returns (Logo + "BVS GLOBAL" ONLY!)
+      // Layers 1..7: Crisp 24mm 3D acrylic side-returns with realistic warm-amber LED diffusion
       const edgeMat = new THREE.MeshBasicMaterial({
         map: bvsEdgeTex,
-        color: 0xfff0cc,
+        color: 0xf6d89c,
         transparent: true,
-        opacity: 1.0,
+        opacity: 0.88,
         depthWrite: false,
         side: THREE.DoubleSide
       });
-      for (const dz of [0.005, 0.008, 0.011, 0.014, 0.017, 0.020, 0.023, 0.026, 0.029]) {
+      for (const dz of [0.005, 0.009, 0.013, 0.017, 0.021, 0.025, 0.028]) {
         const edgeLayer = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), edgeMat);
         edgeLayer.position.z = dz;
         sg.add(edgeLayer);
         bvsSignLedMeshes.push(edgeLayer);
       }
 
-      // Layer 10: Sculpted 3D Brushed Antique Bronze beveled metal front face cap at z = 0.031m (31mm proud 3D channel letters!)
+      // Layer 8: Realistic Sculpted 3D Brushed Antique Bronze beveled metal front face cap at z = 0.031m
       const frontMat = new THREE.MeshStandardMaterial({
-        map: useGoldFace ? bvsGoldTex : bvsMainFaceTex,
-        bumpMap: useGoldFace ? null : bvsBronzeBumpTex,
-        bumpScale: useGoldFace ? 0 : 0.014,
+        map: bvsMainFaceTex,
+        bumpMap: bvsBronzeBumpTex,
+        bumpScale: 0.018,
         transparent: true,
         alphaTest: 0.18,
-        roughness: useGoldFace ? 0.25 : 0.28,
-        metalness: useGoldFace ? 0.85 : 0.36,
+        roughness: 0.26,
+        metalness: 0.58,
         side: THREE.DoubleSide
       });
       const frontMesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), frontMat);
@@ -2476,7 +2492,6 @@
 
     const fWalnut = new THREE.MeshStandardMaterial({ map: walnutTexSet.map, bumpMap: walnutTexSet.bumpMap, bumpScale: 0.0045, roughness: 0.38, metalness: 0.05 });
     const fWalnutEdge = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.46, metalness: 0.06 });
-    const fCarvedWood = new THREE.MeshStandardMaterial({ color: 0xb67a44, roughness: 0.58, metalness: 0.05 });
     const fLightWood = new THREE.MeshStandardMaterial({ map: lightOakSet.map, bumpMap: lightOakSet.bumpMap, bumpScale: 0.0038, roughness: 0.44, metalness: 0.04 });
     const fWorkstationWood = new THREE.MeshStandardMaterial({ map: workOakSet.map, bumpMap: workOakSet.bumpMap, bumpScale: 0.004, roughness: 0.42, metalness: 0.04 });
     const fOakEdgeMat = new THREE.MeshStandardMaterial({ color: 0x8b5e34, roughness: 0.50, metalness: 0.04 });
@@ -2485,9 +2500,6 @@
     const fAlumTrimMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.26, metalness: 0.84 });
     const fDarkChrome  = new THREE.MeshStandardMaterial({ color: 0x2a313c, roughness: 0.24, metalness: 0.82 });
 
-    function createStandardWoodTexture() {
-      return workOakSet.map;
-    }
     const fWhiteTop = new THREE.MeshStandardMaterial({ color: 0xf4f7fa, roughness: 0.26, metalness: 0.05 });
     const fBlackMetal = new THREE.MeshStandardMaterial({ color: 0x1c2128, roughness: 0.34, metalness: 0.72 });
     const fLeather = new THREE.MeshStandardMaterial({ color: 0x22262e, bumpMap: leatherBump, bumpScale: 0.0022, roughness: 0.46, metalness: 0.08 });
@@ -2495,7 +2507,6 @@
     const fDivider = new THREE.MeshStandardMaterial({ color: 0x1e569b, bumpMap: fabricBump, bumpScale: 0.0035, roughness: 0.88, metalness: 0.02 }); // Woven royal-blue acoustic PET desk divider
     const fScreen = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.12, metalness: 0.45 });
     const fLedOffMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, metalness: 0.1 });
-    const fGlobeOffMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.05 });
 
     // Procedural glowing office screen textures (for Workstations ON/OFF switch!)
     function createScreenTex(mode = 'workstation') {
@@ -2798,43 +2809,6 @@
       furnitureGroup.add(g);
     }
 
-    function createMonitor(parent, x, y, z, rotY = 0) {
-      const mg = new THREE.Group();
-      mg.position.set(x, y, z);
-      mg.rotation.y = rotY;
-      // Sleek cast-aluminum V-footprint stand + tilted ergonomic riser arm
-      for (const ang of [-0.52, 0.52]) {
-        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.008, 0.022), fDarkChrome);
-        foot.position.set(Math.sin(ang) * 0.065, 0.004, Math.cos(ang) * 0.035);
-        foot.rotation.y = ang;
-        mg.add(foot);
-      }
-      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.22, 0.018), fDarkChrome);
-      spine.position.set(0, 0.11, -0.032);
-      spine.rotation.x = 0.12;
-      mg.add(spine);
-      // Ultra-slim 24" borderless IPS monitor panel + metallic lower chin bar
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.545, 0.325, 0.014), fBlackMetal);
-      chassis.position.set(0, 0.285, 0);
-      chassis.castShadow = true;
-      mg.add(chassis);
-      const rearBump = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.014), fDarkChrome);
-      rearBump.position.set(0, 0.27, -0.012);
-      mg.add(rearBump);
-      const chin = new THREE.Mesh(new THREE.BoxGeometry(0.545, 0.014, 0.016), fAlumTrimMat);
-      chin.position.set(0, 0.128, 0.001);
-      mg.add(chin);
-      const pwrDot = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 6, 6), fLedBlue);
-      pwrDot.position.set(0.24, 0.128, 0.010);
-      mg.add(pwrDot);
-      // Glowing live desktop display on monitor front face (+Z faces seated user!)
-      const display = new THREE.Mesh(new THREE.PlaneGeometry(0.530, 0.298), fScreenWorkOn);
-      display.position.set(0, 0.291, 0.008);
-      registerPowerScreen(display, fScreenWorkOn, fScreen);
-      mg.add(display);
-      parent.add(mg);
-    }
-
     function createDesk(x, z, w, d, rotY = 0, topMat = fWalnut, withMonitor = true, withModesty = true) {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
@@ -3033,21 +3007,6 @@
       pil.rotation.set(-0.22, 0.38, -0.15);
       pil.castShadow = true;
       g.add(pil);
-      furnitureGroup.add(g);
-    }
-
-    function createPlant(x, z, scale = 1.0) {
-      const g = new THREE.Group();
-      g.position.set(x, 0, z);
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.14 * scale, 0.36 * scale, 16), fPot);
-      pot.position.y = 0.18 * scale;
-      pot.castShadow = true;
-      g.add(pot);
-      const foliage = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32 * scale, 1), fPlant);
-      foliage.position.y = 0.68 * scale;
-      foliage.scale.set(1, 1.35, 1);
-      foliage.castShadow = true;
-      g.add(foliage);
       furnitureGroup.add(g);
     }
 
@@ -3941,18 +3900,15 @@
       }
 
       // 3. Official BVS Global Brushed Antique Bronze 3D Side-Lit 3000K LED Channel-Letter Logo centered on the Reception wall
-      // (Warm 3000K side-lit/backlit LED on Double Chevrons + "BVS GLOBAL" ONLY; "Government Relations - Since 2010" unlit matte charcoal!)
       const logoCenterY = Math.min(1.82, ceilingH - 0.74);
-      const recBvsSign = createSideLitBvsSign(1.18, false);
+      const recBvsSign = createSideLitBvsSign(1.18);
       recBvsSign.rotation.y = -Math.PI / 2;
       recBvsSign.position.set(-0.034, logoCenterY, 0);
       dwGroup.add(recBvsSign);
-      // Twin bright warm 3000K LED wall-wash emitters positioned along the upper Logo + "BVS GLOBAL" row
-      for (const lz of [-0.34, 0.34]) {
-        const logoWash = new THREE.PointLight(0xffcf72, 2.0, 2.4, 1.9);
-        logoWash.position.set(-0.18, logoCenterY + 0.05, lz);
-        dwGroup.add(logoWash);
-      }
+      // Balanced soft warm 3000K accent wash so brushed bronze catches realistic sheen without blowing out the stone wall
+      const logoWash = new THREE.PointLight(0xffd89b, 0.85, 2.2, 2.0);
+      logoWash.position.set(-0.24, logoCenterY + 0.08, 0);
+      dwGroup.add(logoWash);
       receptionWallGroup.add(dwGroup);
 
       // 4. DESIGNER SUSPENDED BLACK ROD + SCULPTURAL GOLD SINE-WAVE CHANDELIER (in receptionChandelierGroup -> toggles with Fixtures!)
@@ -5040,11 +4996,11 @@
         const mapW = 3.16;
         const mapH = mapW * (900 / 1600); // 1.778m tall exact 16:9 realistic coastlines!
 
-        // Layer 0: Subtle natural wall contact drop shadow offset slightly down-right
+        // Layer 0: Subtle natural wall contact drop shadow offset slightly down-right (NO lighting / NO backlit halo on World Map!)
         const mapShadowMat = new THREE.MeshBasicMaterial({
           map: worldMapShadowTex,
           transparent: true,
-          opacity: 0.72,
+          opacity: 0.62,
           depthWrite: false,
           side: THREE.DoubleSide
         });
@@ -5052,35 +5008,7 @@
         mapShadow.position.set(0.012, -0.014, 0.002);
         mapGroup.add(mapShadow);
 
-        // Layer 1a: Crisp organic warm 3000K LED backlit wall-wash halo radiating behind EVERY coastline & island!
-        const mapHaloMat = new THREE.MeshBasicMaterial({
-          map: worldMapHaloTex,
-          transparent: true,
-          opacity: 0.88,
-          depthWrite: false,
-          side: THREE.DoubleSide
-        });
-        const mapHalo = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapHaloMat);
-        mapHalo.position.z = 0.004;
-        mapGroup.add(mapHalo);
-        bvsSignLedMeshes.push(mapHalo);
-
-        // Layer 1b: Subtle warm golden additive glow bloom around landmasses
-        const mapHaloAddMat = new THREE.MeshBasicMaterial({
-          map: worldMapHaloTex,
-          color: 0xffd584,
-          transparent: true,
-          opacity: 0.42,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          side: THREE.DoubleSide
-        });
-        const mapHaloAdd = new THREE.Mesh(new THREE.PlaneGeometry(mapW, mapH), mapHaloAddMat);
-        mapHaloAdd.position.z = 0.005;
-        mapGroup.add(mapHaloAdd);
-        bvsSignLedMeshes.push(mapHaloAdd);
-
-        // Layers 2..10: 9 stacked darkened CNC laser-cut wood plank side-return layers (22mm real 3D physical thickness off the wall!)
+        // Layers 1..7: Stacked darkened CNC laser-cut wood plank side-return layers (22mm real 3D physical thickness off the wall!)
         const mapEdgeMat = new THREE.MeshStandardMaterial({
           map: worldMapEdgeTex,
           transparent: true,
@@ -6252,9 +6180,10 @@
       mepEmergOpenGroup.clear();
 
       // 1) 40×40 cm (0.40 × 0.40 m) AC SUPPLY & RETURN DIFFUSER GRILLS IN EVERY SINGLE ROOM!
+      // (Open area uses identical uniform 4-way gray 40×40cm grills for all supply & return units!)
       function addAcDiffuser40x40(x, z, rotY = 0, isReturn = false) {
         const inOpen = isInOpenCeilingZone(x, z);
-        const g = createDiffuser40x40Mesh(isReturn, inOpen ? mepGrayGrillMat : mepWhiteMat, mepDarkPlenum);
+        const g = createDiffuser40x40Mesh(inOpen ? false : isReturn, inOpen ? mepGrayGrillMat : mepWhiteMat, mepDarkPlenum);
         g.position.set(x, inOpen ? 2.74 : (ceilingH - 0.007), z);
         g.rotation.y = rotY;
         (inOpen ? mepAcOpenGroup : mepAcEncGroup).add(g);
@@ -6923,17 +6852,17 @@
       addOpenSupplyDiffuser( 2.900,  -5.312, 0, [[ 2.900, -2.02], [ 2.900,  -5.312]], 3.02);
       addOpenSupplyDiffuser( 2.184,  -0.444, 0, [[ 2.184, -2.02], [ 2.184,  -0.444]], 3.01);
 
-      // 7 Open-Ceiling Gray 40×40cm Return Air Plenum Grills!
+      // 7 Open-Ceiling Gray 40×40cm Return Air Plenum Grills (identical uniform 4-way gray grill style & 2.74m height as supply grills!)
       for (const [rx, rz] of [
         [ 2.645,  -2.924], [-0.133, -10.494], [ 3.450, -10.086],
         [-2.781,  -8.400], [ 1.388,  -7.908], [-3.055,  -5.989],
         [-0.768,  -3.024]
       ]) {
-        const ry = 2.76;
+        const ry = 2.74;
         const pBox = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.13, 0.35), ocGiDuctMat);
         pBox.position.set(rx, ry + 0.072, rz);
         openCeilingGroup.add(pBox);
-        const rGrill = createDiffuser40x40Mesh(true, ocGrillGray, ocDarkPlenum);
+        const rGrill = createDiffuser40x40Mesh(false, ocGrillGray, ocDarkPlenum);
         rGrill.position.set(rx, ry, rz);
         ocAcGrillsSubGroup.add(rGrill);
         addHangerRod(rx - 0.17, rz - 0.17, ry + 0.13, roofH, 0.004, ocRodMat);
@@ -7852,6 +7781,7 @@
 
     function syncCeilingHeight(h) {
       if (ceilingMesh) ceilingMesh.position.y = h;
+      renderer.shadowMap.needsUpdate = true;
     }
 
     const mepState = {
@@ -7996,8 +7926,28 @@
       }
     });
 
-    // Show icon dock on initial load, then auto-hide smoothly after 7.0s (or immediately on drag)
-    scheduleHideDock(7000);
+    // Auto-hide icon dock quickly on initial load (2.2s) for unobstructed full-screen 3D!
+    scheduleHideDock(2200);
+
+    // Full Screen View Toggle Button & Keyboard Shortcut (F)
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const fsLabel = document.getElementById('fs-label');
+    function syncFullscreenUI() {
+      const isFs = !!document.fullscreenElement;
+      if (btnFullscreen) btnFullscreen.classList.toggle('walk-accent', isFs);
+      if (fsLabel) fsLabel.textContent = isFs ? 'Exit Full' : 'Full Screen';
+    }
+    if (btnFullscreen) {
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+          if (!menuPinned) hideIconDock();
+        } else {
+          (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+        }
+      });
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
 
     // Independent One-Tap Element Toggles
     function bindIconToggle(btnId, onToggle) {
@@ -8094,6 +8044,7 @@
       for (const item of doorPivots) {
         item.pivot.rotation.y = item.swingSign * rad;
       }
+      renderer.shadowMap.needsUpdate = true;
     }
 
     doorInput.addEventListener('input', (e) => {
@@ -8615,11 +8566,23 @@
       }
     });
 
-    // Keyboard shortcuts (M toggles top menu; Esc exits Walkthrough; Space pauses; WASD/Arrows walk)
+    // Smooth Mouse Wheel / Trackpad Scroll Glide in Walkthrough (forward & backward!)
+    renderer.domElement.addEventListener('wheel', (e) => {
+      if (!wtActive) return;
+      e.preventDefault();
+      const delta = THREE.MathUtils.clamp(-e.deltaY * 0.012, -2.4, 2.4);
+      wtWheelVel = THREE.MathUtils.clamp(wtWheelVel + delta * 1.4, -3.6, 3.6);
+    }, { passive: false });
+
+    // Keyboard shortcuts (M toggles top menu; F toggles Full Screen; Esc exits Walkthrough; Space pauses; WASD/Arrows walk)
     window.addEventListener('keydown', (e) => {
       if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) {
         if (iconDock.classList.contains('auto-hidden')) showIconDock(true, 6000);
         else { menuPinned = false; updatePinUI(); hideIconDock(); }
+        return;
+      }
+      if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey) {
+        if (btnFullscreen) btnFullscreen.click();
         return;
       }
       if (!wtActive) return;
