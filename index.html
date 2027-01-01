@@ -130,12 +130,13 @@
     #icon-dock {
       pointer-events: auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       gap: 4px;
       padding: 6px 8px;
       width: fit-content;
-      max-width: 100%;
+      max-width: min(96vw, 1280px);
       min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
@@ -471,7 +472,7 @@
       .pill-btn { padding: 5px 8px; font-size: 11px; gap: 4px; }
       .pill-btn svg { width: 14px; height: 14px; }
       .pill-btn .lbl-hide-sm { display: none; }
-      #icon-dock { width: 100%; max-width: 100%; padding: 5px 6px; }
+      #icon-dock { width: 100%; max-width: 100%; padding: 5px 6px; flex-wrap: nowrap; justify-content: flex-start; }
       .ico-btn { min-width: 48px; height: 44px; font-size: 9.5px; padding: 4px 5px; }
       .ico-btn svg { width: 16px; height: 16px; }
       #walkthrough-bar { padding: 8px 10px 9px; gap: 6px; }
@@ -617,11 +618,54 @@
         </svg>
         <span>Power</span>
       </button>
-      <button id="ico-mep" class="ico-btn" data-on="0" title="Show / Hide Firefighting, Fire Alarm & HVAC Vents (Off by Default)">
+      <button id="ico-ac" class="ico-btn" data-on="0" title="Enable / Disable 40x40cm AC Diffuser Grills in All Rooms">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22c4-2 6-5.5 6-9.5 0-3-1.5-5.5-3.5-7.5-.5 2-1.5 3-2.5 3.5 0-2.5-1-5-3-6.5-1.5 2.5-3 5-3 8.5 0 4.5 2 8.5 6 11.5z"></path>
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+          <rect x="10.5" y="10.5" width="3" height="3"></rect>
         </svg>
-        <span>Fire/AC</span>
+        <span>AC Grills</span>
+      </button>
+      <button id="ico-thermo" class="ico-btn" data-on="0" title="Enable / Disable Wall Digital AC Thermostats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+        </svg>
+        <span>Thermo</span>
+      </button>
+      <button id="ico-sprinkler" class="ico-btn" data-on="0" title="Enable / Disable Real-Size Ceiling Fire Sprinklers & FM-200">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="3" x2="16" y2="3"></line>
+          <line x1="12" y1="3" x2="12" y2="10"></line>
+          <line x1="7" y1="10" x2="17" y2="10"></line>
+          <line x1="8" y1="14" x2="6" y2="19"></line>
+          <line x1="12" y1="14" x2="12" y2="20"></line>
+          <line x1="16" y1="14" x2="18" y2="19"></line>
+        </svg>
+        <span>Sprinkler</span>
+      </button>
+      <button id="ico-detector" class="ico-btn" data-on="0" title="Enable / Disable Real-Size Smoke Detectors & Fire Alarm FACP/MCP">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 6h14l-1.5 5h-11L5 6z"></path>
+          <circle cx="12" cy="13" r="1.5"></circle>
+          <path d="M8.5 17.5a5 5 0 0 0 7 0"></path>
+        </svg>
+        <span>Detectors</span>
+      </button>
+      <button id="ico-exting" class="ico-btn" data-on="0" title="Enable / Disable Fire Extinguishers (ABC & CO2) & Safety Signs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5"></path>
+          <path d="M9 10a3 3 0 0 1 6 0v9a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-9z"></path>
+          <path d="M15 5h3l2 2"></path>
+        </svg>
+        <span>Exting.</span>
+      </button>
+      <button id="ico-emerg" class="ico-btn" data-on="0" title="Enable / Disable Emergency Lights & Illuminated EXIT Signs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+          <path d="M10 12h6"></path>
+          <path d="M13 9l3 3-3 3"></path>
+        </svg>
+        <span>Exit/Emg</span>
       </button>
       <button id="ico-screens" class="ico-btn is-on" data-on="1" title="Turn Workstation Monitors & TV ON / OFF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -699,6 +743,7 @@
         <input id="door-angle" type="range" min="0" max="90" step="5" value="35" />
       </div>
       <button id="btn-doors" class="pop-btn">Close Doors</button>
+      <button id="btn-all-mep" class="pop-btn">Enable All MEP Systems</button>
     </div>
   </div>
 
@@ -1478,12 +1523,35 @@
     const wallDesignGroup = new THREE.Group();
     const receptionWallGroup = new THREE.Group();      // Reception feature wall + BVS Global logo (toggled with Wall Panels!)
     const electricalGroup = new THREE.Group();
-    const mepGroup = new THREE.Group();                // Firefighting, Fire Alarm & HVAC Ceiling/Wall MEP systems
-    const mepWallGroup = new THREE.Group();            // Always visible when Fire/AC is ON (extinguishers, alarms, EXIT signs, thermostats)
-    const mepCeilingGroup = new THREE.Group();         // Ceiling HVAC vents, sprinklers & smoke detectors (auto-shown whenever ceiling is visible in Walkthrough / interior views!)
-    const openCeilingGroup = new THREE.Group();        // Workstation exposed 3.20m gray open ceiling + 1:1 CAD FCUs, ducts, CHW/condensate piping, firefighting, fire alarm & lighting drops (Walkthrough ONLY!)
+    const mepGroup = new THREE.Group();                // Master MEP container (sub-groups toggle independently from top menu!)
+    const mepWallGroup = new THREE.Group();            // Legacy alias container
+    const mepCeilingGroup = new THREE.Group();         // Legacy alias container
+    const mepAcEncGroup        = new THREE.Group();    // 40x40cm AC Diffusers in enclosed 2.70m rooms
+    const mepAcOpenGroup       = new THREE.Group();    // 40x40cm Gray AC Diffusers in Open Workspace (when outside Walkthrough)
+    const mepThermoGroup       = new THREE.Group();    // Wall Digital AC Thermostats (TR-1..TR-3)
+    const mepSprinklerEncGroup = new THREE.Group();    // Real-Size Ceiling Fire Sprinklers & FM-200 in enclosed rooms
+    const mepSprinklerOpenGroup= new THREE.Group();    // Real-Size Ceiling Fire Sprinklers in Open Workspace (when outside Walkthrough)
+    const mepDetectorEncGroup  = new THREE.Group();    // Real-Size Optical Smoke Detectors + Main-Door FACP/MCP/Sounder
+    const mepDetectorOpenGroup = new THREE.Group();    // Real-Size Optical Smoke Detectors in Open Workspace (when outside Walkthrough)
+    const mepExtingGroup       = new THREE.Group();    // Wall Fire Extinguishers (ABC & CO2) + DCD Safety Signs
+    const mepEmergEncGroup     = new THREE.Group();    // Illuminated EXIT Signs + 3-Hr Emergency Downlights + EM-TS Key Switch
+    const mepEmergOpenGroup    = new THREE.Group();    // Open Workspace 3-Hr Emergency Downlights (when outside Walkthrough)
+    // Sub-groups inside openCeilingGroup so menu toggles also enable/disable Open-Ceiling grills, sprinklers, detectors & emergency lights live!
+    const ocAcGrillsSubGroup   = new THREE.Group();
+    const ocSprinklerSubGroup  = new THREE.Group();
+    const ocDetectorSubGroup   = new THREE.Group();
+    const ocEmergSubGroup      = new THREE.Group();
+    const openCeilingGroup = new THREE.Group();        // Workstation exposed 3.20m gray open ceiling + gray ducts, gray grills, piping & conduits (Walkthrough ONLY!)
     openCeilingGroup.visible = false;
-    mepGroup.add(mepWallGroup, mepCeilingGroup);
+    mepGroup.add(
+      mepWallGroup, mepCeilingGroup,
+      mepAcEncGroup, mepAcOpenGroup,
+      mepThermoGroup,
+      mepSprinklerEncGroup, mepSprinklerOpenGroup,
+      mepDetectorEncGroup, mepDetectorOpenGroup,
+      mepExtingGroup,
+      mepEmergEncGroup, mepEmergOpenGroup
+    );
     const OPEN_ROOF_H = 3.20;
     const OPEN_CEIL_POLY_XZ = [
       [-4.073, -11.503],
@@ -2058,204 +2126,374 @@
 
 
     // --- 3D Fixtures: Toilet Wash Basin (WC Removed) + Pantry Washing Area Dual-Wall Counter Slabs ---
-    const porcelainMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.15, metalness: 0.05 });
-    const cabinetMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.65, metalness: 0.05 });
-    const cabinetDoorMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.50, metalness: 0.04 });
-    const counterTopMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.25, metalness: 0.08 });
-    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.12, metalness: 0.95 });
-    const basinDarkMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.3, metalness: 0.75 });
-    const mirrorGlassMat = new THREE.MeshStandardMaterial({ color: 0xdce7f2, roughness: 0.05, metalness: 0.88 });
+    const porcelainMat = new THREE.MeshStandardMaterial({ color: 0xf9fbfd, roughness: 0.11, metalness: 0.04 });
+    const cabinetMat = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.58, metalness: 0.05 });
+    const cabinetDoorMat = new THREE.MeshStandardMaterial({ color: 0xf4f7fa, roughness: 0.42, metalness: 0.04 });
+    const counterTopMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.20, metalness: 0.06 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xeef2f7, roughness: 0.10, metalness: 0.96 });
+    const stainlessSinkMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.24, metalness: 0.88 });
+    const basinDarkMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.78 });
+    const plinthDarkMat = new THREE.MeshStandardMaterial({ color: 0x1e242c, roughness: 0.55, metalness: 0.35 });
+    const mirrorGlassMat = new THREE.MeshStandardMaterial({ color: 0xdce7f2, roughness: 0.04, metalness: 0.92 });
     const mirrorLedMat = new THREE.MeshBasicMaterial({ color: 0xffdf9e });
 
-    // 1. Toilet Room: Modern Vanity Wash Basin + Mixer Faucet + Backlit Mirror (replaces removed WC closet!)
+    function buildGooseneckMixerTap(radiusArch = 0.052, stemH = 0.11) {
+      const tap = new THREE.Group();
+      const esc = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.010, 18), chromeMat);
+      esc.position.y = 0.005;
+      tap.add(esc);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, stemH, 16), chromeMat);
+      body.position.y = stemH / 2 + 0.008;
+      tap.add(body);
+      const leverHub = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.024, 12), chromeMat);
+      leverHub.rotation.x = Math.PI / 2;
+      leverHub.position.set(0, 0.048, 0.016);
+      tap.add(leverHub);
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.055, 8), chromeMat);
+      pin.rotation.z = -0.35;
+      pin.position.set(0.012, 0.072, 0.024);
+      tap.add(pin);
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(radiusArch, 0.0095, 10, 22, Math.PI), chromeMat);
+      arch.position.set(radiusArch, stemH + 0.008, 0);
+      tap.add(arch);
+      const aerator = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.010, 0.016, 14), chromeMat);
+      aerator.position.set(radiusArch * 2, stemH, 0);
+      tap.add(aerator);
+      return tap;
+    }
+
+    // 1. Toilet Room: Modern Vanity Wash Basin + Gooseneck Mixer Faucet + Backlit Mirror (replaces removed WC closet!)
     // Mounted flush against West wall (x = -7.875) centered at z = 0.58 (clear of door swing tip at x = -7.123 and left-side wardrobe z >= 1.47!)
     const toiletBasinGroup = new THREE.Group();
     toiletBasinGroup.position.set(-7.872, 0, 0.58);
-    // Floating modern white vanity cabinet (0.42m deep along X × 0.72m wide along Z × 0.44m tall)
     const tbCab = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.44, 0.70), cabinetMat);
     tbCab.position.set(0.20, 0.60, 0);
     tbCab.castShadow = true;
     tbCab.receiveShadow = true;
     toiletBasinGroup.add(tbCab);
-    // Twin sleek vanity drawer fronts + chrome pulls facing +X
-    for (const dy of [0.50, 0.70]) {
-      const drw = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.18, 0.66), cabinetDoorMat);
-      drw.position.set(0.405, dy, 0);
+    // Shadow-gap reveal line + twin fluted/bevelled drawer fronts & sleek chrome edge pulls
+    const tbShadowLine = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.67), plinthDarkMat);
+    tbShadowLine.position.set(0.402, 0.60, 0);
+    toiletBasinGroup.add(tbShadowLine);
+    for (const dy of [0.495, 0.705]) {
+      const drw = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.185, 0.665), cabinetDoorMat);
+      drw.position.set(0.408, dy, 0);
+      drw.castShadow = true;
       toiletBasinGroup.add(drw);
-      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.014, 0.16), chromeMat);
-      pull.position.set(0.422, dy + 0.03, 0);
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.012, 0.20), chromeMat);
+      pull.position.set(0.424, dy + 0.068, 0);
       toiletBasinGroup.add(pull);
     }
-    // White marble/quartz vanity top slab at y = 0.85m
-    const tbTop = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.035, 0.74), counterTopMat);
-    tbTop.position.set(0.22, 0.835, 0);
+    // White quartz vanity top slab with chamfered under-lip at y = 0.85m
+    const tbTop = new THREE.Mesh(new THREE.BoxGeometry(0.445, 0.032, 0.745), counterTopMat);
+    tbTop.position.set(0.222, 0.836, 0);
     tbTop.castShadow = true;
     tbTop.receiveShadow = true;
     toiletBasinGroup.add(tbTop);
-    // Sculpted white porcelain oval counter-top wash basin bowl
-    const tbBowlOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.11, 24), porcelainMat);
+    // Sculpted white porcelain oval vessel wash basin with recessed bowl & chrome pop-up waste
+    const tbBowlOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.155, 0.115, 28, 1, true), porcelainMat);
     tbBowlOuter.scale.set(0.84, 1, 1.18);
-    tbBowlOuter.position.set(0.24, 0.90, 0);
+    tbBowlOuter.position.set(0.245, 0.908, 0);
     tbBowlOuter.castShadow = true;
     toiletBasinGroup.add(tbBowlOuter);
-    const tbBowlInner = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.02, 24), basinDarkMat);
-    tbBowlInner.scale.set(0.82, 1, 1.14);
-    tbBowlInner.position.set(0.24, 0.952, 0);
-    toiletBasinGroup.add(tbBowlInner);
-    // Chrome single-lever mixer faucet behind basin
-    const tbFaucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.017, 0.18, 14), chromeMat);
-    tbFaucetStem.position.set(0.07, 0.94, 0);
-    toiletBasinGroup.add(tbFaucetStem);
-    const tbFaucetSpout = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.018, 0.022), chromeMat);
-    tbFaucetSpout.position.set(0.13, 1.01, 0);
-    toiletBasinGroup.add(tbFaucetSpout);
-    // Backlit architectural vanity mirror flush on West wall above basin (y = 1.16 .. 1.88m)
-    const tbMirrorLed = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.74, 0.64), mirrorLedMat);
+    const tbBowlRim = new THREE.Mesh(new THREE.TorusGeometry(0.192, 0.008, 10, 28), porcelainMat);
+    tbBowlRim.rotation.x = Math.PI / 2;
+    tbBowlRim.scale.set(0.84, 1.18, 1);
+    tbBowlRim.position.set(0.245, 0.964, 0);
+    toiletBasinGroup.add(tbBowlRim);
+    const tbBowlBase = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.145, 0.018, 24), porcelainMat);
+    tbBowlBase.scale.set(0.82, 1, 1.15);
+    tbBowlBase.position.set(0.245, 0.862, 0);
+    toiletBasinGroup.add(tbBowlBase);
+    const tbDrain = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 16), chromeMat);
+    tbDrain.position.set(0.245, 0.873, 0);
+    toiletBasinGroup.add(tbDrain);
+    // Curved chrome gooseneck basin mixer tap + ceramic soap pump dispenser
+    const tbTap = buildGooseneckMixerTap(0.048, 0.13);
+    tbTap.position.set(0.068, 0.852, 0);
+    toiletBasinGroup.add(tbTap);
+    const tbSoap = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.030, 0.11, 16), porcelainMat);
+    tbSoap.position.set(0.12, 0.905, 0.27);
+    toiletBasinGroup.add(tbSoap);
+    const tbPump = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.010, 0.032, 10), chromeMat);
+    tbPump.position.set(0.12, 0.972, 0.27);
+    toiletBasinGroup.add(tbPump);
+    // Backlit architectural vanity mirror with slim anodized black frame flush on West wall
+    const tbMirrorLed = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.76, 0.66), mirrorLedMat);
     tbMirrorLed.position.set(0.008, 1.52, 0);
     toiletBasinGroup.add(tbMirrorLed);
-    const tbMirror = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.70, 0.60), mirrorGlassMat);
-    tbMirror.position.set(0.020, 1.52, 0);
+    const tbMirrorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.715, 0.615), plinthDarkMat);
+    tbMirrorFrame.position.set(0.018, 1.52, 0);
+    toiletBasinGroup.add(tbMirrorFrame);
+    const tbMirror = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.695, 0.595), mirrorGlassMat);
+    tbMirror.position.set(0.021, 1.52, 0);
     toiletBasinGroup.add(tbMirror);
     furnitureGroup.add(toiletBasinGroup);
 
     // 2. Pantry Inside Washing Area (X: -6.27..-4.17, Z: 0.005..2.055) — BOTH Opposite Walls Have Full Counter Slabs!
-    // 2a) South Wall Sink Countertop Slab, Base Cabinet, Stainless Steel Basin & Gooseneck Faucet
+    // 2a) South Wall Sink Countertop Slab, Paneled Base Cabinet, Deep Recessed Stainless Sink & Gooseneck Mixer
     const cW = 2.0886;
     const cD = 0.5949;
     const cCx = -5.2215;
     const cCz = 1.7532;
     const counterH = 0.85;
+    const sinkCx = -5.38;
+    const sinkW = 0.52, sinkD = 0.38, sinkDepth = 0.16;
 
-    const cabinet = new THREE.Mesh(new THREE.BoxGeometry(cW - 0.04, counterH - 0.04, cD - 0.04), cabinetMat);
-    cabinet.position.set(cCx, (counterH - 0.04) / 2, cCz);
+    // Recessed toe-kick plinth + South base cabinet carcass + 4 architectural doors facing North (-Z)
+    const sKick = new THREE.Mesh(new THREE.BoxGeometry(cW - 0.06, 0.08, cD - 0.08), plinthDarkMat);
+    sKick.position.set(cCx, 0.04, cCz + 0.02);
+    furnitureGroup.add(sKick);
+    const cabinet = new THREE.Mesh(new THREE.BoxGeometry(cW - 0.03, counterH - 0.12, cD - 0.04), cabinetMat);
+    cabinet.position.set(cCx, 0.08 + (counterH - 0.12) / 2, cCz);
     cabinet.castShadow = true;
     cabinet.receiveShadow = true;
     furnitureGroup.add(cabinet);
+    {
+      const sDoorCount = 4;
+      const sSpan = cW - 0.06;
+      const sDoorW = sSpan / sDoorCount - 0.012;
+      const sFrontZ = cCz - cD / 2 + 0.014;
+      for (let i = 0; i < sDoorCount; i++) {
+        const dx = (cCx - sSpan / 2) + (i + 0.5) * (sSpan / sDoorCount);
+        const door = new THREE.Mesh(new THREE.BoxGeometry(sDoorW, counterH - 0.14, 0.018), cabinetDoorMat);
+        door.position.set(dx, 0.08 + (counterH - 0.12) / 2, sFrontZ);
+        door.castShadow = true;
+        furnitureGroup.add(door);
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.012, 0.018), chromeMat);
+        pull.position.set(dx, counterH - 0.13, sFrontZ - 0.014);
+        furnitureGroup.add(pull);
+      }
+    }
 
-    const counterTop = new THREE.Mesh(new THREE.BoxGeometry(cW, 0.04, cD), counterTopMat);
-    counterTop.position.set(cCx, counterH - 0.02, cCz);
-    counterTop.castShadow = true;
-    counterTop.receiveShadow = true;
-    furnitureGroup.add(counterTop);
+    // Segmented countertop around the recessed stainless sink bowl so you look DOWN into a real deep sink basin!
+    const leftSlabW = (sinkCx - sinkW / 2) - (cCx - cW / 2);
+    const rightSlabW = (cCx + cW / 2) - (sinkCx + sinkW / 2);
+    if (leftSlabW > 0.02) {
+      const lSlab = new THREE.Mesh(new THREE.BoxGeometry(leftSlabW, 0.038, cD), counterTopMat);
+      lSlab.position.set((cCx - cW / 2) + leftSlabW / 2, counterH - 0.019, cCz);
+      lSlab.castShadow = true; lSlab.receiveShadow = true;
+      furnitureGroup.add(lSlab);
+    }
+    if (rightSlabW > 0.02) {
+      const rSlab = new THREE.Mesh(new THREE.BoxGeometry(rightSlabW, 0.038, cD), counterTopMat);
+      rSlab.position.set((sinkCx + sinkW / 2) + rightSlabW / 2, counterH - 0.019, cCz);
+      rSlab.castShadow = true; rSlab.receiveShadow = true;
+      furnitureGroup.add(rSlab);
+    }
+    const frontRimD = (cD - sinkD) / 2;
+    for (const zOff of [-(sinkD / 2 + frontRimD / 2), (sinkD / 2 + frontRimD / 2)]) {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(sinkW + 0.004, 0.038, frontRimD), counterTopMat);
+      strip.position.set(sinkCx, counterH - 0.019, cCz + zOff);
+      furnitureGroup.add(strip);
+    }
+    // Upstand backsplash along South tile wall
+    const sSplash = new THREE.Mesh(new THREE.BoxGeometry(cW, 0.08, 0.018), counterTopMat);
+    sSplash.position.set(cCx, counterH + 0.04, cCz + cD / 2 - 0.012);
+    furnitureGroup.add(sSplash);
 
-    // Stainless steel sink + drainboard on South slab
-    const sW = 1.0886;
-    const sCx = -5.1266;
-    const sinkPlate = new THREE.Mesh(new THREE.BoxGeometry(sW, 0.015, cD * 0.72), chromeMat);
-    sinkPlate.position.set(sCx, counterH + 0.008, cCz);
-    furnitureGroup.add(sinkPlate);
-
-    const basinRecess = new THREE.Mesh(new THREE.BoxGeometry(sW * 0.42, 0.018, cD * 0.54), basinDarkMat);
-    basinRecess.position.set(sCx - sW * 0.24, counterH + 0.01, cCz);
-    furnitureGroup.add(basinRecess);
-
-    const faucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.018, 0.22, 14), chromeMat);
-    faucetStem.position.set(sCx - sW * 0.24, counterH + 0.11, cCz + cD * 0.28);
-    furnitureGroup.add(faucetStem);
-    const faucetSpout = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 12), chromeMat);
-    faucetSpout.rotation.x = Math.PI / 2;
-    faucetSpout.position.set(sCx - sW * 0.24, counterH + 0.21, cCz + cD * 0.20);
-    furnitureGroup.add(faucetSpout);
+    // Deep recessed brushed stainless-steel undermount sink bowl + drainboard + gooseneck tap
+    const sinkBoxWalls = [
+      [sinkW, sinkDepth, 0.012, 0, -sinkD / 2],
+      [sinkW, sinkDepth, 0.012, 0,  sinkD / 2],
+      [0.012, sinkDepth, sinkD, -sinkW / 2, 0],
+      [0.012, sinkDepth, sinkD,  sinkW / 2, 0]
+    ];
+    for (const [bw, bh, bd, ox, oz] of sinkBoxWalls) {
+      const sw = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), stainlessSinkMat);
+      sw.position.set(sinkCx + ox, counterH - 0.03 - bh / 2, cCz + oz);
+      furnitureGroup.add(sw);
+    }
+    const sinkFloor = new THREE.Mesh(new THREE.BoxGeometry(sinkW, 0.012, sinkD), basinDarkMat);
+    sinkFloor.position.set(sinkCx, counterH - 0.03 - sinkDepth, cCz);
+    furnitureGroup.add(sinkFloor);
+    const sinkStrainer = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.034, 0.014, 18), chromeMat);
+    sinkStrainer.position.set(sinkCx, counterH - 0.025 - sinkDepth, cCz + 0.04);
+    furnitureGroup.add(sinkStrainer);
+    // Stainless steel perimeter flange + ribbed right-hand drainboard tray
+    const drainPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.008, sinkD + 0.02), stainlessSinkMat);
+    drainPlate.position.set(sinkCx + sinkW / 2 + 0.24, counterH + 0.004, cCz);
+    furnitureGroup.add(drainPlate);
+    for (let rg = -0.14; rg <= 0.14; rg += 0.046) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.005, 0.010), basinDarkMat);
+      rib.position.set(sinkCx + sinkW / 2 + 0.24, counterH + 0.009, cCz + rg);
+      furnitureGroup.add(rib);
+    }
+    const washTap = buildGooseneckMixerTap(0.068, 0.16);
+    washTap.rotation.y = -Math.PI / 2; // Arch pointing North (-Z) over sink bowl center
+    washTap.position.set(sinkCx, counterH, cCz + sinkD / 2 + 0.045);
+    furnitureGroup.add(washTap);
+    const washSoap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.10, 14), chromeMat);
+    washSoap.position.set(sinkCx - 0.18, counterH + 0.05, cCz + sinkD / 2 + 0.045);
+    furnitureGroup.add(washSoap);
 
     // 2b) Opposite North Wall Countertop Slab + Base Cabinet inside Washing Area (notched cleanly into CAD wall step z=0.105/0.005!)
     // Spans x = -6.00 .. -4.20 (front edge straight at z = 0.40 -> 1.06m clear walkway to South slab, zero door/archway obstruction!)
     {
       const nFrontZ = 0.40;
-      // East section (x = -5.373 .. -4.20, back wall z = 0.005 -> depth 0.395m)
       const nEastW = -4.20 - (-5.373);
       const nEastD = nFrontZ - 0.006;
       const nEastCx = (-5.373 + -4.20) / 2;
       const nEastCz = 0.006 + nEastD / 2;
-      const nEastCab = new THREE.Mesh(new THREE.BoxGeometry(nEastW - 0.02, counterH - 0.04, nEastD - 0.02), cabinetMat);
-      nEastCab.position.set(nEastCx, (counterH - 0.04) / 2, nEastCz);
+      const nKick = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.08, 0.24), plinthDarkMat);
+      nKick.position.set(-5.10, 0.04, 0.22);
+      furnitureGroup.add(nKick);
+      const nEastCab = new THREE.Mesh(new THREE.BoxGeometry(nEastW - 0.02, counterH - 0.12, nEastD - 0.02), cabinetMat);
+      nEastCab.position.set(nEastCx, 0.08 + (counterH - 0.12) / 2, nEastCz);
       nEastCab.castShadow = true; nEastCab.receiveShadow = true;
       furnitureGroup.add(nEastCab);
-      const nEastSlab = new THREE.Mesh(new THREE.BoxGeometry(nEastW, 0.04, nEastD), counterTopMat);
-      nEastSlab.position.set(nEastCx, counterH - 0.02, nEastCz);
+      const nEastSlab = new THREE.Mesh(new THREE.BoxGeometry(nEastW, 0.038, nEastD + 0.012), counterTopMat);
+      nEastSlab.position.set(nEastCx, counterH - 0.019, nEastCz + 0.006);
       nEastSlab.castShadow = true; nEastSlab.receiveShadow = true;
       furnitureGroup.add(nEastSlab);
 
-      // West stepped section (x = -6.00 .. -5.373, back wall z = 0.105 -> depth 0.295m, flush continuous front at z = 0.40!)
       const nWestW = -5.373 - (-6.00);
       const nWestD = nFrontZ - 0.106;
       const nWestCx = (-6.00 + -5.373) / 2;
       const nWestCz = 0.106 + nWestD / 2;
-      const nWestCab = new THREE.Mesh(new THREE.BoxGeometry(nWestW - 0.02, counterH - 0.04, nWestD - 0.02), cabinetMat);
-      nWestCab.position.set(nWestCx, (counterH - 0.04) / 2, nWestCz);
+      const nWestCab = new THREE.Mesh(new THREE.BoxGeometry(nWestW - 0.02, counterH - 0.12, nWestD - 0.02), cabinetMat);
+      nWestCab.position.set(nWestCx, 0.08 + (counterH - 0.12) / 2, nWestCz);
       nWestCab.castShadow = true; nWestCab.receiveShadow = true;
       furnitureGroup.add(nWestCab);
-      const nWestSlab = new THREE.Mesh(new THREE.BoxGeometry(nWestW, 0.04, nWestD), counterTopMat);
-      nWestSlab.position.set(nWestCx, counterH - 0.02, nWestCz);
+      const nWestSlab = new THREE.Mesh(new THREE.BoxGeometry(nWestW, 0.038, nWestD + 0.012), counterTopMat);
+      nWestSlab.position.set(nWestCx, counterH - 0.019, nWestCz + 0.006);
       nWestSlab.castShadow = true; nWestSlab.receiveShadow = true;
       furnitureGroup.add(nWestSlab);
 
-      // Clean 4-door cabinet front panels + brushed chrome handles facing South (+Z) into washing area
+      // Clean 4-door cabinet front panels + horizontal brushed chrome bar handles facing South (+Z)
       const nSpanX = -4.20 - (-6.00);
       const nDoorCount = 4;
       const nDoorW = (nSpanX - 0.06) / nDoorCount - 0.012;
       for (let i = 0; i < nDoorCount; i++) {
         const dx = -6.00 + 0.03 + (i + 0.5) * ((nSpanX - 0.06) / nDoorCount);
-        const door = new THREE.Mesh(new THREE.BoxGeometry(nDoorW, counterH - 0.12, 0.018), cabinetDoorMat);
-        door.position.set(dx, (counterH - 0.04) / 2, nFrontZ - 0.004);
+        const door = new THREE.Mesh(new THREE.BoxGeometry(nDoorW, counterH - 0.14, 0.018), cabinetDoorMat);
+        door.position.set(dx, 0.08 + (counterH - 0.12) / 2, nFrontZ - 0.004);
+        door.castShadow = true;
         furnitureGroup.add(door);
-        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.14, 0.018), chromeMat);
-        pull.position.set(dx + (i % 2 === 0 ? nDoorW * 0.34 : -nDoorW * 0.34), counterH - 0.24, nFrontZ + 0.010);
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.012, 0.018), chromeMat);
+        pull.position.set(dx, counterH - 0.13, nFrontZ + 0.012);
         furnitureGroup.add(pull);
       }
     }
 
 
     // =========================================================================
-    // 3D OFFICE FURNITURE (fitted to 1:1 CAD room dimensions from FP-312.dwg)
+    // 3D OFFICE FURNITURE — PHOTOREALISTIC PBR VENEERS, UPHOLSTERY & ERGONOMICS
+    // (1:1 CAD room dimensions & exact layout coordinates from FP-312.dwg)
     // =========================================================================
-    const fWalnut = new THREE.MeshStandardMaterial({ color: 0x6f472b, roughness: 0.45, metalness: 0.05 });
-    const fCarvedWood = new THREE.MeshStandardMaterial({ color: 0xb67a44, roughness: 0.62, metalness: 0.05 });
-    const fLightWood = new THREE.MeshStandardMaterial({ color: 0xc8a47e, roughness: 0.52, metalness: 0.04 });
-
-    // Procedural standard natural office oak wood-grain texture for all 30 workstation tabletops
-    function createStandardWoodTexture() {
+    function createWoodVeneerSet(baseRGB, grainRGB, cathedRGB, repX = 1, repY = 1) {
       const w = 512, h = 256;
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#c4925c';
-      ctx.fillRect(0, 0, w, h);
-      // Natural wood fiber streaks & subtle oak grain waves
+      const cCol = document.createElement('canvas'); cCol.width = w; cCol.height = h;
+      const cBmp = document.createElement('canvas'); cBmp.width = w; cBmp.height = h;
+      const ctx = cCol.getContext('2d');
+      const btx = cBmp.getContext('2d');
+      let seed = (baseRGB[0] * 131 + baseRGB[1] * 37 + baseRGB[2]) | 0;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
       for (let y = 0; y < h; y++) {
-        const wave = Math.sin(y * 0.12) * 8 + Math.cos(y * 0.31) * 5;
-        const delta = (Math.random() - 0.5) * 14 + wave;
-        const r = Math.min(255, Math.max(0, 194 + delta));
-        const g = Math.min(255, Math.max(0, 142 + delta * 0.85));
-        const b = Math.min(255, Math.max(0, 88 + delta * 0.65));
+        const wave = Math.sin(y * 0.13) * 7 + Math.cos(y * 0.34) * 4.5 + Math.sin(y * 0.78) * 2.2;
+        const n = (rnd() - 0.5) * 11 + wave;
+        const r = Math.min(255, Math.max(0, baseRGB[0] + n));
+        const g = Math.min(255, Math.max(0, baseRGB[1] + n * 0.84));
+        const b = Math.min(255, Math.max(0, baseRGB[2] + n * 0.66));
         ctx.fillStyle = `rgb(${r|0},${g|0},${b|0})`;
         ctx.fillRect(0, y, w, 1);
+        const bv = Math.min(255, Math.max(0, 128 + n * 2.6)) | 0;
+        btx.fillStyle = `rgb(${bv},${bv},${bv})`;
+        btx.fillRect(0, y, w, 1);
       }
-      // Subtle dark cathedral grain lines
-      ctx.strokeStyle = 'rgba(110, 68, 32, 0.20)';
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < 18; i++) {
-        const y0 = (i / 18) * h;
-        ctx.beginPath();
-        ctx.moveTo(0, y0);
-        ctx.bezierCurveTo(w * 0.33, y0 + (Math.random()-0.5)*16, w * 0.66, y0 + (Math.random()-0.5)*16, w, y0);
-        ctx.stroke();
+      // Fine open-pore wood vessel ticks & subtle cathedral grain arcs
+      ctx.strokeStyle = `rgba(${cathedRGB[0]},${cathedRGB[1]},${cathedRGB[2]},0.22)`;
+      btx.strokeStyle = 'rgba(72,72,72,0.34)';
+      ctx.lineWidth = 1.4; btx.lineWidth = 1.4;
+      for (let i = 0; i < 22; i++) {
+        const y0 = (i / 22) * h;
+        const c1 = y0 + (rnd() - 0.5) * 18, c2 = y0 + (rnd() - 0.5) * 18;
+        ctx.beginPath(); ctx.moveTo(0, y0); ctx.bezierCurveTo(w * 0.33, c1, w * 0.66, c2, w, y0); ctx.stroke();
+        btx.beginPath(); btx.moveTo(0, y0); btx.bezierCurveTo(w * 0.33, c1, w * 0.66, c2, w, y0); btx.stroke();
       }
-      const tex = new THREE.CanvasTexture(canvas);
+      ctx.fillStyle = `rgba(${grainRGB[0]},${grainRGB[1]},${grainRGB[2]},0.16)`;
+      for (let p = 0; p < 340; p++) {
+        const px = rnd() * w, py = rnd() * h, pl = 8 + rnd() * 26;
+        ctx.fillRect(px, py, pl, 1);
+      }
+      const map = new THREE.CanvasTexture(cCol);
+      const bumpMap = new THREE.CanvasTexture(cBmp);
+      map.wrapS = map.wrapT = bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(repX, repY); bumpMap.repeat.set(repX, repY);
+      map.colorSpace = THREE.SRGBColorSpace;
+      return { map, bumpMap };
+    }
+
+    function createFabricWeaveBump(rep = 6, contrast = 28) {
+      const s = 128;
+      const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
+      const ctx = cv.getContext('2d');
+      const img = ctx.createImageData(s, s);
+      let seed = 9187;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      for (let y = 0; y < s; y++) {
+        for (let x = 0; x < s; x++) {
+          const warp = ((x >> 1) + (y >> 1)) & 1 ? contrast : -contrast;
+          const v = Math.min(255, Math.max(0, 128 + warp + (rnd() - 0.5) * 18)) | 0;
+          const idx = (y * s + x) * 4;
+          img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = v;
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(cv);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(rep, rep);
+      return tex;
+    }
+
+    function createMeshBackrestAlphaTexture() {
+      const s = 128;
+      const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#1b212a';
+      ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle = '#2d3746';
+      for (let y = 0; y < s; y += 6) {
+        for (let x = (y % 12 === 0 ? 0 : 3); x < s; x += 6) {
+          ctx.fillRect(x, y, 3, 3);
+        }
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(5, 5);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
-    const fWorkstationWood = new THREE.MeshStandardMaterial({
-      map: createStandardWoodTexture(),
-      roughness: 0.48,
-      metalness: 0.04
-    });
-    const fWhiteTop = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35, metalness: 0.05 });
-    const fBlackMetal = new THREE.MeshStandardMaterial({ color: 0x1e242c, roughness: 0.35, metalness: 0.7 });
-    const fLeather = new THREE.MeshStandardMaterial({ color: 0x22262e, roughness: 0.55, metalness: 0.08 });
-    const fFabric = new THREE.MeshStandardMaterial({ color: 0x3b495c, roughness: 0.88, metalness: 0.0 });
-    const fDivider = new THREE.MeshStandardMaterial({ color: 0x1e569b, roughness: 0.86, metalness: 0.02 }); // Crisp corporate office blue desk divider
-    const fScreen = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.15, metalness: 0.4 });
+
+    const walnutTexSet = createWoodVeneerSet([116, 74, 46], [76, 44, 24], [58, 34, 18], 1.4, 1.0);
+    const lightOakSet  = createWoodVeneerSet([204, 168, 128], [156, 118, 80], [138, 100, 64], 1.2, 1.0);
+    const workOakSet   = createWoodVeneerSet([196, 146, 94], [148, 98, 52], [116, 72, 34], 1.2, 1.0);
+    const fabricBump   = createFabricWeaveBump(7, 26);
+    const leatherBump  = createFabricWeaveBump(12, 14);
+    const boucleBump   = createFabricWeaveBump(5, 38);
+
+    const fWalnut = new THREE.MeshStandardMaterial({ map: walnutTexSet.map, bumpMap: walnutTexSet.bumpMap, bumpScale: 0.0045, roughness: 0.38, metalness: 0.05 });
+    const fWalnutEdge = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.46, metalness: 0.06 });
+    const fCarvedWood = new THREE.MeshStandardMaterial({ color: 0xb67a44, roughness: 0.58, metalness: 0.05 });
+    const fLightWood = new THREE.MeshStandardMaterial({ map: lightOakSet.map, bumpMap: lightOakSet.bumpMap, bumpScale: 0.0038, roughness: 0.44, metalness: 0.04 });
+    const fWorkstationWood = new THREE.MeshStandardMaterial({ map: workOakSet.map, bumpMap: workOakSet.bumpMap, bumpScale: 0.004, roughness: 0.42, metalness: 0.04 });
+    const fOakEdgeMat = new THREE.MeshStandardMaterial({ color: 0x8b5e34, roughness: 0.50, metalness: 0.04 });
+    const fDeskPadMat = new THREE.MeshStandardMaterial({ color: 0x1e232b, bumpMap: leatherBump, bumpScale: 0.0018, roughness: 0.62, metalness: 0.06 });
+    const fMeshBackMat = new THREE.MeshStandardMaterial({ map: createMeshBackrestAlphaTexture(), bumpMap: fabricBump, bumpScale: 0.003, roughness: 0.76, metalness: 0.06 });
+    const fAlumTrimMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.26, metalness: 0.84 });
+    const fDarkChrome  = new THREE.MeshStandardMaterial({ color: 0x2a313c, roughness: 0.24, metalness: 0.82 });
+
+    function createStandardWoodTexture() {
+      return workOakSet.map;
+    }
+    const fWhiteTop = new THREE.MeshStandardMaterial({ color: 0xf4f7fa, roughness: 0.26, metalness: 0.05 });
+    const fBlackMetal = new THREE.MeshStandardMaterial({ color: 0x1c2128, roughness: 0.34, metalness: 0.72 });
+    const fLeather = new THREE.MeshStandardMaterial({ color: 0x22262e, bumpMap: leatherBump, bumpScale: 0.0022, roughness: 0.46, metalness: 0.08 });
+    const fFabric = new THREE.MeshStandardMaterial({ color: 0x334155, bumpMap: fabricBump, bumpScale: 0.0032, roughness: 0.86, metalness: 0.0 });
+    const fDivider = new THREE.MeshStandardMaterial({ color: 0x1e569b, bumpMap: fabricBump, bumpScale: 0.0035, roughness: 0.88, metalness: 0.02 }); // Woven royal-blue acoustic PET desk divider
+    const fScreen = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.12, metalness: 0.45 });
     const fLedOffMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, metalness: 0.1 });
     const fGlobeOffMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.05 });
 
@@ -2357,42 +2595,170 @@
     const fLedGreen = new THREE.MeshBasicMaterial({ color: 0x22c55e });
     const fLedBlue = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
 
+    // Shared 5-Star Die-Cast Spider Swivel Base + Telescoping Gas Lift + 5 Dual-Wheel Hooded Casters!
+    function buildSwivelCasterBase(baseMat, radius = 0.28) {
+      const bg = new THREE.Group();
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.055, 14), baseMat);
+      hub.position.y = 0.082;
+      bg.add(hub);
+      const liftOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.027, 0.16, 12), fBlackMetal);
+      liftOuter.position.y = 0.18;
+      bg.add(liftOuter);
+      const liftPiston = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.16, 12), chromeMat);
+      liftPiston.position.y = 0.31;
+      bg.add(liftPiston);
+      const mechBox = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.042, 0.18), fBlackMetal);
+      mechBox.position.y = 0.405;
+      bg.add(mechBox);
+      const lever = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.14, 6), fBlackMetal);
+      lever.rotation.z = Math.PI / 2;
+      lever.position.set(0.12, 0.40, 0.04);
+      bg.add(lever);
+
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const armGrp = new THREE.Group();
+        armGrp.rotation.y = -a;
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(radius, 0.022, 0.028), baseMat);
+        arm.position.set(radius * 0.50, 0.068, 0);
+        arm.rotation.z = -0.09;
+        armGrp.add(arm);
+        // Hooded twin-wheel caster at tip
+        const cPin = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.024, 8), baseMat);
+        cPin.position.set(radius - 0.012, 0.044, 0);
+        armGrp.add(cPin);
+        const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.028, 12), fBlackMetal);
+        roller.rotation.x = Math.PI / 2;
+        roller.position.set(radius - 0.012, 0.021, 0);
+        armGrp.add(roller);
+        bg.add(armGrp);
+      }
+      return bg;
+    }
+
+    // Contoured Molded Waterfall Seat Cushion
+    function buildContouredSeat(w, d, h, mat) {
+      const sg = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.BoxGeometry(w - 0.03, h, d - 0.05), mat);
+      core.castShadow = true; core.receiveShadow = true;
+      sg.add(core);
+      // Rounded waterfall front edge (+Z faces knee!)
+      const frontRoll = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.50, h * 0.50, w - 0.03, 14), mat);
+      frontRoll.rotation.z = Math.PI / 2;
+      frontRoll.position.z = (d - 0.05) / 2;
+      frontRoll.castShadow = true;
+      sg.add(frontRoll);
+      const backRoll = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.46, h * 0.46, w - 0.04, 12), mat);
+      backRoll.rotation.z = Math.PI / 2;
+      backRoll.position.z = -(d - 0.05) / 2;
+      sg.add(backRoll);
+      for (const sx of [-(w - 0.03) / 2, (w - 0.03) / 2]) {
+        const sideRoll = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.46, h * 0.46, d - 0.05, 12), mat);
+        sideRoll.rotation.x = Math.PI / 2;
+        sideRoll.position.x = sx;
+        sg.add(sideRoll);
+      }
+      return sg;
+    }
+
+    // Contoured Vertical Upholstered Backrest / Armrest Cushion (rounded perimeter edge radius = thick * 0.48!)
+    function buildContouredBackrest(w, h, thick, mat) {
+      const bg = new THREE.Group();
+      const r = thick * 0.48;
+      const coreW = Math.max(0.02, w - r * 2);
+      const coreH = Math.max(0.02, h - r * 2);
+      const core = new THREE.Mesh(new THREE.BoxGeometry(coreW, coreH, thick), mat);
+      core.castShadow = true; core.receiveShadow = true;
+      bg.add(core);
+      const topRoll = new THREE.Mesh(new THREE.CylinderGeometry(r, r, coreW, 12), mat);
+      topRoll.rotation.z = Math.PI / 2;
+      topRoll.position.y = coreH / 2;
+      topRoll.castShadow = true;
+      bg.add(topRoll);
+      const btmRoll = topRoll.clone();
+      btmRoll.position.y = -coreH / 2;
+      bg.add(btmRoll);
+      for (const sx of [-coreW / 2, coreW / 2]) {
+        const sideRoll = new THREE.Mesh(new THREE.CylinderGeometry(r, r, coreH, 12), mat);
+        sideRoll.position.x = sx;
+        sideRoll.castShadow = true;
+        bg.add(sideRoll);
+      }
+      return bg;
+    }
+
     function createOfficeChair(x, z, rotY = 0, isExec = false) {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
       const mat = isExec ? fLeather : fFabric;
+      g.add(buildSwivelCasterBase(isExec ? chromeMat : fBlackMetal, 0.27));
 
-      // 5-star base & pneumatic stem
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.38, 12), fBlackMetal);
-      stem.position.y = 0.22;
-      g.add(stem);
-      for (let i = 0; i < 5; i++) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.025, 0.03), fBlackMetal);
-        const a = (i / 5) * Math.PI * 2;
-        leg.position.set(Math.cos(a) * 0.13, 0.05, Math.sin(a) * 0.13);
-        leg.rotation.y = -a;
-        g.add(leg);
-      }
-      // Seat cushion
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.065, 0.44), mat);
-      seat.position.y = 0.45;
-      seat.castShadow = true;
+      // Waterfall contoured seat cushion
+      const seat = buildContouredSeat(0.47, 0.45, 0.064, mat);
+      seat.position.set(0, 0.455, 0.01);
       g.add(seat);
-      // Backrest
-      const backH = isExec ? 0.62 : 0.48;
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, backH, 0.06), mat);
-      back.position.set(0, 0.45 + backH / 2, -0.20);
-      back.castShadow = true;
-      g.add(back);
-      // Armrests
-      for (const sx of [-0.24, 0.24]) {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.28), fBlackMetal);
-        arm.position.set(sx, 0.63, -0.02);
-        g.add(arm);
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.18, 0.03), fBlackMetal);
-        post.position.set(sx, 0.54, -0.04);
+
+      // J-spine bracket linking under-seat mechanism to ergonomic backrest
+      const spineJ = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.20, 0.024), fBlackMetal);
+      spineJ.position.set(0, 0.51, -0.205);
+      spineJ.rotation.x = -0.10;
+      g.add(spineJ);
+
+      if (isExec) {
+        // Channel-tufted high-back black leather executive backrest + headrest bolster
+        for (let ch = 0; ch < 4; ch++) {
+          const bolster = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.43, 14), fLeather);
+          bolster.rotation.z = Math.PI / 2;
+          bolster.scale.set(1.15, 1, 0.72);
+          bolster.position.set(0, 0.55 + ch * 0.125, -0.195 - ch * 0.008);
+          bolster.castShadow = true;
+          g.add(bolster);
+        }
+        const headRest = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.34, 14), fLeather);
+        headRest.rotation.z = Math.PI / 2;
+        headRest.scale.set(1.1, 1, 0.78);
+        headRest.position.set(0, 1.05, -0.215);
+        headRest.castShadow = true;
+        g.add(headRest);
+      } else {
+        // Modern Ergonomic Breathable Mesh Task Chair Backrest (S-curved frame + lumbar band!)
+        const segs = [
+          { y: 0.56, z: -0.196, rx:  0.08, h: 0.15 },
+          { y: 0.70, z: -0.202, rx: -0.04, h: 0.16 },
+          { y: 0.84, z: -0.212, rx: -0.12, h: 0.15 }
+        ];
+        for (const s of segs) {
+          const meshSeg = new THREE.Mesh(new THREE.BoxGeometry(0.41, s.h, 0.016), fMeshBackMat);
+          meshSeg.position.set(0, s.y, s.z);
+          meshSeg.rotation.x = s.rx;
+          meshSeg.castShadow = true;
+          g.add(meshSeg);
+          for (const fx of [-0.21, 0.21]) {
+            const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, s.h + 0.01, 10), fBlackMetal);
+            rim.position.set(fx, s.y, s.z);
+            rim.rotation.x = s.rx;
+            g.add(rim);
+          }
+        }
+        const topRail = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.43, 12), fBlackMetal);
+        topRail.rotation.z = Math.PI / 2;
+        topRail.position.set(0, 0.915, -0.220);
+        g.add(topRail);
+        // Adjustable ergonomic lumbar support pad behind mesh
+        const lumbar = new THREE.Mesh(new THREE.BoxGeometry(0.39, 0.055, 0.022), fBlackMetal);
+        lumbar.position.set(0, 0.61, -0.210);
+        g.add(lumbar);
+      }
+
+      // Sculpted height-adjustable T-armrests with soft bevelled PU arm pads
+      for (const sx of [-0.245, 0.245]) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.015, 0.185, 10), isExec ? chromeMat : fBlackMetal);
+        post.position.set(sx, 0.54, -0.02);
         g.add(post);
+        const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.022, 0.24), fLeather);
+        armPad.position.set(sx, 0.635, 0.01);
+        g.add(armPad);
       }
       furnitureGroup.add(g);
     }
@@ -2401,20 +2767,33 @@
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
-      for (const lx of [-0.20, 0.20]) {
-        for (const lz of [-0.19, 0.19]) {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.44, 8), fBlackMetal);
-          leg.position.set(lx, 0.22, lz);
-          g.add(leg);
-        }
+      // Sleek matte-black cantilevered tubular steel visitor sled base
+      for (const sx of [-0.20, 0.20]) {
+        const runner = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.44, 10), fBlackMetal);
+        runner.rotation.x = Math.PI / 2;
+        runner.position.set(sx, 0.012, 0);
+        g.add(runner);
+        const frontUp = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.43, 10), fBlackMetal);
+        frontUp.position.set(sx, 0.225, 0.20);
+        frontUp.rotation.x = -0.06;
+        g.add(frontUp);
+        const armLoop = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.42, 10), fBlackMetal);
+        armLoop.rotation.x = Math.PI / 2;
+        armLoop.position.set(sx, 0.61, 0.0);
+        g.add(armLoop);
+        const armCap = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.016, 0.24), fLeather);
+        armCap.position.set(sx, 0.622, 0.01);
+        g.add(armCap);
+        const rearPost = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.22, 10), fBlackMetal);
+        rearPost.position.set(sx, 0.51, -0.19);
+        g.add(rearPost);
       }
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.055, 0.42), fFabric);
-      seat.position.y = 0.45;
-      seat.castShadow = true;
+      const seat = buildContouredSeat(0.45, 0.43, 0.056, fFabric);
+      seat.position.set(0, 0.445, 0.01);
       g.add(seat);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.36, 0.05), fFabric);
-      back.position.set(0, 0.65, -0.19);
-      back.castShadow = true;
+      const back = buildContouredBackrest(0.43, 0.34, 0.050, fFabric);
+      back.rotation.x = -0.10;
+      back.position.set(0, 0.66, -0.185);
       g.add(back);
       furnitureGroup.add(g);
     }
@@ -2423,19 +2802,34 @@
       const mg = new THREE.Group();
       mg.position.set(x, y, z);
       mg.rotation.y = rotY;
-      const base = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.015, 0.14), fBlackMetal);
-      base.position.y = 0.008;
-      mg.add(base);
-      const neck = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.025), fBlackMetal);
-      neck.position.set(0, 0.09, -0.02);
-      mg.add(neck);
-      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.32, 0.022), fScreen);
-      screen.position.set(0, 0.28, 0);
-      screen.castShadow = true;
-      mg.add(screen);
+      // Sleek cast-aluminum V-footprint stand + tilted ergonomic riser arm
+      for (const ang of [-0.52, 0.52]) {
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.008, 0.022), fDarkChrome);
+        foot.position.set(Math.sin(ang) * 0.065, 0.004, Math.cos(ang) * 0.035);
+        foot.rotation.y = ang;
+        mg.add(foot);
+      }
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.22, 0.018), fDarkChrome);
+      spine.position.set(0, 0.11, -0.032);
+      spine.rotation.x = 0.12;
+      mg.add(spine);
+      // Ultra-slim 24" borderless IPS monitor panel + metallic lower chin bar
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.545, 0.325, 0.014), fBlackMetal);
+      chassis.position.set(0, 0.285, 0);
+      chassis.castShadow = true;
+      mg.add(chassis);
+      const rearBump = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.014), fDarkChrome);
+      rearBump.position.set(0, 0.27, -0.012);
+      mg.add(rearBump);
+      const chin = new THREE.Mesh(new THREE.BoxGeometry(0.545, 0.014, 0.016), fAlumTrimMat);
+      chin.position.set(0, 0.128, 0.001);
+      mg.add(chin);
+      const pwrDot = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 6, 6), fLedBlue);
+      pwrDot.position.set(0.24, 0.128, 0.010);
+      mg.add(pwrDot);
       // Glowing live desktop display on monitor front face (+Z faces seated user!)
-      const display = new THREE.Mesh(new THREE.PlaneGeometry(0.50, 0.28), fScreenWorkOn);
-      display.position.set(0, 0.28, 0.012);
+      const display = new THREE.Mesh(new THREE.PlaneGeometry(0.530, 0.298), fScreenWorkOn);
+      display.position.set(0, 0.291, 0.008);
       registerPowerScreen(display, fScreenWorkOn, fScreen);
       mg.add(display);
       parent.add(mg);
@@ -2446,61 +2840,177 @@
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
       const h = 0.75;
-      const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), topMat);
-      top.position.y = h - 0.02;
+      const topThick = 0.028;
+
+      // Floating beveled wood-veneer desktop + darker perimeter ABS edge-banding shadow reveal
+      const subEdge = new THREE.Mesh(
+        new THREE.BoxGeometry(w - 0.008, 0.010, d - 0.008),
+        topMat === fWalnut ? fWalnutEdge : fOakEdgeMat
+      );
+      subEdge.position.y = h - topThick - 0.004;
+      g.add(subEdge);
+
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w, topThick, d), topMat);
+      top.position.y = h - topThick / 2;
       top.castShadow = true;
       top.receiveShadow = true;
       g.add(top);
 
-      // Frame legs
-      for (const sx of [-w / 2 + 0.04, w / 2 - 0.04]) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.045, h - 0.04, d - 0.06), fBlackMetal);
-        leg.position.set(sx, (h - 0.04) / 2, 0);
-        leg.castShadow = true;
-        g.add(leg);
+      // Brushed-steel circular cable grommet cap in rear corner of desk
+      const grommet = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.004, 16), fAlumTrimMat);
+      grommet.position.set(-w / 2 + 0.14, h + 0.001, d / 2 - 0.08);
+      g.add(grommet);
+
+      // Open-loop architectural 50x25mm rectangular hollow-section (RHS) steel portal legs + leveling glides
+      const legH = h - topThick - 0.016;
+      const legZSpan = d - 0.06;
+      for (const sx of [-w / 2 + 0.036, w / 2 - 0.036]) {
+        for (const sz of [-legZSpan / 2 + 0.016, legZSpan / 2 - 0.016]) {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.032, legH, 0.032), fBlackMetal);
+          post.position.set(sx, 0.012 + legH / 2, sz);
+          post.castShadow = true;
+          g.add(post);
+          const glide = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.018, 0.012, 10), chromeMat);
+          glide.position.set(sx, 0.006, sz);
+          g.add(glide);
+        }
+        const btmRunner = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.026, legZSpan), fBlackMetal);
+        btmRunner.position.set(sx, 0.025, 0);
+        g.add(btmRunner);
+        const topRunner = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.026, legZSpan), fBlackMetal);
+        topRunner.position.set(sx, h - topThick - 0.022, 0);
+        g.add(topRunner);
       }
+      // Under-desk steel structural crossbeam & cable management tray
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(w - 0.10, 0.035, 0.075), fBlackMetal);
+      beam.position.set(0, h - topThick - 0.045, d / 2 - 0.13);
+      g.add(beam);
+
       if (withModesty) {
-        const mod = new THREE.Mesh(new THREE.BoxGeometry(w - 0.12, 0.36, 0.025), topMat);
-        mod.position.set(0, h - 0.22, d / 2 - 0.08);
+        const mod = new THREE.Mesh(new THREE.BoxGeometry(w - 0.11, 0.38, 0.020), topMat);
+        mod.position.set(0, h - 0.24, d / 2 - 0.06);
+        mod.castShadow = true;
         g.add(mod);
+        // Under-desk 3-drawer lockable executive pedestal on right side
+        const pedW = 0.36, pedH = 0.54, pedD = d - 0.12;
+        const pedX = w / 2 - pedW / 2 - 0.08;
+        const ped = new THREE.Mesh(new THREE.BoxGeometry(pedW, pedH, pedD), fDarkChrome);
+        ped.position.set(pedX, 0.05 + pedH / 2, -0.01);
+        ped.castShadow = true;
+        g.add(ped);
+        for (let di = 0; di < 3; di++) {
+          const dy = 0.45 - di * 0.16;
+          const df = new THREE.Mesh(new THREE.BoxGeometry(pedW - 0.014, 0.145, 0.014), fWhiteTop);
+          df.position.set(pedX, dy, -0.01 - pedD / 2 - 0.006);
+          g.add(df);
+          const dp = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.010, 0.014), fAlumTrimMat);
+          dp.position.set(pedX, dy + 0.04, -0.01 - pedD / 2 - 0.014);
+          g.add(dp);
+        }
       }
+
       if (withMonitor) {
-        createMonitor(g, 0, h, 0.12, Math.PI);
-        const kb = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.012, 0.12), fBlackMetal);
-        kb.position.set(0, h + 0.006, -0.14);
-        g.add(kb);
+        createMonitor(g, 0, h, 0.14, Math.PI);
+        // Stitched dark charcoal desk mat + low-profile aluminum keyboard + sculpted wireless mouse
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.003, 0.25), fDeskPadMat);
+        pad.position.set(0, h + 0.0015, -0.10);
+        g.add(pad);
+        const kbBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.009, 0.115), fAlumTrimMat);
+        kbBody.position.set(-0.04, h + 0.006, -0.11);
+        kbBody.rotation.x = 0.05;
+        g.add(kbBody);
+        const kbKeys = new THREE.Mesh(new THREE.BoxGeometry(0.295, 0.004, 0.092), fBlackMetal);
+        kbKeys.position.set(-0.04, h + 0.011, -0.11);
+        kbKeys.rotation.x = 0.05;
+        g.add(kbKeys);
+        const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), fDarkChrome);
+        mouse.scale.set(0.95, 0.45, 1.55);
+        mouse.position.set(0.18, h + 0.009, -0.11);
+        g.add(mouse);
       }
       furnitureGroup.add(g);
     }
 
     function createCabinet(x, z, w, h, d, rotY = 0, mat = fWalnut) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-      mesh.position.set(x, h / 2, z);
-      mesh.rotation.y = rotY;
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      furnitureGroup.add(mesh);
+      // Upgraded architectural 3-door credenza with recessed plinth, shadow-gap doors & brushed-steel pulls
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      const kick = new THREE.Mesh(new THREE.BoxGeometry(w - 0.05, 0.07, d - 0.05), fBlackMetal);
+      kick.position.y = 0.035;
+      g.add(kick);
+      const bodyH = h - 0.098;
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, bodyH, d - 0.018), mat);
+      body.position.y = 0.07 + bodyH / 2;
+      body.castShadow = true; body.receiveShadow = true;
+      g.add(body);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.012, 0.028, d + 0.012), mat);
+      top.position.y = h - 0.014;
+      top.castShadow = true; top.receiveShadow = true;
+      g.add(top);
+      const nDoors = Math.max(2, Math.round(w / 0.40));
+      const dw = (w - 0.03) / nDoors - 0.008;
+      for (let i = 0; i < nDoors; i++) {
+        const dx = -w / 2 + 0.015 + (i + 0.5) * ((w - 0.03) / nDoors);
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(dw, bodyH - 0.02, 0.018), fDarkChrome);
+        leaf.position.set(dx, 0.07 + bodyH / 2, d / 2 - 0.002);
+        leaf.castShadow = true;
+        g.add(leaf);
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.010, 0.016), fAlumTrimMat);
+        pull.position.set(dx, h - 0.11, d / 2 + 0.012);
+        g.add(pull);
+      }
+      furnitureGroup.add(g);
     }
 
     function createSofa(x, z, w, rotY = 0) {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
-      const base = new THREE.Mesh(new THREE.BoxGeometry(w, 0.38, 0.78), fFabric);
-      base.position.y = 0.22;
-      base.castShadow = true;
-      base.receiveShadow = true;
-      g.add(base);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(w, 0.42, 0.16), fFabric);
-      back.position.set(0, 0.58, -0.31);
-      back.castShadow = true;
-      g.add(back);
-      for (const sx of [-w / 2 + 0.07, w / 2 - 0.07]) {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.78), fFabric);
-        arm.position.set(sx, 0.50, 0);
-        arm.castShadow = true;
-        g.add(arm);
+      // Tapered matte-black block legs + upholstered plinth deck
+      for (const lx of [-w / 2 + 0.09, w / 2 - 0.09]) {
+        for (const lz of [-0.28, 0.28]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.016, 0.10, 10), fBlackMetal);
+          leg.position.set(lx, 0.05, lz);
+          g.add(leg);
+        }
       }
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, 0.74), fFabric);
+      deck.position.y = 0.17;
+      deck.castShadow = true; deck.receiveShadow = true;
+      g.add(deck);
+      // Individual plump contoured seat & back cushions (2 cushions)
+      const cushW = (w - 0.28) / 2;
+      for (const cx of [-cushW / 2 - 0.006, cushW / 2 + 0.006]) {
+        const sc = buildContouredSeat(cushW, 0.58, 0.12, fFabric);
+        sc.position.set(cx, 0.30, 0.05);
+        g.add(sc);
+        const bc = buildContouredBackrest(cushW, 0.35, 0.13, fFabric);
+        bc.rotation.x = -0.14;
+        bc.position.set(cx, 0.53, -0.24);
+        g.add(bc);
+      }
+      const backShell = new THREE.Mesh(new THREE.BoxGeometry(w, 0.56, 0.10), fFabric);
+      backShell.position.set(0, 0.44, -0.33);
+      backShell.castShadow = true;
+      g.add(backShell);
+      for (const sx of [-w / 2 + 0.065, w / 2 - 0.065]) {
+        const arm = buildContouredSeat(0.13, 0.74, 0.11, fFabric);
+        arm.position.set(sx, 0.52, 0);
+        g.add(arm);
+        const armBase = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.30, 0.72), fFabric);
+        armBase.position.set(sx, 0.34, 0);
+        armBase.castShadow = true;
+        g.add(armBase);
+      }
+      // Sculpted soft throw cushion on left corner
+      const throwMat = new THREE.MeshStandardMaterial({ color: 0xc87d4b, bumpMap: fabricBump, bumpScale: 0.003, roughness: 0.85 });
+      const pil = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 12), throwMat);
+      pil.scale.set(1.05, 1.0, 0.45);
+      pil.position.set(-w / 2 + 0.24, 0.48, -0.10);
+      pil.rotation.set(-0.22, 0.38, -0.15);
+      pil.castShadow = true;
+      g.add(pil);
       furnitureGroup.add(g);
     }
 
@@ -2523,34 +3033,71 @@
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.95, 0.78), fBlackMetal);
-      body.position.y = 0.975;
-      body.castShadow = true;
-      body.receiveShadow = true;
+      // 42U IT Enclosure Cabinet with recessed interior bay, 19" EIA rails, patch panels, switches, UPS & smoked glass front door!
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.96, 0.74), fBlackMetal);
+      body.position.set(0, 0.98, -0.02);
+      body.castShadow = true; body.receiveShadow = true;
       g.add(body);
-      // Brushed-steel vertical 19" mounting rails + 8 rack-mount server/patch-panel units on front face (+Z)
-      const railMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.36, metalness: 0.78 });
-      const bladeMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.48, metalness: 0.52 });
-      for (const rx of [-0.24, 0.24]) {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.78, 0.012), railMat);
-        rail.position.set(rx, 0.98, 0.392);
+      const bayDark = new THREE.Mesh(new THREE.BoxGeometry(0.50, 1.80, 0.02), new THREE.MeshStandardMaterial({ color: 0x0b0f16, roughness: 0.9 }));
+      bayDark.position.set(0, 0.98, 0.352);
+      g.add(bayDark);
+
+      const railMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.82 });
+      const bladeMat = new THREE.MeshStandardMaterial({ color: 0x283240, roughness: 0.44, metalness: 0.58 });
+      const patchBlue = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.55, metalness: 0.1 });
+      const ledAmber = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+      for (const rx of [-0.235, 0.235]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.78, 0.016), railMat);
+        rail.position.set(rx, 0.98, 0.362);
         g.add(rail);
       }
-      for (let i = 0; i < 7; i++) {
-        const by = 0.32 + i * 0.22;
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.014), bladeMat);
-        blade.position.set(0, by, 0.392);
+      // Bottom 2U Online UPS + LCD, middle 1U/2U enterprise servers & top Cat6A patch panels/switches
+      for (let i = 0; i < 10; i++) {
+        const by = 0.22 + i * 0.168;
+        const unitH = i < 2 ? 0.13 : 0.105;
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.45, unitH, 0.022), bladeMat);
+        blade.position.set(0, by, 0.366);
         g.add(blade);
-        const led = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.016, 0.016), i % 2 === 0 ? fLedGreen : fLedBlue);
-        led.position.set(-0.17 + (i % 3) * 0.07, by + 0.02, 0.396);
-        g.add(led);
+        // Drive bay / switch port rows
+        for (let p = 0; p < 6; p++) {
+          const port = new THREE.Mesh(new THREE.BoxGeometry(0.052, unitH * 0.46, 0.008), i >= 7 ? patchBlue : fBlackMetal);
+          port.position.set(-0.16 + p * 0.056, by - 0.006, 0.379);
+          g.add(port);
+        }
+        const led1 = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.010, 0.008), i % 2 === 0 ? fLedGreen : fLedBlue);
+        led1.position.set(-0.18, by + unitH * 0.32, 0.380);
+        g.add(led1);
+        const led2 = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.010, 0.008), i % 3 === 0 ? ledAmber : fLedGreen);
+        led2.position.set(0.18, by + unitH * 0.32, 0.380);
+        g.add(led2);
       }
+      // Framed smoked tempered-glass front door + lockable swing lever handle
+      for (const fx of [-0.295, 0.295]) {
+        const stile = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.92, 0.022), fBlackMetal);
+        stile.position.set(fx, 0.98, 0.392);
+        g.add(stile);
+      }
+      for (const fy of [0.04, 1.92]) {
+        const railH = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.022), fBlackMetal);
+        railH.position.set(0, fy, 0.392);
+        g.add(railH);
+      }
+      const rackGlass = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.55, 1.84),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.25, transparent: true, opacity: 0.26 })
+      );
+      rackGlass.position.set(0, 0.98, 0.398);
+      g.add(rackGlass);
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.15, 0.018), fAlumTrimMat);
+      handle.position.set(0.285, 1.02, 0.408);
+      g.add(handle);
       furnitureGroup.add(g);
     }
 
     // --- 1. DIRECTOR ROOM (4 Executive Director Desks + 4 Cream Leather Chairs — Oneira PDF Pages 7 & 8) ---
-    const dirTealMat = new THREE.MeshStandardMaterial({ color: 0x0f626a, roughness: 0.48, metalness: 0.08 });
-    const dirCreamMat = new THREE.MeshStandardMaterial({ color: 0xeae0cf, roughness: 0.52, metalness: 0.04 });
+    const dirTealMat = new THREE.MeshStandardMaterial({ color: 0x0f626a, roughness: 0.44, metalness: 0.10 });
+    const dirCreamMat = new THREE.MeshStandardMaterial({ color: 0xeae0cf, bumpMap: leatherBump, bumpScale: 0.0022, roughness: 0.46, metalness: 0.04 });
+    const dirBrassTrim = new THREE.MeshStandardMaterial({ color: 0xd4a853, roughness: 0.24, metalness: 0.88 });
 
     function createDirectorExecDesk(x, z, w, d, rotY) {
       const dg = new THREE.Group();
@@ -2558,55 +3105,100 @@
       dg.rotation.y = rotY;
       const h = 0.75;
 
-      // Crisp white quartz/laminate executive desktop (Pages 7 & 8)
-      const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.045, d), fWhiteTop);
-      top.position.y = h - 0.0225;
+      // Beveled white quartz executive desktop floating over a recessed charcoal shadow sub-top
+      const subTop = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, 0.018, d - 0.02), fBlackMetal);
+      subTop.position.y = h - 0.044;
+      dg.add(subTop);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.036, d), fWhiteTop);
+      top.position.y = h - 0.018;
       top.castShadow = true;
       top.receiveShadow = true;
       dg.add(top);
 
-      // Matte-black architectural slab side legs
-      for (const sx of [-w / 2 + 0.04, w / 2 - 0.04]) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, h - 0.045, d - 0.02), fBlackMetal);
-        leg.position.set(sx, (h - 0.045) / 2, 0);
+      // Matte-black architectural waterfall slab side legs with brushed-brass floor glides
+      for (const sx of [-w / 2 + 0.038, w / 2 - 0.038]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, h - 0.048, d - 0.024), fBlackMetal);
+        leg.position.set(sx, 0.012 + (h - 0.048) / 2, 0);
         leg.castShadow = true;
         leg.receiveShadow = true;
         dg.add(leg);
+        const brassFoot = new THREE.Mesh(new THREE.BoxGeometry(0.057, 0.012, d - 0.020), dirBrassTrim);
+        brassFoot.position.set(sx, 0.006, 0);
+        dg.add(brassFoot);
       }
 
-      // Signature fluted-teal front modesty panel (local +Z face = front facing center aisle)
-      const modW = w - 0.14;
-      const modH = 0.48;
-      const modBack = new THREE.Mesh(new THREE.BoxGeometry(modW, modH, 0.03), dirTealMat);
-      modBack.position.set(0, h - 0.045 - modH / 2, d / 2 - 0.06);
+      // Integrated 3-drawer lockable executive pedestal under right wing (leaving generous center/left knee space!)
+      const pedW = 0.36, pedH = 0.56, pedD = d - 0.10;
+      const pedX = w / 2 - pedW / 2 - 0.075;
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(pedW, pedH, pedD), fBlackMetal);
+      ped.position.set(pedX, 0.06 + pedH / 2, -0.02);
+      ped.castShadow = true;
+      dg.add(ped);
+      for (let di = 0; di < 3; di++) {
+        const dy = 0.50 - di * 0.175;
+        const drw = new THREE.Mesh(new THREE.BoxGeometry(pedW - 0.016, 0.158, 0.016), fWhiteTop);
+        drw.position.set(pedX, dy, -0.02 - pedD / 2 - 0.008);
+        dg.add(drw);
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.010, 0.014), dirBrassTrim);
+        pull.position.set(pedX, dy + 0.045, -0.02 - pedD / 2 - 0.017);
+        dg.add(pull);
+      }
+
+      // Signature fluted-teal front modesty panel framed by upper & lower brushed-brass inlay trims
+      const modW = w - 0.13;
+      const modH = 0.50;
+      const modY = h - 0.048 - modH / 2;
+      const modBack = new THREE.Mesh(new THREE.BoxGeometry(modW, modH, 0.028), dirTealMat);
+      modBack.position.set(0, modY, d / 2 - 0.056);
       modBack.castShadow = true;
       dg.add(modBack);
-      const fluteCount = Math.floor(modW / 0.065);
+      for (const ty of [modY + modH / 2 - 0.008, modY - modH / 2 + 0.008]) {
+        const bTrim = new THREE.Mesh(new THREE.BoxGeometry(modW + 0.004, 0.012, 0.048), dirBrassTrim);
+        bTrim.position.set(0, ty, d / 2 - 0.044);
+        dg.add(bTrim);
+      }
+      const fluteCount = Math.floor(modW / 0.058);
       for (let i = 0; i < fluteCount; i++) {
-        const fx = -modW / 2 + 0.03 + (i / Math.max(1, fluteCount - 1)) * (modW - 0.06);
-        const flute = new THREE.Mesh(new THREE.BoxGeometry(0.026, modH - 0.01, 0.022), dirTealMat);
-        flute.position.set(fx, h - 0.045 - modH / 2, d / 2 - 0.038);
+        const fx = -modW / 2 + 0.028 + (i / Math.max(1, fluteCount - 1)) * (modW - 0.056);
+        const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, modH - 0.032, 10), dirTealMat);
+        flute.position.set(fx, modY, d / 2 - 0.038);
         dg.add(flute);
       }
 
-      // Sleek silver MacBook/laptop on desk facing the director (local -Z)
-      const lapBase = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.24), fSteel);
-      lapBase.position.set(0, h + 0.006, -0.04);
+      // Stitched dark executive leather blotter pad + sleek space-gray MacBook Pro with keyboard & trackpad
+      const blotter = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.004, 0.36), fDeskPadMat);
+      blotter.position.set(-0.08, h + 0.002, -0.05);
+      dg.add(blotter);
+
+      const lapBase = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.010, 0.23), fAlumTrimMat);
+      lapBase.position.set(-0.08, h + 0.009, -0.04);
       dg.add(lapBase);
-      const lapScreen = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 0.012), fSteel);
-      lapScreen.position.set(0, h + 0.11, 0.08);
+      const lapKb = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.003, 0.105), fBlackMetal);
+      lapKb.position.set(-0.08, h + 0.015, -0.01);
+      dg.add(lapKb);
+      const lapScreen = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.215, 0.008), fAlumTrimMat);
+      lapScreen.position.set(-0.08, h + 0.112, 0.082);
       lapScreen.rotation.x = -0.22;
+      lapScreen.castShadow = true;
       dg.add(lapScreen);
-      const lapDisplay = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.19), fScreenWorkOn);
-      lapDisplay.position.set(0, 0, -0.007);
+      const lapDisplay = new THREE.Mesh(new THREE.PlaneGeometry(0.312, 0.194), fScreenWorkOn);
+      lapDisplay.position.set(0, 0, -0.005);
       lapDisplay.rotation.y = Math.PI;
       registerPowerScreen(lapDisplay, fScreenWorkOn, fScreen);
       lapScreen.add(lapDisplay);
 
-      // Small desk organizer / ceramic accent
-      const acc = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.10, 12), fPot);
-      acc.position.set(w / 2 - 0.24, h + 0.05, 0.08);
-      dg.add(acc);
+      // Brushed-brass executive pen cup + stacked hardcover folios
+      const penCup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.034, 0.095, 16), dirBrassTrim);
+      penCup.position.set(-w / 2 + 0.20, h + 0.048, 0.14);
+      dg.add(penCup);
+      const book1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.022, 0.16), dirTealMat);
+      book1.position.set(w / 2 - 0.22, h + 0.011, 0.12);
+      book1.rotation.y = 0.08;
+      dg.add(book1);
+      const book2 = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.018, 0.14), dirCreamMat);
+      book2.position.set(w / 2 - 0.22, h + 0.031, 0.12);
+      book2.rotation.y = -0.05;
+      dg.add(book2);
 
       furnitureGroup.add(dg);
     }
@@ -2615,31 +3207,46 @@
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.38, 12), fSteel);
-      stem.position.y = 0.22;
-      g.add(stem);
-      for (let i = 0; i < 5; i++) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.025, 0.03), fSteel);
-        const a = (i / 5) * Math.PI * 2;
-        leg.position.set(Math.cos(a) * 0.13, 0.05, Math.sin(a) * 0.13);
-        leg.rotation.y = -a;
-        g.add(leg);
-      }
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.075, 0.46), dirCreamMat);
-      seat.position.y = 0.45;
-      seat.castShadow = true;
+      g.add(buildSwivelCasterBase(chromeMat, 0.28));
+
+      const seat = buildContouredSeat(0.49, 0.46, 0.072, dirCreamMat);
+      seat.position.set(0, 0.455, 0.01);
       g.add(seat);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.64, 0.07), dirCreamMat);
-      back.position.set(0, 0.78, -0.21);
-      back.castShadow = true;
-      g.add(back);
-      for (const sx of [-0.25, 0.25]) {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.28), fSteel);
-        arm.position.set(sx, 0.64, -0.02);
-        g.add(arm);
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.19, 0.028), fSteel);
-        post.position.set(sx, 0.54, -0.04);
-        g.add(post);
+
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.56, 0.022), chromeMat);
+      spine.position.set(0, 0.72, -0.225);
+      spine.rotation.x = -0.09;
+      g.add(spine);
+
+      // Ribbed horizontal channel-tufted cream leather backrest + plush headrest bolster
+      for (let r = 0; r < 5; r++) {
+        const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.45, 14), dirCreamMat);
+        rib.rotation.z = Math.PI / 2;
+        rib.scale.set(1.15, 1, 0.72);
+        rib.position.set(0, 0.53 + r * 0.105, -0.192 - r * 0.009);
+        rib.castShadow = true;
+        g.add(rib);
+      }
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.38, 14), dirCreamMat);
+      head.rotation.z = Math.PI / 2;
+      head.scale.set(1.08, 1, 0.76);
+      head.position.set(0, 1.06, -0.236);
+      head.castShadow = true;
+      g.add(head);
+
+      // Sculpted polished chrome loop armrests with padded cream leather top caps
+      for (const sx of [-0.255, 0.255]) {
+        const frontPost = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.18, 10), chromeMat);
+        frontPost.position.set(sx, 0.545, 0.10);
+        frontPost.rotation.x = 0.14;
+        g.add(frontPost);
+        const rearArm = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.31, 10), chromeMat);
+        rearArm.rotation.x = Math.PI / 2;
+        rearArm.position.set(sx, 0.63, -0.04);
+        g.add(rearArm);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.020, 0.23), dirCreamMat);
+        pad.position.set(sx, 0.646, -0.02);
+        g.add(pad);
       }
       furnitureGroup.add(g);
     }
@@ -2657,82 +3264,115 @@
     createCreamExecChair(4.18, 6.02, Math.PI);
 
     // --- 2. MEETING ROOM (Rotated & Room-Aligned 2.55m x 1.16m Conference Table + 8 Teal Chairs + TV on West Angled Wall) ---
-    const fTealVelvet = new THREE.MeshStandardMaterial({ color: 0x0f5c64, roughness: 0.78, metalness: 0.02 });
+    const fTealVelvet = new THREE.MeshStandardMaterial({ color: 0x0f5c64, bumpMap: fabricBump, bumpScale: 0.0032, roughness: 0.78, metalness: 0.02 });
     function createTealConfChair(x, z, rotY, parent = furnitureGroup) {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.38, 10), fSteel);
-      stem.position.y = 0.22;
-      g.add(stem);
-      for (let i = 0; i < 5; i++) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.026), fSteel);
-        const a = (i / 5) * Math.PI * 2;
-        leg.position.set(Math.cos(a) * 0.12, 0.045, Math.sin(a) * 0.12);
-        leg.rotation.y = -a;
-        g.add(leg);
-      }
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.068, 0.44), fTealVelvet);
-      seat.position.y = 0.45;
-      seat.castShadow = true;
-      g.add(seat);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.46, 0.06), fTealVelvet);
-      back.position.set(0, 0.69, -0.20);
-      back.castShadow = true;
-      g.add(back);
-      for (const sx of [-0.23, 0.23]) {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.14, 0.28), fTealVelvet);
-        arm.position.set(sx, 0.56, -0.04);
-        g.add(arm);
+      g.add(buildSwivelCasterBase(chromeMat, 0.255));
+
+      // Sculpted wrap-around velvet conference armchair bucket + plush inner seat cushion!
+      const seatShell = buildContouredSeat(0.48, 0.44, 0.066, fTealVelvet);
+      seatShell.position.set(0, 0.45, 0.01);
+      g.add(seatShell);
+
+      // Curved semi-cylindrical wrap-around backrest shell embracing the sides into swept armrests
+      const wrapBack = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.245, 0.235, 0.44, 22, 1, true, Math.PI * 0.62, Math.PI * 0.76),
+        new THREE.MeshStandardMaterial({ color: 0x0f5c64, bumpMap: fabricBump, bumpScale: 0.0032, roughness: 0.78, metalness: 0.02, side: THREE.DoubleSide })
+      );
+      wrapBack.position.set(0, 0.66, 0.01);
+      wrapBack.castShadow = true;
+      g.add(wrapBack);
+      // Tailored sculpted upholstered backrest pad & swept side wings
+      const backPad = buildContouredBackrest(0.43, 0.42, 0.056, fTealVelvet);
+      backPad.rotation.x = -0.09;
+      backPad.position.set(0, 0.67, -0.195);
+      g.add(backPad);
+      for (const sx of [-0.228, 0.228]) {
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.17, 0.28), fTealVelvet);
+        wing.position.set(sx, 0.545, -0.03);
+        wing.rotation.x = 0.14;
+        wing.castShadow = true;
+        g.add(wing);
+        const wingCap = new THREE.Mesh(new THREE.CylinderGeometry(0.023, 0.023, 0.28, 10), fTealVelvet);
+        wingCap.rotation.x = Math.PI / 2 + 0.14;
+        wingCap.position.set(sx, 0.63, -0.03);
+        g.add(wingCap);
       }
       parent.add(g);
     }
 
     // Room-aligned walnut conference table (2.55m long × 1.16m wide) centered at (1.46, 8.95) & rotated -30.6° (-0.534 rad)
-    // Perfectly parallel to the 4.46m SW exterior wall AND perpendicular to BOTH the West presentation TV wall and East glass curtain wall!
     const confGroup = new THREE.Group();
     confGroup.position.set(1.46, 0, 8.95);
     confGroup.rotation.y = -0.534;
-    const confTable = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.052, 1.16), fWalnut);
-    confTable.position.y = 0.74;
+    const confSub = new THREE.Mesh(new THREE.BoxGeometry(2.47, 0.022, 1.08), fWalnutEdge);
+    confSub.position.y = 0.715;
+    confGroup.add(confSub);
+    const confTable = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.038, 1.16), fWalnut);
+    confTable.position.y = 0.742;
     confTable.castShadow = true;
     confTable.receiveShadow = true;
     confGroup.add(confTable);
-    // Recessed brushed-steel central cable grommet box along table center
-    const grommet = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.012, 0.18), fBlackMetal);
-    grommet.position.y = 0.768;
-    confGroup.add(grommet);
+    // Flush anodized-black dual flip-top AV/Power/HDMI connectivity trough + brushed-brass border
+    const grommetRim = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.008, 0.165), dirBrassTrim);
+    grommetRim.position.y = 0.761;
+    confGroup.add(grommetRim);
+    for (const gx of [-0.27, 0.27]) {
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(0.53, 0.010, 0.148), fBlackMetal);
+      lid.position.set(gx, 0.763, 0);
+      confGroup.add(lid);
+    }
+    // Twin architectural tapered fluted pedestal legs with brushed-brass base plinths
     for (const lx of [-0.82, 0.82]) {
-      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.60), fBlackMetal);
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.69, 0.58), fBlackMetal);
       ped.position.set(lx, 0.36, 0);
       ped.castShadow = true;
       confGroup.add(ped);
+      const pedWood = new THREE.Mesh(new THREE.BoxGeometry(0.195, 0.64, 0.44), fWalnut);
+      pedWood.position.set(lx, 0.365, 0);
+      confGroup.add(pedWood);
+      const pedFoot = new THREE.Mesh(new THREE.BoxGeometry(0.205, 0.018, 0.60), dirBrassTrim);
+      pedFoot.position.set(lx, 0.009, 0);
+      confGroup.add(pedFoot);
     }
-    // 8 Teal Conference Chairs aligned cleanly around the rotated table (3 NE + 3 SW + 2 Heads facing West TV / East skyline!)
+    // 8 Teal Conference Chairs aligned cleanly around the rotated table
     for (const cx of [-0.80, 0.0, 0.80]) {
-      createTealConfChair(cx, -0.92, 0,       confGroup); // North-East side facing table
-      createTealConfChair(cx,  0.92, Math.PI, confGroup); // South-West side facing table
+      createTealConfChair(cx, -0.92, 0,       confGroup);
+      createTealConfChair(cx,  0.92, Math.PI, confGroup);
     }
-    createTealConfChair(-1.62, 0,  Math.PI / 2, confGroup); // West head (clear of TV wall)
-    createTealConfChair( 1.62, 0, -Math.PI / 2, confGroup); // East head (facing straight at 65" TV!)
+    createTealConfChair(-1.62, 0,  Math.PI / 2, confGroup);
+    createTealConfChair( 1.62, 0, -Math.PI / 2, confGroup);
     furnitureGroup.add(confGroup);
 
-    // Wall-mounted 65" presentation TV on the West Angled Wall of Meeting Room (0mm flush!)
-    // Exact wall midpoint (-0.591, 7.879), rotY=1.0366, inward normal=(0.861, 0.509)
+    // Wall-mounted 65" presentation TV + 4K conference video soundbar on the West Angled Wall of Meeting Room
     const tvGroup = new THREE.Group();
     tvGroup.position.set(-0.591 + 0.861 * 0.042, 1.58, 7.879 + 0.509 * 0.042);
     tvGroup.rotation.y = 1.0366;
-    const tvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.90, 0.042), fBlackMetal);
-    tvBezel.castShadow = true;
+    const tvMount = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.52, 0.024), fBlackMetal);
+    tvMount.position.z = -0.014;
+    tvGroup.add(tvMount);
+    const tvOuterTrim = new THREE.Mesh(new THREE.BoxGeometry(1.59, 0.91, 0.026), fDarkChrome);
+    tvOuterTrim.castShadow = true;
+    tvGroup.add(tvOuterTrim);
+    const tvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.575, 0.895, 0.030), fBlackMetal);
     tvGroup.add(tvBezel);
-    const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.84), fScreenTvOn);
-    tvScreen.position.z = 0.024;
+    const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.545, 0.865), fScreenTvOn);
+    tvScreen.position.z = 0.017;
     registerPowerScreen(tvScreen, fScreenTvOn, fScreen);
     tvGroup.add(tvScreen);
+    // Sleek VC camera / acoustic soundbar below Meeting Room TV
+    const vcBar = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.058, 0.062), fBlackMetal);
+    vcBar.position.set(0, -0.53, 0.012);
+    tvGroup.add(vcBar);
+    const vcLens = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.014, 14), chromeMat);
+    vcLens.rotation.x = Math.PI / 2;
+    vcLens.position.set(0, -0.53, 0.044);
+    tvGroup.add(vcLens);
     furnitureGroup.add(tvGroup);
 
-    // --- 2b. RECEPTION ROOM WALL-MOUNTED 65" TV (Exact Backside of Meeting Room Wall facing Reception — clean wall-mount, no bottom box!) ---
-    // Reception SE angled wall: (0.077, 6.5514) -> (-1.4329, 9.1063), len=2.97m, rotY=-2.1046, outward normal=(-0.861, -0.509)
+    // --- 2b. RECEPTION ROOM WALL-MOUNTED 65" TV (Backside of Meeting Room Wall facing Reception — ultra-slim frame, no bottom cabinet!) ---
     {
       const rtvX = -0.633 + (-0.861) * 0.014;
       const rtvZ =  7.752 + (-0.509) * 0.014;
@@ -2740,35 +3380,50 @@
       recTvUnit.position.set(rtvX, 0, rtvZ);
       recTvUnit.rotation.y = -2.1046;
 
-      // Wall-mounted 65" 4K Reception Welcome TV
-      const rTvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.84, 0.040), fBlackMetal);
-      rTvBezel.position.set(0, 1.56, 0.022);
-      rTvBezel.castShadow = true;
+      const rTvMount = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.48, 0.018), fBlackMetal);
+      rTvMount.position.set(0, 1.56, 0.010);
+      recTvUnit.add(rTvMount);
+      const rTvTrim = new THREE.Mesh(new THREE.BoxGeometry(1.49, 0.85, 0.024), fDarkChrome);
+      rTvTrim.position.set(0, 1.56, 0.025);
+      rTvTrim.castShadow = true;
+      recTvUnit.add(rTvTrim);
+      const rTvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.475, 0.835, 0.028), fBlackMetal);
+      rTvBezel.position.set(0, 1.56, 0.027);
       recTvUnit.add(rTvBezel);
-      const rTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.78), fScreenRecTvOn);
-      rTvScreen.position.set(0, 1.56, 0.045);
+      const rTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.445, 0.805), fScreenRecTvOn);
+      rTvScreen.position.set(0, 1.56, 0.043);
       registerPowerScreen(rTvScreen, fScreenRecTvOn, fScreen);
       recTvUnit.add(rTvScreen);
 
       furnitureGroup.add(recTvUnit);
     }
 
-    // --- 3. MANAGER ROOM 1 (6-Seater Meeting Table + 6 Ergonomic Chairs) ---
-    const m1Table = new THREE.Mesh(new THREE.BoxGeometry(2.00, 0.048, 0.96), fWalnut);
-    m1Table.position.set(6.12, 0.74, -4.72);
-    m1Table.castShadow = true;
-    m1Table.receiveShadow = true;
-    furnitureGroup.add(m1Table);
-    for (const lx of [5.45, 6.79]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.72, 0.56), fBlackMetal);
-      leg.position.set(lx, 0.36, -4.72);
-      leg.castShadow = true;
-      furnitureGroup.add(leg);
+    // --- 3. MANAGER ROOM 1 (6-Seater Walnut Conference Table + 6 Sculpted Chairs) ---
+    {
+      const m1Sub = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.020, 0.88), fWalnutEdge);
+      m1Sub.position.set(6.12, 0.715, -4.72);
+      furnitureGroup.add(m1Sub);
+      const m1Table = new THREE.Mesh(new THREE.BoxGeometry(2.00, 0.036, 0.96), fWalnut);
+      m1Table.position.set(6.12, 0.742, -4.72);
+      m1Table.castShadow = true;
+      m1Table.receiveShadow = true;
+      furnitureGroup.add(m1Table);
+      const m1Hatch = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.008, 0.13), fBlackMetal);
+      m1Hatch.position.set(6.12, 0.762, -4.72);
+      furnitureGroup.add(m1Hatch);
+      for (const lx of [5.46, 6.78]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.69, 0.54), fBlackMetal);
+        leg.position.set(lx, 0.36, -4.72);
+        leg.castShadow = true;
+        furnitureGroup.add(leg);
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.016, 0.56), dirBrassTrim);
+        foot.position.set(lx, 0.008, -4.72);
+        furnitureGroup.add(foot);
+      }
     }
-    // 6 Ergonomic Chairs (3 North facing South + 3 South facing North — clear of door & curtain wall!)
     for (const cx of [5.52, 6.12, 6.72]) {
-      createTealConfChair(cx, -5.48, 0);       // North side facing +Z
-      createTealConfChair(cx, -3.96, Math.PI); // South side facing -Z
+      createTealConfChair(cx, -5.48, 0);
+      createTealConfChair(cx, -3.96, Math.PI);
     }
 
     // --- 4. MANAGER ROOM 2 (X: 4.28..7.19, Z: -3.23..-0.77) ---
@@ -2778,21 +3433,87 @@
     createGuestChair(5.05, -1.65, Math.PI / 2);
     createCabinet(5.85, -2.95, 1.15, 0.74, 0.40, 0, fWalnut);
 
-    // --- 5. PLAYING AREA (X: 4.28..6.56, Z: -0.54..1.89; column at x=5.30, z=-0.35) ---
-    // Foosball / game table cleanly south of column
-    const gTable = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.14, 0.68), fBlackMetal);
-    gTable.position.set(5.45, 0.80, 0.65);
-    gTable.castShadow = true;
-    furnitureGroup.add(gTable);
-    const gField = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.02, 0.56), fGreenFelt);
-    gField.position.set(5.45, 0.88, 0.65);
-    furnitureGroup.add(gField);
-    for (const gx of [4.95, 5.95]) {
-      for (const gz of [0.36, 0.94]) {
-        const gleg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.74, 0.06), fBlackMetal);
-        gleg.position.set(gx, 0.37, gz);
-        furnitureGroup.add(gleg);
+    // --- 5. PLAYING AREA / SPORTS ROOM (Realistic Architectural Foosball Table + Plush Lounge Sofa) ---
+    {
+      // Crisp procedural soccer pitch turf texture with white touchlines, center circle & penalty boxes!
+      const pCv = document.createElement('canvas'); pCv.width = 512; pCv.height = 280;
+      const pCtx = pCv.getContext('2d');
+      for (let s = 0; s < 10; s++) {
+        pCtx.fillStyle = s % 2 === 0 ? '#15803d' : '#178c43';
+        pCtx.fillRect(s * 51.2, 0, 52, 280);
       }
+      pCtx.strokeStyle = 'rgba(255,255,255,0.92)';
+      pCtx.lineWidth = 4;
+      pCtx.strokeRect(18, 18, 476, 244);
+      pCtx.beginPath(); pCtx.moveTo(256, 18); pCtx.lineTo(256, 262); pCtx.stroke();
+      pCtx.beginPath(); pCtx.arc(256, 140, 44, 0, Math.PI * 2); pCtx.stroke();
+      pCtx.strokeRect(18, 72, 68, 136);
+      pCtx.strokeRect(426, 72, 68, 136);
+      const pitchTex = new THREE.CanvasTexture(pCv);
+      pitchTex.colorSpace = THREE.SRGBColorSpace;
+      const pitchMat = new THREE.MeshStandardMaterial({ map: pitchTex, roughness: 0.65, metalness: 0.02 });
+      const redTeam = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+      const blueTeam = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4 });
+
+      const fg = new THREE.Group();
+      fg.position.set(5.45, 0, 0.65);
+      // Warm oak & matte-black foosball cabinet body + recessed pitch bed
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.14, 0.68), fWalnut);
+      cab.position.y = 0.78;
+      cab.castShadow = true; cab.receiveShadow = true;
+      fg.add(cab);
+      for (const sz of [-0.33, 0.33]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.06, 0.032), fBlackMetal);
+        rail.position.set(0, 0.87, sz);
+        fg.add(rail);
+      }
+      for (const sx of [-0.575, 0.575]) {
+        const endW = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.06, 0.68), fBlackMetal);
+        endW.position.set(sx, 0.87, 0);
+        fg.add(endW);
+        // Goal counter bead bar
+        const score = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.020, 0.22), chromeMat);
+        score.position.set(sx, 0.91, 0);
+        fg.add(score);
+      }
+      const field = new THREE.Mesh(new THREE.PlaneGeometry(1.10, 0.61), pitchMat);
+      field.rotation.x = -Math.PI / 2;
+      field.position.y = 0.855;
+      field.receiveShadow = true;
+      fg.add(field);
+
+      // 6 Chrome telescopic player rods + black ergonomic grips + red/blue player figures
+      const rodXs = [-0.42, -0.25, -0.08, 0.08, 0.25, 0.42];
+      rodXs.forEach((rx, idx) => {
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.98, 10), chromeMat);
+        rod.rotation.x = Math.PI / 2;
+        rod.position.set(rx, 0.875, (idx % 2 === 0 ? 0.04 : -0.04));
+        fg.add(rod);
+        const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.11, 10), fBlackMetal);
+        grip.rotation.x = Math.PI / 2;
+        grip.position.set(rx, 0.875, idx % 2 === 0 ? 0.48 : -0.48);
+        fg.add(grip);
+        const pOffsets = (idx === 0 || idx === 5) ? [0] : [-0.16, 0, 0.16];
+        for (const pz of pOffsets) {
+          const plr = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.065, 0.024), idx % 2 === 0 ? redTeam : blueTeam);
+          plr.position.set(rx, 0.872, pz);
+          fg.add(plr);
+        }
+      });
+
+      // Angled heavy-duty matte-black legs + chrome leveling discs
+      for (const gx of [-0.50, 0.50]) {
+        for (const gz of [-0.28, 0.28]) {
+          const gleg = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.72, 0.062), fBlackMetal);
+          gleg.position.set(gx, 0.365, gz);
+          gleg.castShadow = true;
+          fg.add(gleg);
+          const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.040, 0.014, 12), chromeMat);
+          pad.position.set(gx, 0.007, gz);
+          fg.add(pad);
+        }
+      }
+      furnitureGroup.add(fg);
     }
     createSofa(5.45, 1.48, 1.45, Math.PI);
 
@@ -2870,37 +3591,48 @@
       cg.position.set(x, 0, z);
       cg.rotation.y = rotY;
       const seatY = 0.64;
-      for (const lx of [-0.14, 0.14]) {
-        for (const lz of [-0.14, 0.14]) {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.010, seatY - 0.01, 8), fBlackMetal);
-          leg.position.set(lx, (seatY - 0.01) / 2, lz);
+      for (const lx of [-0.145, 0.145]) {
+        for (const lz of [-0.145, 0.145]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.009, seatY - 0.012, 10), fBlackMetal);
+          leg.position.set(lx, (seatY - 0.012) / 2 + 0.008, lz);
+          leg.rotation.set(lz * 0.18, 0, -lx * 0.18);
           cg.add(leg);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.010, 8), chromeMat);
+          cap.position.set(lx * 1.08, 0.005, lz * 1.08);
+          cg.add(cap);
         }
       }
-      // Horizontal matte-black tubular footrest rails at 0.22m height
-      for (const fz of [-0.14, 0.14]) {
-        const fRailX = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.28, 8), fBlackMetal);
+      // Welded matte-black tubular footrest frame at 0.22m height
+      for (const fz of [-0.15, 0.15]) {
+        const fRailX = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.30, 8), fBlackMetal);
         fRailX.rotation.z = Math.PI / 2;
         fRailX.position.set(0, 0.22, fz);
         cg.add(fRailX);
       }
-      for (const fx of [-0.14, 0.14]) {
-        const fRailZ = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.28, 8), fBlackMetal);
+      for (const fx of [-0.15, 0.15]) {
+        const fRailZ = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.30, 8), fBlackMetal);
         fRailZ.rotation.x = Math.PI / 2;
         fRailZ.position.set(fx, 0.22, 0);
         cg.add(fRailZ);
       }
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.036, 0.35), fLightWood);
-      seat.position.y = seatY;
-      seat.castShadow = true;
-      cg.add(seat);
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.26, 0.03), fLightWood);
-      back.position.set(0, seatY + 0.19, -0.16);
+      // Molded bentwood oak seat pan + upholstered charcoal fabric seat pad + curved bentwood backrest
+      const seatPan = buildContouredSeat(0.37, 0.36, 0.026, fLightWood);
+      seatPan.position.y = seatY - 0.008;
+      cg.add(seatPan);
+      const seatPad = buildContouredSeat(0.32, 0.31, 0.022, fFabric);
+      seatPad.position.y = seatY + 0.012;
+      cg.add(seatPad);
+      const back = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.22, 0.19, 18, 1, true, Math.PI * 0.72, Math.PI * 0.56),
+        new THREE.MeshStandardMaterial({ map: lightOakSet.map, roughness: 0.44, side: THREE.DoubleSide })
+      );
+      back.position.set(0, seatY + 0.20, 0.03);
       back.castShadow = true;
       cg.add(back);
-      for (const sx of [-0.13, 0.13]) {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.28, 8), fBlackMetal);
-        post.position.set(sx, seatY + 0.11, -0.16);
+      for (const sx of [-0.125, 0.125]) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.25, 8), fBlackMetal);
+        post.position.set(sx, seatY + 0.11, -0.165);
+        post.rotation.x = -0.08;
         cg.add(post);
       }
       furnitureGroup.add(cg);
@@ -2969,10 +3701,24 @@
       const zMid = (zNorth + zSouth) / 2;
       const xMid = (xs[0] + xs[xs.length - 1]) / 2;
       const totalW = (xs[xs.length - 1] - xs[0]) + 1.20;
-      const div = new THREE.Mesh(new THREE.BoxGeometry(totalW, 0.40, 0.035), fDivider);
-      div.position.set(xMid, 0.95, zMid);
+      // Woven royal-blue acoustic PET divider screen framed in satin-anodized aluminum U-channel + black desk clamps!
+      const div = new THREE.Mesh(new THREE.BoxGeometry(totalW - 0.02, 0.39, 0.028), fDivider);
+      div.position.set(xMid, 0.945, zMid);
       div.castShadow = true;
       furnitureGroup.add(div);
+      const topCap = new THREE.Mesh(new THREE.BoxGeometry(totalW, 0.014, 0.034), fAlumTrimMat);
+      topCap.position.set(xMid, 1.144, zMid);
+      furnitureGroup.add(topCap);
+      for (const ex of [xMid - totalW / 2 + 0.007, xMid + totalW / 2 - 0.007]) {
+        const endCap = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.40, 0.034), fAlumTrimMat);
+        endCap.position.set(ex, 0.948, zMid);
+        furnitureGroup.add(endCap);
+      }
+      for (const cx of xs) {
+        const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.048, 0.065), fBlackMetal);
+        clamp.position.set(cx, 0.755, zMid);
+        furnitureGroup.add(clamp);
+      }
 
       for (const x of xs) {
         createDesk(x, zNorth, 1.18, 0.58, 0, fWorkstationWood, true, false);
@@ -3304,12 +4050,12 @@
     // =========================================================================
     // SCULPTURAL RECEPTION DESK + CURVED BOUCLÉ LOUNGE + WALK-IN CUSTOMER PODS (Photo 1:1 Match)
     // =========================================================================
-    const fBoucle = new THREE.MeshStandardMaterial({ color: 0xbcb5ab, roughness: 0.94, metalness: 0.0 });
-    const fPillowOrange = new THREE.MeshStandardMaterial({ color: 0xc24a12, roughness: 0.82, metalness: 0.0 });
-    const fPillowBeige = new THREE.MeshStandardMaterial({ color: 0xcfc7bc, roughness: 0.88, metalness: 0.0 });
-    const fRugMat = new THREE.MeshStandardMaterial({ color: 0x706c68, roughness: 0.98, metalness: 0.0 });
-    const fTealChair = new THREE.MeshStandardMaterial({ color: 0x0f6b74, roughness: 0.72, metalness: 0.04 });
-    const fOrangeChair = new THREE.MeshStandardMaterial({ color: 0xd95816, roughness: 0.68, metalness: 0.04 });
+    const fBoucle = new THREE.MeshStandardMaterial({ color: 0xbeb7ad, bumpMap: boucleBump, bumpScale: 0.0045, roughness: 0.95, metalness: 0.0 });
+    const fPillowOrange = new THREE.MeshStandardMaterial({ color: 0xc24a12, bumpMap: fabricBump, bumpScale: 0.0032, roughness: 0.84, metalness: 0.0 });
+    const fPillowBeige = new THREE.MeshStandardMaterial({ color: 0xd2cabf, bumpMap: boucleBump, bumpScale: 0.0035, roughness: 0.88, metalness: 0.0 });
+    const fRugMat = new THREE.MeshStandardMaterial({ color: 0x706c68, bumpMap: boucleBump, bumpScale: 0.005, roughness: 0.98, metalness: 0.0 });
+    const fTealChair = new THREE.MeshStandardMaterial({ color: 0x0f6b74, bumpMap: fabricBump, bumpScale: 0.003, roughness: 0.74, metalness: 0.04 });
+    const fOrangeChair = new THREE.MeshStandardMaterial({ color: 0xd95816, bumpMap: fabricBump, bumpScale: 0.003, roughness: 0.70, metalness: 0.04 });
 
     // --- 1. LUXURY MARBLE + DIAGONAL FLUTED OAK + GOLD INLAY RECEPTION DESK (-2.56, 3.36) ---
     const recGroup = new THREE.Group();
@@ -3491,12 +4237,14 @@
       { ang: Math.PI * 1.06, mat: fPillowOrange },
     ];
     for (const ps of pillowSpecs) {
-      const px = Math.cos(ps.ang) * (sofaR + 0.05);
-      const pz = Math.sin(ps.ang) * (sofaR + 0.05);
-      const pil = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.30, 0.12), ps.mat);
-      pil.position.set(px, 0.46, pz);
+      const px = Math.cos(ps.ang) * (sofaR + 0.04);
+      const pz = Math.sin(ps.ang) * (sofaR + 0.04);
+      // Plump sculpted rounded designer throw pillow (replaces flat BoxGeometry!)
+      const pil = new THREE.Mesh(new THREE.SphereGeometry(0.19, 18, 14), ps.mat);
+      pil.scale.set(1.05, 0.96, 0.42);
+      pil.position.set(px, 0.465, pz);
       pil.rotation.y = -ps.ang + Math.PI / 2;
-      pil.rotation.x = -0.25;
+      pil.rotation.x = -0.28;
       pil.castShadow = true;
       sofaGroup.add(pil);
     }
@@ -3537,64 +4285,79 @@
       const pg = new THREE.Group();
       pg.position.set(cx, 0, cz);
       pg.rotation.y = rotY;
-      // Natural-oak tabletop on slim black steel legs (0.96m x 0.64m)
-      const top = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.036, 0.64), fWorkstationWood);
-      top.position.y = 0.74;
+      // Natural-oak beveled consultation tabletop + dark edge-band + slim tubular steel legs (0.96m x 0.64m)
+      const sub = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.010, 0.62), fOakEdgeMat);
+      sub.position.y = 0.718;
+      pg.add(sub);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.028, 0.64), fWorkstationWood);
+      top.position.y = 0.736;
       top.castShadow = true;
       top.receiveShadow = true;
       pg.add(top);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.003, 0.26), fDeskPadMat);
+      pad.position.set(0, 0.752, 0.08);
+      pg.add(pad);
       for (const lx of [-0.44, 0.44]) {
         for (const lz of [-0.28, 0.28]) {
-          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.72, 0.035), fBlackMetal);
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.014, 0.715, 10), fBlackMetal);
           leg.position.set(lx, 0.36, lz);
           leg.castShadow = true;
           pg.add(leg);
         }
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.024, 0.56), fBlackMetal);
+        bar.position.set(lx, 0.708, 0);
+        pg.add(bar);
       }
 
-      // Burnt-orange executive staff swivel chair on the SW wall side (local +Z, facing -Z into Reception)
+      // Burnt-orange sculpted executive staff swivel chair on the SW wall side
       const oc = new THREE.Group();
       oc.position.set(0, 0, 0.52);
       oc.rotation.y = Math.PI;
-      const oStem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.38, 10), fBlackMetal);
-      oStem.position.y = 0.22;
-      oc.add(oStem);
-      for (let i = 0; i < 5; i++) {
-        const l = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.025), fBlackMetal);
-        const a = (i / 5) * Math.PI * 2;
-        l.position.set(Math.cos(a) * 0.12, 0.045, Math.sin(a) * 0.12);
-        l.rotation.y = -a;
-        oc.add(l);
-      }
-      const oSeat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.43), fOrangeChair);
-      oSeat.position.y = 0.45;
-      oSeat.castShadow = true;
+      oc.add(buildSwivelCasterBase(fBlackMetal, 0.25));
+      const oSeat = buildContouredSeat(0.46, 0.43, 0.06, fOrangeChair);
+      oSeat.position.set(0, 0.45, 0.01);
       oc.add(oSeat);
-      const oBack = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.48, 0.055), fOrangeChair);
-      oBack.position.set(0, 0.70, -0.19);
-      oBack.castShadow = true;
+      const oBack = buildContouredBackrest(0.44, 0.45, 0.054, fOrangeChair);
+      oBack.rotation.x = -0.10;
+      oBack.position.set(0, 0.69, -0.19);
       oc.add(oBack);
+      for (const sx of [-0.23, 0.23]) {
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.26, 8), fBlackMetal);
+        arm.rotation.x = Math.PI / 2;
+        arm.position.set(sx, 0.60, -0.03);
+        oc.add(arm);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.16, 8), fBlackMetal);
+        post.position.set(sx, 0.52, 0.08);
+        oc.add(post);
+      }
       pg.add(oc);
 
-      // Teal cantilevered visitor chair on the NE aisle side (local -Z, facing +Z toward staff & World Map)
+      // Teal cantilevered visitor armchair on the NE aisle side
       const tc = new THREE.Group();
       tc.position.set(0, 0, -0.52);
-      // Black cantilevered sled base
-      for (const sx of [-0.20, 0.20]) {
-        const sled = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.44), fBlackMetal);
-        sled.position.set(sx, 0.02, 0);
+      for (const sx of [-0.205, 0.205]) {
+        const sled = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.45, 10), fBlackMetal);
+        sled.rotation.x = Math.PI / 2;
+        sled.position.set(sx, 0.014, 0);
         tc.add(sled);
-        const up = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.42, 0.022), fBlackMetal);
-        up.position.set(sx, 0.22, 0.19);
+        const up = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.43, 10), fBlackMetal);
+        up.position.set(sx, 0.225, 0.20);
+        up.rotation.x = -0.06;
         tc.add(up);
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.36, 10), fBlackMetal);
+        arm.rotation.x = Math.PI / 2;
+        arm.position.set(sx, 0.59, 0.02);
+        tc.add(arm);
+        const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.016, 0.22), fTealChair);
+        armPad.position.set(sx, 0.602, 0.02);
+        tc.add(armPad);
       }
-      const tSeat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.055, 0.42), fTealChair);
-      tSeat.position.y = 0.44;
-      tSeat.castShadow = true;
+      const tSeat = buildContouredSeat(0.46, 0.42, 0.056, fTealChair);
+      tSeat.position.set(0, 0.44, 0.01);
       tc.add(tSeat);
-      const tBack = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.42, 0.05), fTealChair);
-      tBack.position.set(0, 0.66, -0.19);
-      tBack.castShadow = true;
+      const tBack = buildContouredBackrest(0.44, 0.40, 0.052, fTealChair);
+      tBack.rotation.x = -0.10;
+      tBack.position.set(0, 0.66, -0.185);
       tc.add(tBack);
       pg.add(tc);
 
@@ -5162,469 +5925,700 @@
     }
 
     // =========================================================================
-    // HEIGHT-SYNCED MEP SYSTEM: FIREFIGHTING, FIRE ALARM & HVAC VENTS
-    // (Fully Visible in Both 3D/Top View & Standing Inside Eye-Level Walkthrough!)
+    // HEIGHT-SYNCED REAL-SCALE MEP SYSTEM (1:1 SYNCED WITH DUBAI MEP DRAWINGS)
+    // - 40×40 cm (0.40 × 0.40 m) Architectural AC Supply & Return Grills in EVERY Room
+    //   (White in enclosed 2.70m rooms; Gray in 3.20m Open Ceiling matching Gray Ducts!)
+    // - Real-Size Ceiling Fire Sprinklers (Ø62mm escutcheon, Ø26mm toothed deflector,
+    //   30mm drop, Ø3.2×11mm red 68°C quartzoid bulb) + Server FM-200 Nozzle in EVERY Room
+    // - Real-Size Low-Profile Optical Smoke Detectors (Ø100mm base, 26mm slim dome) in EVERY Room
+    // - Digital Glass Touchscreen AC Thermostats (TR-1..TR-3), Fire Extinguishers (ABC & CO2),
+    //   Edge-Lit Green ISO 7010 EXIT Signs, 14 × 3-Hr Emergency LED Spitfire Downlights & EM-TS
     // =========================================================================
-    const mepWhiteMat     = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.42, metalness: 0.10 });
-    const mepDarkPlenum   = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.92, metalness: 0.05 });
-    const mepChromeMat    = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.18, metalness: 0.92 });
-    const mepBrassMat     = new THREE.MeshStandardMaterial({ color: 0xd4a44a, roughness: 0.28, metalness: 0.88 });
-    const mepFireRedMat   = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.22 });
-    const mepRedGlowMat   = new THREE.MeshBasicMaterial({ color: 0xff3b30 });
+    const mepWhiteMat     = new THREE.MeshStandardMaterial({ color: 0xf2f5f8, roughness: 0.38, metalness: 0.08 });
+    const mepGrayGrillMat = new THREE.MeshStandardMaterial({ color: 0x67707b, roughness: 0.48, metalness: 0.20 });
+    const mepDarkPlenum   = new THREE.MeshStandardMaterial({ color: 0x12161d, roughness: 0.94, metalness: 0.04 });
+    const mepChromeMat    = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.14, metalness: 0.94 });
+    const mepBrassMat     = new THREE.MeshStandardMaterial({ color: 0xd4a44a, roughness: 0.24, metalness: 0.88 });
+    const mepFireRedMat   = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.26, metalness: 0.22 });
+    const mepRedGlowMat   = new THREE.MeshBasicMaterial({ color: 0xff2e24 });
+    const mepEmergLensMat = new THREE.MeshBasicMaterial({ color: 0xf0f9ff });
     const mepLcdCyanMat   = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
 
-    // Procedural Crisp Illuminated Emerald-Green LED "EXIT" Sign Texture (visible in Walkthrough & 3D!)
+    // High-Res Edge-Lit Acrylic Dubai Civil Defence (DCD) ISO 7010 Running-Man "EXIT / مخرج" Sign Texture
     function createExitSignTexture() {
       const c = document.createElement('canvas');
-      c.width = 512; c.height = 192;
+      c.width = 512; c.height = 210;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#059669';
-      ctx.fillRect(0, 0, 512, 192);
-      ctx.strokeStyle = '#a7f3d0';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(10, 10, 492, 172);
-      // White running-man / doorway icon on left
+      const grad = ctx.createLinearGradient(0, 0, 0, 210);
+      grad.addColorStop(0, '#047857');
+      grad.addColorStop(0.5, '#059669');
+      grad.addColorStop(1, '#047857');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 210);
+      ctx.strokeStyle = 'rgba(209, 250, 229, 0.92)';
+      ctx.lineWidth = 7;
+      ctx.strokeRect(10, 10, 492, 190);
+      // White open doorway + ISO 7010 running-man pictogram on left
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(36, 36, 72, 120);
+      ctx.fillRect(30, 32, 74, 146);
       ctx.fillStyle = '#059669';
-      ctx.beginPath(); ctx.arc(72, 62, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(62, 78, 22, 34);
-      ctx.fillRect(52, 110, 14, 34);
-      ctx.fillRect(78, 110, 14, 34);
-      // Bold crisp "EXIT" typography
+      ctx.beginPath(); ctx.arc(68, 62, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 9; ctx.strokeStyle = '#059669'; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(66, 77); ctx.lineTo(62, 115); ctx.lineTo(44, 148); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(62, 115); ctx.lineTo(82, 136); ctx.lineTo(88, 158); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(50, 96); ctx.lineTo(66, 84); ctx.lineTo(84, 98); ctx.stroke();
+      // Bold "EXIT" + Arabic "مخرج" + Directional Arrow
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 106px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = '900 76px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('EXIT', 300, 102);
+      ctx.fillText('EXIT', 256, 84);
+      ctx.font = '700 42px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('مخرج', 256, 152);
+      // Bold ISO escape arrow on right
+      ctx.lineWidth = 13; ctx.strokeStyle = '#ffffff';
+      ctx.beginPath(); ctx.moveTo(392, 105); ctx.lineTo(466, 105); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(436, 72); ctx.lineTo(470, 105); ctx.lineTo(436, 138); ctx.stroke();
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
     const exitSignFaceMat = new THREE.MeshBasicMaterial({ map: createExitSignTexture() });
 
+    // High-Res Digital Glass FCU Touchscreen Thermostat Texture ("22.5°C · COOL · AUTO")
+    function createThermostatScreenTex(tempText = '22.5°') {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0a121e';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(12, 12, 232, 232);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '700 22px -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('❄ COOL', 24, 44);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('AUTO ▂▄▆', 232, 44);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 72px -apple-system, sans-serif';
+      ctx.fillText(tempText, 128, 134);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 20px -apple-system, sans-serif';
+      ctx.fillText('SET 22.0°C  ·  RH 46%', 128, 174);
+      // Capacitive touch icons along bottom
+      ctx.fillStyle = '#1e293b';
+      for (let i = 0; i < 4; i++) ctx.fillRect(22 + i * 55, 198, 46, 34);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 20px sans-serif';
+      ['⏻', 'M', '−', '+'].forEach((s, i) => ctx.fillText(s, 45 + i * 55, 222));
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshBasicMaterial({ map: tex });
+    }
+    const thermoScreenMat = createThermostatScreenTex('22.5°');
+
+    // High-Res DCD Photoluminescent Red/White Fire Extinguisher Identification Sign Plaque Texture
+    function createExtinguisherSignTex(kindLabel = 'DRY POWDER', subLabel = 'ABC · ALL FIRES') {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 340;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 256, 340);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(10, 10, 236, 210);
+      // White extinguisher icon silhouette
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(102, 74, 52, 118);
+      ctx.beginPath(); ctx.arc(128, 76, 26, Math.PI, 0); ctx.fill();
+      ctx.fillRect(120, 38, 16, 18);
+      ctx.fillRect(114, 34, 42, 8);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 25px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('FIRE', 128, 252);
+      ctx.font = '800 21px -apple-system, sans-serif';
+      ctx.fillText('EXTINGUISHER', 128, 278);
+      ctx.fillStyle = kindLabel === 'CO2 GAS' ? '#111827' : '#1d4ed8';
+      ctx.fillRect(18, 292, 220, 34);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 18px -apple-system, sans-serif';
+      ctx.fillText(`${kindLabel} (${subLabel})`, 128, 315);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshBasicMaterial({ map: tex });
+    }
+    const extSignAbcMat = createExtinguisherSignTex('DRY POWDER', '6kg ABC');
+    const extSignCo2Mat = createExtinguisherSignTex('CO2 GAS', '5kg ELECTRICAL');
+
+    // Shared Realistic 40x40cm (0.40m × 0.40m) Square Architectural AC Diffuser Grill Builder!
+    // - Supply (isReturn=false): 40×40cm bevelled frame + deep dark plenum throat + 3 nested 4-way stepped louver cones + diagonal mitre ribs
+    // - Return/Exhaust (isReturn=true): 40×40cm bevelled frame + deep dark plenum throat + 10 angled 45° architectural louver blades
+    function createDiffuser40x40Mesh(isReturn = false, frameMat = mepWhiteMat, throatMat = mepDarkPlenum) {
+      const S = 0.40; // Exact 40x40 cm (400 x 400 mm) outer grill dimension!
+      const flange = 0.032;
+      const inner = S - flange * 2; // 0.336m clear louver throat
+      const g = new THREE.Group();
+
+      // 4 perimeter bevelled outer flange frame bars (true hollow opening so dark throat has real depth!)
+      const fbN = new THREE.Mesh(new THREE.BoxGeometry(S, 0.015, flange), frameMat);
+      fbN.position.set(0, 0, -(S / 2 - flange / 2));
+      const fbS = fbN.clone(); fbS.position.z = (S / 2 - flange / 2);
+      const fbW = new THREE.Mesh(new THREE.BoxGeometry(flange, 0.015, inner), frameMat);
+      fbW.position.set(-(S / 2 - flange / 2), 0, 0);
+      const fbE = fbW.clone(); fbE.position.x = (S / 2 - flange / 2);
+      g.add(fbN, fbS, fbW, fbE);
+
+      // Recessed dark acoustic plenum shadow box behind louvers
+      const throat = new THREE.Mesh(new THREE.BoxGeometry(inner + 0.004, 0.016, inner + 0.004), throatMat);
+      throat.position.y = 0.007;
+      g.add(throat);
+
+      if (!isReturn) {
+        // 3 concentric hollow 4-way stepped directional louver cones + center core cone + 4 diagonal corner mitre spines
+        const coneSpecs = [
+          { span: 0.276, bar: 0.016, y: -0.002 },
+          { span: 0.194, bar: 0.015, y: -0.004 },
+          { span: 0.112, bar: 0.014, y: -0.006 }
+        ];
+        for (const cs of coneSpecs) {
+          const half = cs.span / 2 - cs.bar / 2;
+          const hBar1 = new THREE.Mesh(new THREE.BoxGeometry(cs.span, 0.016, cs.bar), frameMat);
+          hBar1.position.set(0, cs.y, -half);
+          const hBar2 = hBar1.clone(); hBar2.position.z = half;
+          const vBar1 = new THREE.Mesh(new THREE.BoxGeometry(cs.bar, 0.016, cs.span - cs.bar * 2), frameMat);
+          vBar1.position.set(-half, cs.y, 0);
+          const vBar2 = vBar1.clone(); vBar2.position.x = half;
+          g.add(hBar1, hBar2, vBar1, vBar2);
+        }
+        const core = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.016, 0.044), frameMat);
+        core.position.y = -0.007;
+        g.add(core);
+        // 4 slim diagonal corner mitre ribs
+        const diagLen = inner * 0.66;
+        for (const ang of [Math.PI / 4, -Math.PI / 4]) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.008, 0.006), frameMat);
+          rib.rotation.y = ang;
+          rib.position.y = 0.001;
+          g.add(rib);
+        }
+      } else {
+        // 10 crisp 45°-angled parallel return/exhaust louver blades spanning the 33.6cm throat
+        const nBlades = 10;
+        for (let i = 0; i < nBlades; i++) {
+          const bz = -inner / 2 + (i + 0.5) * (inner / nBlades);
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(inner - 0.004, 0.016, 0.009), frameMat);
+          blade.position.set(0, -0.002, bz);
+          blade.rotation.x = 0.48;
+          g.add(blade);
+        }
+      }
+      return g;
+    }
+
+    // Shared Real-Size Ceiling Fire Sprinkler Builder (1:1 Physical Scale: Ø62mm escutcheon, Ø26mm toothed deflector, 30mm drop!)
+    function createRealSizeSprinklerMesh(metalMat = mepChromeMat, isFm200 = false) {
+      const g = new THREE.Group();
+      // Slim two-piece recessed escutcheon rosette ring (Ø62mm = radius 0.031m, 4mm thin)
+      const outerRing = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.004, 20), metalMat);
+      outerRing.position.y = -0.002;
+      g.add(outerRing);
+      const innerCup = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.015, 0.008, 16), metalMat);
+      innerCup.position.y = -0.005;
+      g.add(innerCup);
+
+      if (!isFm200) {
+        // Threaded 1/2" NPT hex boss (Ø15mm)
+        const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.009, 6), metalMat);
+        boss.position.y = -0.011;
+        g.add(boss);
+        // Twin slim cast-metal sprinkler yoke arms (2.8mm wide) framing the quartzoid bulb
+        for (const ax of [-0.0068, 0.0068]) {
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0014, 0.017, 6), metalMat);
+          arm.position.set(ax, -0.020, 0);
+          g.add(arm);
+        }
+        const yokeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.004, 10), metalMat);
+        yokeBase.position.y = -0.028;
+        g.add(yokeBase);
+        // Real-scale 3.2mm × 11mm Ruby-Red 68°C Quartzoid Thermal Glass Bulb!
+        const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.011, 10), mepRedGlowMat);
+        bulb.position.y = -0.0205;
+        g.add(bulb);
+        // Real-scale Ø26mm (radius 0.013m) toothed circular spray deflector disc at y = -30mm!
+        const defl = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.0018, 18), metalMat);
+        defl.position.y = -0.030;
+        g.add(defl);
+      } else {
+        // Dedicated Server Room 360° Radial Brass FM-200 Clean-Agent Discharge Nozzle (Ø32mm, 34mm drop)
+        const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.012, 6), mepBrassMat);
+        hex.position.y = -0.012;
+        g.add(hex);
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.012, 0.018, 16), mepBrassMat);
+        body.position.y = -0.026;
+        g.add(body);
+        const portBand = new THREE.Mesh(new THREE.CylinderGeometry(0.0154, 0.0145, 0.005, 16), mepDarkPlenum);
+        portBand.position.y = -0.026;
+        g.add(portBand);
+      }
+      return g;
+    }
+
+    // Shared Real-Size Addressable Optical Smoke Detector Builder (1:1 Physical Scale: Ø100mm base, 26mm low-profile dome!)
+    function createRealSizeSmokeDetectorMesh(bodyMat = mepWhiteMat) {
+      const g = new THREE.Group();
+      // Twist-lock ceiling mounting base (exact Ø100mm = radius 0.050m, 6mm thin!)
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.049, 0.006, 24), bodyMat);
+      base.position.y = -0.003;
+      g.add(base);
+      // Upper tapered housing skirt (Ø86mm -> Ø78mm)
+      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.039, 0.009, 24), bodyMat);
+      upper.position.y = -0.0105;
+      g.add(upper);
+      // Dark charcoal optical smoke-entry insect mesh labyrinth band (Ø74mm, 5mm slot)
+      const chamber = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.036, 0.005, 22), mepDarkPlenum);
+      chamber.position.y = -0.017;
+      g.add(chamber);
+      // Smooth contoured lower sensing cap (Ø74mm tapering cleanly to Ø52mm at y = -26mm!)
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.026, 0.007, 24), bodyMat);
+      cap.position.y = -0.0225;
+      g.add(cap);
+      // Twin real-scale 2.2mm dual-LED polling indicators (180° apart so visible from any angle)
+      for (const lx of [-0.022, 0.022]) {
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.0016, 8, 8), mepRedGlowMat);
+        led.position.set(lx, -0.0255, 0);
+        g.add(led);
+      }
+      return g;
+    }
+
+    // Shared Real-Size 3-Hour Non-Maintained Emergency LED "Spitfire" Ceiling Luminaire (Ø84mm bezel, clear fresnel lens + green charge LED!)
+    function createRealSizeEmergDownlightMesh(bodyMat = mepWhiteMat) {
+      const g = new THREE.Group();
+      const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.005, 22), bodyMat);
+      bezel.position.y = -0.0025;
+      g.add(bezel);
+      const lensRing = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.006, 18), mepChromeMat);
+      lensRing.position.y = -0.004;
+      g.add(lensRing);
+      const lens = new THREE.Mesh(new THREE.SphereGeometry(0.016, 16, 10, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), mepEmergLensMat);
+      lens.position.y = -0.004;
+      g.add(lens);
+      // Signature bright green 3mm LiFePO4 battery-healthy charge indicator LED + micro red test button!
+      const greenLed = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 8, 8), fLedGreen);
+      greenLed.position.set(0.029, -0.0055, 0);
+      g.add(greenLed);
+      const testBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.0020, 0.0020, 0.003, 8), mepFireRedMat);
+      testBtn.position.set(-0.029, -0.005, 0);
+      g.add(testBtn);
+      return g;
+    }
+
     function buildMEP(ceilingH) {
       mepWallGroup.clear();
       mepCeilingGroup.clear();
+      mepAcEncGroup.clear();
+      mepAcOpenGroup.clear();
+      mepThermoGroup.clear();
+      mepSprinklerEncGroup.clear();
+      mepSprinklerOpenGroup.clear();
+      mepDetectorEncGroup.clear();
+      mepDetectorOpenGroup.clear();
+      mepExtingGroup.clear();
+      mepEmergEncGroup.clear();
+      mepEmergOpenGroup.clear();
 
-      // 1) HVAC LINEAR SLOT CEILING DIFFUSERS (Sleek double-slot architectural AC vents flush in ceiling!)
-      function addLinearHvacDiffuser(x, z, len, rotY = 0) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.008, z);
+      // 1) 40×40 cm (0.40 × 0.40 m) AC SUPPLY & RETURN DIFFUSER GRILLS IN EVERY SINGLE ROOM!
+      function addAcDiffuser40x40(x, z, rotY = 0, isReturn = false) {
+        const inOpen = isInOpenCeilingZone(x, z);
+        const g = createDiffuser40x40Mesh(isReturn, inOpen ? mepGrayGrillMat : mepWhiteMat, mepDarkPlenum);
+        g.position.set(x, inOpen ? 2.74 : (ceilingH - 0.007), z);
         g.rotation.y = rotY;
-        const bezel = new THREE.Mesh(new THREE.BoxGeometry(len + 0.05, 0.014, 0.145), mepWhiteMat);
-        g.add(bezel);
-        const cavity = new THREE.Mesh(new THREE.BoxGeometry(len, 0.018, 0.095), mepDarkPlenum);
-        cavity.position.y = -0.003;
-        g.add(cavity);
-        // 3 slim matte-black center airfoil vanes dividing the dual air slots
-        for (const vz of [-0.022, 0, 0.022]) {
-          const vane = new THREE.Mesh(new THREE.BoxGeometry(len - 0.01, 0.020, 0.008), fBlackMetal);
-          vane.position.set(0, -0.004, vz);
-          g.add(vane);
-        }
-        mepCeilingGroup.add(g);
+        (inOpen ? mepAcOpenGroup : mepAcEncGroup).add(g);
       }
 
-      // 2) HVAC 4-WAY SQUARE SUPPLY DIFFUSER (Exact CAD SD1-300X300: 540×540mm face, 3 concentric stepped louver cones!)
-      function addSupplyDiffuserCAD(x, z, rotY = 0, size = 0.54) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.008, z);
-        g.rotation.y = rotY;
-        const outer = new THREE.Mesh(new THREE.BoxGeometry(size, 0.016, size), mepWhiteMat);
-        g.add(outer);
-        const plenum = new THREE.Mesh(new THREE.BoxGeometry(size * 0.78, 0.020, size * 0.78), mepDarkPlenum);
-        plenum.position.y = -0.003;
-        g.add(plenum);
-        for (const frac of [0.64, 0.44, 0.22]) {
-          const ring = new THREE.Mesh(new THREE.BoxGeometry(size * frac, 0.024, size * frac), mepWhiteMat);
-          ring.position.y = -0.005;
-          g.add(ring);
-          if (frac > 0.25) {
-            const gap = new THREE.Mesh(new THREE.BoxGeometry(size * (frac - 0.08), 0.026, size * (frac - 0.08)), mepDarkPlenum);
-            gap.position.y = -0.005;
-            g.add(gap);
-          }
-        }
-        mepCeilingGroup.add(g);
-      }
+      // 15 Supply Air 40x40cm Diffusers + Dedicated Server Room Cooling 40x40cm Supply Diffuser (Every Room Covered!)
+      const supplyDiffusers40 = [
+        [-4.350,   5.050, 0],          // Reception / Client Lounge West
+        [-2.050,   4.950, 0],          // Reception / Client Lounge East
+        [-2.740,   0.520, 0],          // Pantry (centered cleanly between 2x2 spots!)
+        [-3.450,  -1.680, 0],          // Server Room Dedicated 24/7 AC Supply Grill (clear of 42U rack & spots!)
+        [-2.588, -10.186, 0],          // Open Workspace NW (Gray 40x40cm)
+        [ 1.653, -10.302, 0],          // Open Workspace North (Gray 40x40cm)
+        [-0.395,  -8.114, 0],          // Open Workspace NW-Center (Gray 40x40cm)
+        [ 3.211,  -7.720, 0],          // Open Workspace NE (Gray 40x40cm)
+        [-0.512,  -5.412, 0],          // Open Workspace Central-North Aisle (Gray 40x40cm)
+        [ 2.900,  -5.312, 0],          // Open Workspace East (Gray 40x40cm)
+        [ 2.184,  -0.444, 0],          // Open Workspace South (Gray 40x40cm)
+        [ 6.120,  -5.520, 0],          // Manager Room 1 (centered between North spots, clear of HP-3!)
+        [ 5.050,  -1.950, 0],          // Manager Room 2 (centered West of HP-4!)
+        [ 5.450,   0.350, 0],          // Sports Room North-Center
+        [ 3.550,   2.700, 0],          // Director Room North (centered between 2x2 spots, clear of central HP-2!)
+        [ 2.420,   7.920, -0.534]      // Meeting Room NE (aligned parallel to rotated ceiling grid!)
+      ];
+      for (const [x, z, rot] of supplyDiffusers40) addAcDiffuser40x40(x, z, rot, false);
 
-      // 2b) HVAC SQUARE RETURN AIR EGG-CRATE / BAR DIFFUSER (Exact CAD RD: 600×600mm outer bezel + parallel linear blades!)
-      function addReturnDiffuserCAD(x, z, rotY = 0, size = 0.58) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.008, z);
-        g.rotation.y = rotY;
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(size, 0.015, size), mepWhiteMat));
-        const inner = new THREE.Mesh(new THREE.BoxGeometry(size - 0.08, 0.019, size - 0.08), mepDarkPlenum);
-        inner.position.y = -0.003;
-        g.add(inner);
-        const bladeCount = 8;
-        const innerSpan = size - 0.10;
-        for (let i = 0; i < bladeCount; i++) {
-          const bz = -innerSpan / 2 + (i + 0.5) * (innerSpan / bladeCount);
-          const blade = new THREE.Mesh(new THREE.BoxGeometry(innerSpan, 0.021, 0.012), mepWhiteMat);
-          blade.position.set(0, -0.004, bz);
-          g.add(blade);
-        }
-        mepCeilingGroup.add(g);
-      }
+      // Return & Exhaust 40x40cm Louver Grills in Every Zone (including Phone Booth, Washing Area & Toilet!)
+      const returnDiffusers40 = [
+        [-0.850,   6.650, -0.534],     // Client Lounge SE / Meeting Entry
+        [-3.600,   3.550, 0],          // Reception Desk Zone
+        [ 0.520,   9.950, -0.534],     // Meeting Room SW Return
+        [ 3.550,   5.850, 0],          // Director Room South (centered between South 2x2 spots!)
+        [ 0.480,   2.350, 0],          // Main Corridor North
+        [ 5.450,   1.350, 0],          // Sports Room South-Center
+        [ 6.650,  -1.950, 0],          // Manager Room 2 East Return
+        [ 6.120,  -3.920, 0],          // Manager Room 1 South Return
+        [-1.840,  -1.960, 0],          // Phone Booth 40x40cm AC Grill
+        [-5.220,   0.960, 0],          // Washing Area 40x40cm Exhaust/AC Grill (centered between spots!)
+        [-7.120,   0.960, 0],          // Toilet 40x40cm Exhaust/AC Grill (centered between spots!)
+        [ 2.645,  -2.924, 0],          // Open Workspace Mid-East (Gray 40x40cm)
+        [-0.133, -10.494, 0],          // Open Workspace North (Gray 40x40cm)
+        [ 3.450, -10.086, 0],          // Open Workspace NE Corner (Gray 40x40cm)
+        [-2.781,  -8.400, 0],          // Open Workspace West-North (Gray 40x40cm)
+        [ 1.388,  -7.908, 0],          // Open Workspace Center-North (Gray 40x40cm)
+        [-3.055,  -5.989, 0],          // Open Workspace West-South (Gray 40x40cm)
+        [-0.768,  -3.024, 0]           // Open Workspace Central-South (Gray 40x40cm)
+      ];
+      for (const [x, z, rot] of returnDiffusers40) addAcDiffuser40x40(x, z, rot, true);
 
-      // 2c) HVAC RECTANGULAR RETURN / EXHAUST GRILLE (Exact CAD RA: 300×126mm)
-      function addRectGrilleCAD(x, z, rotY = 0, w = 0.34, d = 0.16) {
+      // Enclosed-Ceiling 600×600mm FCU Service Access Panels (subtle flush hairline frame)
+      for (const [ax, az] of [[-4.412, 4.550], [-2.642, -0.450], [-4.201, 2.818], [-0.150, 3.400]]) {
         const g = new THREE.Group();
-        const cy = getLocalCeilingY(x, z, ceilingH);
-        g.position.set(x, cy - 0.008, z);
-        g.rotation.y = rotY;
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(w, 0.014, d), mepWhiteMat));
-        const cav = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.018, d - 0.04), mepDarkPlenum);
-        cav.position.y = -0.003;
-        g.add(cav);
-        for (const bz of [-0.032, 0, 0.032]) {
-          const bar = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.020, 0.008), mepWhiteMat);
-          bar.position.set(0, -0.004, bz);
-          g.add(bar);
-        }
-        mepCeilingGroup.add(g);
-      }
-
-      // 2d) BOQ 5.b — 600×600mm GYPSUM CEILING ACCESS PANEL (Under exact CAD FCUs & chilled-water valves!)
-      function addCeilingAccessPanel(x, z, rotY = 0) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.003, z);
-        g.rotation.y = rotY;
-        const rim = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.006, 0.60), eSteelMat);
-        g.add(rim);
-        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.576, 0.008, 0.576), mepWhiteMat);
+        g.position.set(ax, ceilingH - 0.002, az);
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.004, 0.58), eSteelMat));
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.562, 0.006, 0.562), mepWhiteMat);
         lid.position.y = -0.001;
         g.add(lid);
-        mepCeilingGroup.add(g);
+        mepAcEncGroup.add(g);
       }
 
-      // 2e) BOQ 3.f — RECESSED ARCHITECTURAL CEILING SPEAKER (Flush circular acoustic mesh grille!)
-      function addCeilingSpeaker(x, z) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.007, z);
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.012, 22), mepWhiteMat));
-        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.015, 22), eSteelMat);
-        mesh.position.y = -0.002;
-        g.add(mesh);
-        mepCeilingGroup.add(g);
-      }
-
-      // 3) COMPACT ROUND EXHAUST DIFFUSER (Toilet, Vestibule & Phone Booth)
-      function addRoundExhaustVent(x, z, rad = 0.12) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.008, z);
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, 0.014, 20), mepWhiteMat));
-        const dark = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.78, rad * 0.78, 0.018, 20), mepDarkPlenum);
-        dark.position.y = -0.003;
-        g.add(dark);
-        const cone = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.52, rad * 0.42, 0.026, 20), mepWhiteMat);
-        cone.position.y = -0.009;
-        g.add(cone);
-        mepCeilingGroup.add(g);
-      }
-
-      // 4) WALL-MOUNTED DIGITAL HVAC AC THERMOSTATS (y = 1.44m, crisp cyan backlit 22.5°C LCD!)
+      // 2) WALL-MOUNTED DIGITAL GLASS TOUCHSCREEN AC THERMOSTATS (Exact MEP-HV-01 CAD Units TR-1..TR-3 @ H = 1.45m!)
       function addHvacThermostat(x, y, z, rotY) {
         const g = new THREE.Group();
         g.position.set(x, y, z);
         g.rotation.y = rotY;
-        const body = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.088, 0.020), mepWhiteMat);
-        body.position.z = 0.010;
-        g.add(body);
-        const lcd = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.036, 0.004), mepLcdCyanMat);
-        lcd.position.set(0, 0.012, 0.021);
-        g.add(lcd);
-        for (const bx of [-0.018, 0, 0.018]) {
-          const btn = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.008, 0.005), eSteelMat);
-          btn.position.set(bx, -0.024, 0.021);
-          g.add(btn);
-        }
-        mepWallGroup.add(g);
+        // Brushed anodized aluminum wall backplate (86 x 86 x 14 mm real-world standard!)
+        const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.088, 0.012), fAlumTrimMat);
+        bezel.position.z = 0.006;
+        bezel.castShadow = true;
+        g.add(bezel);
+        const glassBody = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.082, 0.005), fBlackMetal);
+        glassBody.position.z = 0.0135;
+        g.add(glassBody);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.074, 0.074), thermoScreenMat);
+        screen.position.z = 0.0165;
+        g.add(screen);
+        mepThermoGroup.add(g);
       }
+      addHvacThermostat(-6.488, 1.46,  4.040, Math.PI / 2); // TR-1: Reception West Wall beside Main Entrance (controls FCU-T1)
+      addHvacThermostat(-4.065, 1.45, -9.496, Math.PI / 2); // TR-2: Open Workspace North-West Wall (controls FCU-T3 #1)
+      addHvacThermostat(-4.065, 1.45, -2.980, Math.PI / 2); // TR-3: Open Workspace South-West Wall (controls FCU-T3 #2)
 
-      // 5) FIREFIGHTING RECESSED PENDENT CEILING SPRINKLER (Chrome escutcheon + yoke + red glass bulb + deflector!)
+      // 3) REAL-SIZE CEILING FIRE SPRINKLERS IN EVERY SINGLE ROOM (Ø62mm escutcheon, Ø26mm deflector, 30mm drop!)
       function addFireSprinkler(x, z, isFm200 = false) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.006, z);
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.010, 16), isFm200 ? mepBrassMat : mepChromeMat));
-        const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.038, 12), isFm200 ? mepBrassMat : mepChromeMat);
-        shank.position.y = -0.022;
-        g.add(shank);
-        if (!isFm200) {
-          const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.018, 8), mepRedGlowMat);
-          bulb.position.y = -0.042;
-          g.add(bulb);
-          const defl = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.004, 14), mepChromeMat);
-          defl.position.y = -0.052;
-          g.add(defl);
-        } else {
-          const head = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.018, 0.026, 12), mepBrassMat);
-          head.position.y = -0.046;
-          g.add(head);
-        }
-        mepCeilingGroup.add(g);
+        const inOpen = isInOpenCeilingZone(x, z);
+        const g = createRealSizeSprinklerMesh(inOpen || isFm200 ? mepBrassMat : mepChromeMat, isFm200);
+        g.position.set(x, inOpen ? 2.79 : (ceilingH - 0.002), z);
+        (inOpen ? mepSprinklerOpenGroup : mepSprinklerEncGroup).add(g);
       }
-
-      // 6) FIRE ALARM OPTICAL CEILING SMOKE DETECTOR (White stepped housing + red status LED!)
-      function addSmokeDetector(x, z) {
-        const g = new THREE.Group();
-        g.position.set(x, ceilingH - 0.010, z);
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.056, 0.018, 20), mepWhiteMat));
-        const vent = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.014, 18), mepDarkPlenum);
-        vent.position.y = -0.014;
-        g.add(vent);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.016, 18), mepWhiteMat);
-        cap.position.y = -0.025;
-        g.add(cap);
-        const led = new THREE.Mesh(new THREE.SphereGeometry(0.007, 8, 8), mepRedGlowMat);
-        led.position.set(0.028, -0.028, 0);
-        g.add(led);
-        mepCeilingGroup.add(g);
-      }
-
-      // 7) WALL FIRE ALARM BREAK-GLASS MANUAL CALL POINT (1.40m) + STROBE/SOUNDER BEACON (2.24m)
-      function addFireAlarmWallStation(x, z, rotY) {
-        const mcp = new THREE.Group();
-        mcp.position.set(x, 1.40, z);
-        mcp.rotation.y = rotY;
-        const box = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.092, 0.042), mepFireRedMat);
-        box.position.z = 0.021;
-        box.castShadow = true;
-        mcp.add(box);
-        const glassWin = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.048, 0.006), ePlateMat);
-        glassWin.position.set(0, -0.004, 0.043);
-        mcp.add(glassWin);
-        const dot = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.016, 0.007), fBlackMetal);
-        dot.position.set(0, -0.004, 0.045);
-        mcp.add(dot);
-        mepWallGroup.add(mcp);
-
-        const sbY = Math.min(2.24, ceilingH - 0.18);
-        const sb = new THREE.Group();
-        sb.position.set(x, sbY, z);
-        sb.rotation.y = rotY;
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.055, 0.036, 18), mepFireRedMat);
-        base.rotation.x = Math.PI / 2;
-        base.position.z = 0.018;
-        sb.add(base);
-        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 12), mepRedGlowMat);
-        dome.position.z = 0.038;
-        sb.add(dome);
-        mepWallGroup.add(sb);
-      }
-
-      // 8) ILLUMINATED GREEN LED "EXIT" SIGN (mounted above primary exit doorways!)
-      function addExitSign(x, y, z, rotY) {
-        const g = new THREE.Group();
-        g.position.set(x, Math.min(y, ceilingH - 0.14), z);
-        g.rotation.y = rotY;
-        const housing = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.038), mepWhiteMat);
-        g.add(housing);
-        const frontFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.122), exitSignFaceMat);
-        frontFace.position.z = 0.020;
-        g.add(frontFace);
-        const backFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.122), exitSignFaceMat);
-        backFace.rotation.y = Math.PI;
-        backFace.position.z = -0.020;
-        g.add(backFace);
-        mepWallGroup.add(g);
-      }
-
-      // 9) WALL-MOUNTED RED 6kg FIRE EXTINGUISHER + SAFETY SIGN
-      function addFireExtinguisher(x, z, rotY) {
-        const g = new THREE.Group();
-        g.position.set(x, 0, z);
-        g.rotation.y = rotY;
-        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.44, 18), mepFireRedMat);
-        cyl.position.set(0, 0.86, 0.095);
-        cyl.castShadow = true;
-        g.add(cyl);
-        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mepFireRedMat);
-        dome.position.set(0, 1.08, 0.095);
-        g.add(dome);
-        const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.065, 10), fBlackMetal);
-        valve.position.set(0, 1.16, 0.095);
-        g.add(valve);
-        const lever = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.012, 0.095), fBlackMetal);
-        lever.position.set(0, 1.19, 0.125);
-        lever.rotation.x = -0.22;
-        g.add(lever);
-        const hose = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.36, 8), fBlackMetal);
-        hose.position.set(0.068, 0.96, 0.115);
-        hose.rotation.z = -0.14;
-        g.add(hose);
-        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0765, 0.0765, 0.09, 18), ePlateMat);
-        band.position.set(0, 0.92, 0.095);
-        g.add(band);
-        const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.008), mepFireRedMat);
-        plaque.position.set(0, 1.44, 0.006);
-        g.add(plaque);
-        const pInner = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.12, 0.010), ePlateMat);
-        pInner.position.set(0, 1.44, 0.007);
-        g.add(pInner);
-        mepWallGroup.add(g);
-      }
-
-      // --- PLACE EXACT 1:1 CAD HVAC DIFFUSERS FROM "FP-312 AC Separate.dwg" ---
-      // All 15 Supply Air Diffusers (CAD block SD1-300X300 — exact 1:1 coordinates & radial tower rotations!)
-      const cadSupplyDiffusers = [
-        [-4.047,   5.510, 1.192], // Reception / Client Lounge West
-        [-1.035,   5.435, 1.192], // Client Lounge East / Corridor South
-        [-2.280,   1.022, 4.334], // Pantry
-        [-2.588, -10.186, 3.028], // Open Workspace NW
-        [ 1.653, -10.302, 1.458], // Open Workspace North
-        [-0.395,  -8.114, 1.458], // Open Workspace NW-Center
-        [ 3.211,  -7.720, 1.458], // Open Workspace NE
-        [-0.512,  -5.412, 4.599], // Open Workspace Central-North Aisle
-        [ 2.900,  -5.312, 4.599], // Open Workspace East
-        [ 2.184,  -0.444, 2.766], // Open Workspace South
-        [ 5.615,  -5.312, 4.599], // Manager Room 1
-        [ 6.224,  -2.516, 4.599], // Manager Room 2
-        [ 5.680,   0.236, 2.766], // Sports Room
-        [ 4.405,   3.680, 2.763], // Director Room
-        [ 2.630,   8.149, 2.763]  // Meeting Room
-      ];
-      for (const [x, z, rot] of cadSupplyDiffusers) {
-        if (!isInOpenCeilingZone(x, z)) addSupplyDiffuserCAD(x, z, rot, 0.54);
-      }
-
-      // 14 Return Air Diffusers (CAD block 6-8-XREF$0$RD — exact 1:1 coordinates & rotations!)
-      const cadReturnDiffusers = [
-        [-0.704,   6.816, 1.200], // Client Lounge SE / Meeting Entry
-        [-3.171,   3.245, 2.771], // Reception Desk
-        [ 3.529,   5.897, 1.200], // Director Room South
-        [ 0.450,   2.352, 1.200], // Main Corridor North (relocated clear of Director West wall per BOQ 11.a)
-        [ 5.523,   0.890, 1.200], // Sports Room
-        [-1.820,  -1.900, 1.200], // Phone Booth (centered clear of Pantry wall per BOQ 11.a)
-        [ 2.645,  -2.924, 1.465], // Open Workspace Mid-East
-        [ 6.496,  -4.919, 1.465], // Manager Room 1
-        [-0.133, -10.494, 1.465], // Open Workspace North
-        [ 3.450, -10.086, 1.465], // Open Workspace NE Corner
-        [-2.781,  -8.400, 1.465], // Open Workspace West-North
-        [ 1.388,  -7.908, 1.465], // Open Workspace Center-North
-        [-3.055,  -5.989, 1.465], // Open Workspace West-South
-        [-0.768,  -3.024, 1.465]  // Open Workspace Central-South
-      ];
-      for (const [x, z, rot] of cadReturnDiffusers) {
-        if (!isInOpenCeilingZone(x, z)) addReturnDiffuserCAD(x, z, rot, 0.56);
-      }
-
-      // 2 Exact CAD Rectangular Exhaust/Return Grilles (CAD block RA) + Wet-Area Exhaust Vents
-      addRectGrilleCAD(-6.221,  2.589, 0);               // Reception Main Entrance CAD RA Grille
-      addRectGrilleCAD(-3.880, -1.622, Math.PI / 2);     // Server Room Dedicated Exhaust/Cooling CAD RA Grille (parallel & clear of West wall)
-      addRoundExhaustVent(-7.10, 0.96, 0.13);            // Toilet Exhaust
-      addRoundExhaustVent(-5.25, 0.98, 0.12);            // Sink Vestibule Exhaust
-
-      // 7 × 600×600mm Gypsum Ceiling Access Panels (BOQ 5.b — directly under enclosed-ceiling FCUs & chilled-water valves!)
-      const accessPanels = [
-        [-4.412,  4.550], // CAD FCU-T1 (Reception / Entrance zone)
-        [-3.115, -9.961], // CAD FCU-T3 #1 (Open Workspace — exposed directly in 3.20m open ceiling!)
-        [-2.642, -0.450], // CAD FCU-T3 #2 (Pantry / Central zone service access)
-        [-3.745, -7.925], // CAD Chilled Water Valve T2 North (exposed directly in open ceiling!)
-        [-3.745, -4.450], // CAD Chilled Water Valve T1 Mid (exposed directly in open ceiling!)
-        [-4.201,  2.818], // CAD Chilled Water Valve V1 Reception
-        [-0.150,  3.400]  // Main Corridor MEP Service Access
-      ];
-      for (const [ax, az] of accessPanels) {
-        if (!isInOpenCeilingZone(ax, az)) addCeilingAccessPanel(ax, az, 0);
-      }
-
-      // BOQ 3.f — Recessed Ceiling Speakers (8 NOS — zero-clash distributed background audio across primary zones!)
-      const speakerCoords = [
-        [-4.65,  3.85], [-2.45,  6.05], // Reception & Client Lounge
-        [ 1.65,  9.35], [ 1.95,  4.30], // Meeting Room & Director Room (clear of central hanging pendant!)
-        [ 0.45, -8.35], [ 0.45, -4.25], [ 0.45, -0.15], // Open Workspace (suspended in open ceiling!)
-        [-2.75,  0.43]                  // Pantry
-      ];
-      for (const [sx, sz] of speakerCoords) {
-        if (!isInOpenCeilingZone(sx, sz)) addCeilingSpeaker(sx, sz);
-      }
-
-      // Wall-Mounted Digital AC Thermostats (ONLY the 3 exact CAD AC-FCU-TS units from "FP-312 AC Separate.dwg" — all extra unwanted thermostats removed!)
-      addHvacThermostat(-6.488, 1.44,  3.980, Math.PI / 2); // CAD TR #1: Reception West wall (side of Main Entrance above light switch!)
-      addHvacThermostat(-4.038, 1.44, -9.496, Math.PI / 2); // CAD TR #2: Open Workspace North West wall!
-      addHvacThermostat(-4.038, 1.44, -2.980, Math.PI / 2); // CAD TR #3: Open Workspace South West wall!
-
-      // --- PLACE EXACT 1:1 CAD FIREFIGHTING SPRINKLERS FROM "FP-312 Firefighting.dwg" (19 FP-SPH Heads + Server FM-200!) ---
       const sprinklerCoords = [
+        // Open Workspace (7 CAD heads)
         [-1.387, -10.038], [ 2.789,  -9.563],
         [-1.794,  -6.458], [ 2.382,  -5.983],
-        [ 6.033,  -4.451], [-1.605,  -3.620],
-        [ 1.975,  -2.403], [ 5.995,  -2.092],
-        [-2.614,   0.240], [ 5.788,   0.477],
-        [-5.806,   0.960], [ 0.734,   1.570],
-        [ 3.524,   2.679], [-3.912,   3.599],
-        [-0.597,   4.919], [-4.832,   5.823],
-        [ 2.193,   6.028], [-1.479,   7.155],
-        [ 1.304,   8.268]
+        [-1.605,  -3.620], [ 1.975,  -2.403], [ 0.734,   1.570],
+        // Manager 1, Manager 2 & Sports Room
+        [ 7.350,  -4.720], [ 5.850,  -2.850], [ 6.180,   0.820],
+        // Director Room (2 heads clear of central HP-2 & 40x40 grills)
+        [ 2.550,   4.300], [ 4.550,   3.550],
+        // Meeting Room (2 heads clear of HP-1 & 40x40 grills)
+        [ 0.580,   8.480], [ 2.340,   9.420],
+        // Reception, Client Lounge & Main Corridor
+        [-3.950,   2.950], [-4.750,   5.750], [-1.479,   7.155], [-0.550,   4.920],
+        // Pantry, Washing Area, Toilet, Phone Booth & Server Room (100% Every Room Covered!)
+        [-3.460,   0.520], [-5.760,   0.960], [-7.440,   0.260],
+        [-2.100,  -2.240], [-2.800,  -2.520]
       ];
-      for (const [sx, sz] of sprinklerCoords) {
-        if (!isInOpenCeilingZone(sx, sz)) addFireSprinkler(sx, sz, false);
-      }
-      addFireSprinkler(-3.00, -1.80, true); // Server Room Dedicated FM-200 Clean-Agent Nozzle
+      for (const [sx, sz] of sprinklerCoords) addFireSprinkler(sx, sz, false);
+      addFireSprinkler(-3.120, -2.180, true); // Server Room Dedicated 360° Brass FM-200 Clean-Agent Discharge Nozzle
 
-      // --- PLACE 16 DE-CLASHED OPTICAL FIRE ALARM SMOKE DETECTORS IN EVERY ROOM ---
+      // 4) REAL-SIZE OPTICAL SMOKE DETECTORS IN EVERY SINGLE ROOM (Ø100mm base, 26mm slim dome!) + MAIN-DOOR FACP/MCP/SOUNDER
+      function addSmokeDetector(x, z) {
+        const inOpen = isInOpenCeilingZone(x, z);
+        const g = createRealSizeSmokeDetectorMesh(mepWhiteMat);
+        g.position.set(x, inOpen ? 2.86 : (ceilingH - 0.002), z);
+        (inOpen ? mepDetectorOpenGroup : mepDetectorEncGroup).add(g);
+      }
       const smokeCoords = [
+        // Open Workspace (4 detectors)
         [ 0.45, -9.20], [ 0.45, -5.10], [ 0.45, -1.10], [-2.45, -7.20],
-        [-3.55,  2.75], [-3.25,  5.85],
-        [ 1.85,  8.55], [ 4.85,  4.30], [ 4.72, -4.72], [ 4.65, -1.95], [ 4.95,  0.95],
-        [-2.85,  0.95], [-3.45, -1.65], [-1.66, -1.56], [-0.15,  4.75], [-4.85,  0.98]
+        // Reception, Client Lounge & Main Corridor (3 detectors)
+        [-4.35,  3.55], [-2.85,  6.45], [-0.15,  4.75],
+        // Meeting Room, Director Room, Manager 1, Manager 2, Sports Room (5 detectors)
+        [ 1.55,  7.45], [ 4.85,  4.30], [ 4.72, -4.72], [ 4.55, -1.95], [ 4.72,  0.82],
+        // Pantry, Server Room, Phone Booth, Washing Area & Toilet (5 detectors -> 17 Total, EVERY Room Covered!)
+        [-2.02,  0.52], [-3.64, -2.52], [-1.58, -1.72], [-4.68,  0.96], [-6.70,  0.96]
       ];
-      for (const [dx, dz] of smokeCoords) {
-        if (!isInOpenCeilingZone(dx, dz)) addSmokeDetector(dx, dz);
+      for (const [dx, dz] of smokeCoords) addSmokeDetector(dx, dz);
+
+      // Main Entrance Break-Glass Manual Call Point (MCP @ 1.40m) + Red Strobe/Sounder Beacon (@ 2.24m) — strictly at Main Door only!
+      {
+        const mcp = new THREE.Group();
+        mcp.position.set(-6.488, 1.40, 4.28);
+        mcp.rotation.y = Math.PI / 2;
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.088, 0.036), mepFireRedMat);
+        box.position.z = 0.018;
+        box.castShadow = true;
+        mcp.add(box);
+        const glassWin = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.046, 0.004), ePlateMat);
+        glassWin.position.set(0, -0.003, 0.037);
+        mcp.add(glassWin);
+        const arrows = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.016, 0.005), fBlackMetal);
+        arrows.position.set(0, -0.003, 0.039);
+        mcp.add(arrows);
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 6, 6), fLedGreen);
+        led.position.set(0, 0.030, 0.038);
+        mcp.add(led);
+        mepDetectorEncGroup.add(mcp);
+
+        const sbY = Math.min(2.24, ceilingH - 0.22);
+        const sb = new THREE.Group();
+        sb.position.set(-6.488, sbY, 4.28);
+        sb.rotation.y = Math.PI / 2;
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.050, 0.032, 20), mepFireRedMat);
+        base.rotation.x = Math.PI / 2;
+        base.position.z = 0.016;
+        sb.add(base);
+        const lens = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.032, 0.026, 0.024, 18),
+          new THREE.MeshStandardMaterial({ color: 0xff3b30, emissive: 0xdc2626, emissiveIntensity: 0.45, roughness: 0.15, transparent: true, opacity: 0.88 })
+        );
+        lens.rotation.x = Math.PI / 2;
+        lens.position.z = 0.038;
+        sb.add(lens);
+        mepDetectorEncGroup.add(sb);
       }
 
-      // --- FIRE ALARM CALL POINT (MCP), STROBE SOUNDER & FACP — ONLY NEAR MAIN ENTRANCE DOOR! ---
-      addFireAlarmWallStation(-6.488, 4.24, Math.PI / 2); // Main Entrance: Manual Call Point (1.40m) + Strobe/Sounder (2.24m)
-
-      // Illuminated Green LED EXIT Signs above main exits
-      addExitSign(-6.45, 2.34, 3.26, Math.PI / 2);  // Above Main Entrance Door (facing into Reception)
-      addExitSign( 0.37, 2.34, 4.49, Math.PI);      // Above Open Workspace Double-Swing Glass Door
-
-      // Wall-Mounted Red Fire Extinguishers (ABC Dry Powder & Server Room CO2 — 100% clear of all door swings & openings!)
-      addFireExtinguisher(-6.488, 5.16,  Math.PI / 2); // Reception West wall beside FACP (clear of Main Door swing & Main DB!)
-      addFireExtinguisher(-1.312, 1.85,  Math.PI / 2); // Main Corridor near Pantry & Workspace
-      addFireExtinguisher(-2.750, -2.865, Math.PI);    // Flush on solid wall outside Server Room door (CO2 Extinguisher)
-
-      // Red Fire Alarm Control Panel (FACP) mounted flush on LEFT side of Main Entrance Door (x = -6.488, z = 4.64, facing +X into Reception!)
+      // Addressable Fire Alarm Control Panel (FACP) mounted flush on LEFT side of Main Entrance Door
       {
         const facpGroup = new THREE.Group();
-        facpGroup.position.set(-6.488, 1.56, 4.64);
+        facpGroup.position.set(-6.488, 1.56, 4.66);
         facpGroup.rotation.y = Math.PI / 2;
-        const facpCabinet = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.48, 0.10), mepFireRedMat);
-        facpCabinet.position.z = 0.05;
+        const facpCabinet = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.48, 0.095), mepFireRedMat);
+        facpCabinet.position.z = 0.0475;
         facpCabinet.castShadow = true;
         facpGroup.add(facpCabinet);
-        const facpBezel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.30, 0.012), fBlackMetal);
-        facpBezel.position.set(0, 0.04, 0.102);
+        const facpBezel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.31, 0.010), fBlackMetal);
+        facpBezel.position.set(0, 0.035, 0.098);
         facpGroup.add(facpBezel);
-        const facpLcd = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.075, 0.008), mepLcdCyanMat);
-        facpLcd.position.set(-0.04, 0.11, 0.108);
+        const facpLcd = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.072, 0.006), mepLcdCyanMat);
+        facpLcd.position.set(-0.04, 0.11, 0.103);
         facpGroup.add(facpLcd);
-        const facpLedOk = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.008), fLedGreen);
-        facpLedOk.position.set(0.10, 0.12, 0.108);
+        const facpLedOk = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 8), fLedGreen);
+        facpLedOk.position.set(0.10, 0.125, 0.104);
         facpGroup.add(facpLedOk);
-        const facpLedFire = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.008), mepRedGlowMat);
-        facpLedFire.position.set(0.10, 0.08, 0.108);
-        facpGroup.add(facpLedFire);
+        const facpLedPwr = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 8), fLedGreen);
+        facpLedPwr.position.set(0.10, 0.095, 0.104);
+        facpGroup.add(facpLedPwr);
         for (let r = 0; r < 2; r++) {
           for (let c = 0; c < 4; c++) {
-            const kBtn = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.020, 0.008), eSteelMat);
-            kBtn.position.set(-0.09 + c * 0.042, -0.02 - r * 0.036, 0.108);
+            const kBtn = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.018, 0.006), eSteelMat);
+            kBtn.position.set(-0.09 + c * 0.042, -0.02 - r * 0.035, 0.103);
             facpGroup.add(kBtn);
           }
         }
-        mepWallGroup.add(facpGroup);
+        const keyLock = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.010, 12), mepChromeMat);
+        keyLock.rotation.x = Math.PI / 2;
+        keyLock.position.set(0.145, -0.14, 0.098);
+        facpGroup.add(keyLock);
+        mepDetectorEncGroup.add(facpGroup);
+      }
+
+      // 5) REALISTIC WALL-MOUNTED FIRE EXTINGUISHERS (6kg ABC Dry Powder & 5kg CO2 w/ Horn + Gauge + DCD Safety Plaque!)
+      function addFireExtinguisher(x, z, rotY, isCo2 = false) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = rotY;
+        const r = isCo2 ? 0.068 : 0.076;
+        const bodyH = isCo2 ? 0.50 : 0.42;
+        const baseCy = 0.62;
+
+        // Heavy-duty steel wall J-bracket
+        const brk = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.22, 0.022), fBlackMetal);
+        brk.position.set(0, baseCy + bodyH * 0.62, 0.011);
+        g.add(brk);
+        // Bottom steel foot skirt ring + seamless signal-red steel cylinder + domed shoulder
+        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.96, r * 0.98, 0.035, 22), fBlackMetal);
+        skirt.position.set(0, baseCy + 0.017, r + 0.024);
+        g.add(skirt);
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, bodyH, 24), mepFireRedMat);
+        cyl.position.set(0, baseCy + 0.03 + bodyH / 2, r + 0.024);
+        cyl.castShadow = true;
+        g.add(cyl);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2), mepFireRedMat);
+        dome.position.set(0, baseCy + 0.03 + bodyH, r + 0.024);
+        g.add(dome);
+        // BS EN3 Color-Coded Identification Band (Black for CO2, Blue/White for ABC Dry Powder)
+        const bandMat = isCo2
+          ? fBlackMetal
+          : new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35 });
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.0015, r + 0.0015, 0.075, 24), bandMat);
+        band.position.set(0, baseCy + 0.03 + bodyH * 0.72, r + 0.024);
+        g.add(band);
+        const label = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.0012, r + 0.0012, 0.14, 24, 1, true, -0.8, 1.6), ePlateMat);
+        label.position.set(0, baseCy + 0.03 + bodyH * 0.40, r + 0.024);
+        g.add(label);
+
+        // Chrome-plated brass squeeze-lever head valve + yellow safety pull-pin ring + pressure gauge!
+        const topY = baseCy + 0.03 + bodyH + r;
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.022, 0.052, 14), mepChromeMat);
+        neck.position.set(0, topY + 0.018, r + 0.024);
+        g.add(neck);
+        const btmHandle = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.008, 0.092), mepChromeMat);
+        btmHandle.position.set(0, topY + 0.032, r + 0.055);
+        g.add(btmHandle);
+        const topLever = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.008, 0.095), mepFireRedMat);
+        topLever.position.set(0, topY + 0.052, r + 0.056);
+        topLever.rotation.x = -0.22;
+        g.add(topLever);
+        const pinRing = new THREE.Mesh(new THREE.TorusGeometry(0.011, 0.0022, 8, 14), new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 }));
+        pinRing.rotation.y = Math.PI / 2;
+        pinRing.position.set(0.016, topY + 0.042, r + 0.015);
+        g.add(pinRing);
+
+        if (!isCo2) {
+          // Circular green/white pressure gauge on valve front + flexible black EPDM discharge hose clipped down side
+          const gauge = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.008, 14), fLedGreen);
+          gauge.rotation.x = Math.PI / 2;
+          gauge.position.set(0, topY + 0.022, r + 0.044);
+          g.add(gauge);
+          const hose = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.36, 10), fBlackMetal);
+          hose.position.set(-r - 0.008, baseCy + bodyH * 0.62, r + 0.028);
+          hose.rotation.z = 0.08;
+          g.add(hose);
+          const noz = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.065, 10), fBlackMetal);
+          noz.position.set(-r - 0.020, baseCy + bodyH * 0.62 - 0.19, r + 0.028);
+          g.add(noz);
+        } else {
+          // Signature flared matte-black frost-free CO2 discharge horn!
+          const elbow = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.07, 10), mepChromeMat);
+          elbow.rotation.z = Math.PI / 3;
+          elbow.position.set(-0.032, topY + 0.015, r + 0.028);
+          g.add(elbow);
+          const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.012, 0.24, 16), fBlackMetal);
+          horn.position.set(-0.082, topY - 0.08, r + 0.034);
+          horn.rotation.z = -0.18;
+          horn.castShadow = true;
+          g.add(horn);
+        }
+
+        // Crisp DCD Photoluminescent Fire Extinguisher Wall Sign Plaque at H = 1.48m
+        const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.195, 0.006), ePlateMat);
+        plaque.position.set(0, 1.48, 0.004);
+        g.add(plaque);
+        const signFace = new THREE.Mesh(new THREE.PlaneGeometry(0.138, 0.188), isCo2 ? extSignCo2Mat : extSignAbcMat);
+        signFace.position.set(0, 1.48, 0.008);
+        g.add(signFace);
+        mepExtingGroup.add(g);
+      }
+      addFireExtinguisher(-6.488,  5.160, Math.PI / 2, false); // FE-1: Reception West Wall beside FACP (6kg ABC Dry Powder)
+      addFireExtinguisher(-1.312,  1.850, Math.PI / 2, false); // FE-2: Main Corridor near Pantry & Workspace (6kg ABC Dry Powder)
+      addFireExtinguisher(-2.750, -2.865, Math.PI,     true);  // FE-3: Outside Server Room Door (5kg CO2 Electrical Extinguisher)
+
+      // 6) EMERGENCY LIGHTING (14 × 3-Hr Spitfire LED Downlights EM-01..EM-14 + EM-TS Key Test Switch) & EDGE-LIT GREEN "EXIT" SIGNS!
+      function addExitSign(x, y, z, rotY, ceilingHung = false) {
+        const g = new THREE.Group();
+        const mountY = Math.min(y, ceilingH - 0.13);
+        g.position.set(x, mountY, z);
+        g.rotation.y = rotY;
+        // Sleek brushed-aluminum upper battery/LED driver bar + green charge status LED
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.032, 0.032), fAlumTrimMat);
+        topBar.position.y = 0.072;
+        topBar.castShadow = true;
+        g.add(topBar);
+        const chgLed = new THREE.Mesh(new THREE.SphereGeometry(0.003, 6, 6), fLedGreen);
+        chgLed.position.set(0.145, 0.072, 0.017);
+        g.add(chgLed);
+        if (ceilingHung) {
+          const dropH = Math.max(0.02, (ceilingH - mountY) - 0.088);
+          for (const rx of [-0.12, 0.12]) {
+            const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, dropH, 8), fAlumTrimMat);
+            rod.position.set(rx, 0.088 + dropH / 2, 0);
+            g.add(rod);
+          }
+        }
+        // Clear/green edge-lit acrylic blade + double-sided luminous ISO 7010 Running-Man EXIT face
+        const acrylic = new THREE.Mesh(
+          new THREE.BoxGeometry(0.34, 0.136, 0.009),
+          new THREE.MeshStandardMaterial({ color: 0xa7f3d0, roughness: 0.08, transparent: true, opacity: 0.55 })
+        );
+        acrylic.position.y = -0.010;
+        g.add(acrylic);
+        const frontFace = new THREE.Mesh(new THREE.PlaneGeometry(0.332, 0.130), exitSignFaceMat);
+        frontFace.position.set(0, -0.010, 0.0055);
+        g.add(frontFace);
+        const backFace = new THREE.Mesh(new THREE.PlaneGeometry(0.332, 0.130), exitSignFaceMat);
+        backFace.rotation.y = Math.PI;
+        backFace.position.set(0, -0.010, -0.0055);
+        g.add(backFace);
+        mepEmergEncGroup.add(g);
+      }
+      addExitSign(-6.480, 2.34, 3.26, Math.PI / 2, false); // EXIT-1: Above Main Entrance Door
+      addExitSign( 0.370, 2.36, 4.49, Math.PI,     true);  // EXIT-2: Above Open Workspace Double-Swing Glass Door
+      addExitSign(-0.350, 2.46, 1.96, 0,           true);  // EXIT-3: Main Corridor Egress Directional Sign
+
+      // All 14 Self-Contained 3-Hr Emergency LED Spitfire Downlights (EM-01..EM-14 from MEP-EL-04, cleanly de-clashed from Ø70mm spots!)
+      const emergDownlights = [
+        [-5.75,  3.35], [-5.15,  5.05], [-3.10,  5.25],          // EM-01..03: Main Entrance, FACP, Main DB & Reception
+        [-0.08,  1.95], [-0.08,  3.35], [-0.08,  4.95],          // EM-04..06: Main Corridor & Workspace Entry Foyer
+        [-0.45, -1.20], [-0.45, -4.20], [-0.45, -7.20], [-0.45, -10.20], // EM-07..10: Open Workspace Escape Spine
+        [ 1.75,  5.35], [ 0.72,  7.35],                          // EM-11..12: Director Room & Meeting Room Exits
+        [-1.85,  0.55], [-3.22, -2.18]                           // EM-13..14: Pantry Exit & Server Room
+      ];
+      for (const [ex, ez] of emergDownlights) {
+        const inOpen = isInOpenCeilingZone(ex, ez);
+        const em = createRealSizeEmergDownlightMesh(inOpen ? mepGrayGrillMat : mepWhiteMat);
+        em.position.set(ex, inOpen ? 2.74 : (ceilingH - 0.002), ez);
+        (inOpen ? mepEmergOpenGroup : mepEmergEncGroup).add(em);
+      }
+
+      // Emergency Key-Switch Test Facility (EM-TS) flush on Reception North Wall directly beside MAIN DB-FP312 (per MEP-EL-04!)
+      {
+        const ts = new THREE.Group();
+        ts.position.set(-4.42, 1.44, 2.162);
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(0.086, 0.086, 0.010), fAlumTrimMat);
+        plate.position.z = 0.005;
+        ts.add(plate);
+        const keyCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.008, 14), mepChromeMat);
+        keyCyl.rotation.x = Math.PI / 2;
+        keyCyl.position.set(0, -0.004, 0.012);
+        ts.add(keyCyl);
+        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.012, 0.004), fBlackMetal);
+        slot.position.set(0, -0.004, 0.015);
+        ts.add(slot);
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.003, 8, 8), fLedGreen);
+        led.position.set(0, 0.024, 0.012);
+        ts.add(led);
+        mepEmergEncGroup.add(ts);
+      }
+
+      // Enclosed-Ceiling Recessed Speakers (BOQ 3.f — de-clashed across enclosed zones)
+      for (const [sx, sz] of [[-4.65, 3.85], [-2.45, 6.05], [0.62, 7.95], [1.95, 4.30], [-2.74, -0.38]]) {
+        const g = new THREE.Group();
+        g.position.set(sx, ceilingH - 0.005, sz);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.008, 22), mepWhiteMat));
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.010, 22), eSteelMat);
+        mesh.position.y = -0.002;
+        g.add(mesh);
+        mepAcEncGroup.add(g);
       }
     }
 
     // =========================================================================
-    // WORKSTATION EXPOSED OPEN CEILING (ROOF H = 3.20m, GRAY PAINT, WALKTHROUGH ONLY)
-    // Displays 1:1 CAD AC FCUs, Galvanized Double-Line Ducts, Fresh Air, Flex Drops,
-    // Diffusers, Insulated CHW & Condensate Piping, DCD Red Firefighting Sprinkler
-    // Network, Fire Alarm Conduits/Detectors, Cable Tray & Lighting Drop Rods!
+    // WORKSTATION EXPOSED OPEN CEILING (ROOF H = 3.20m, ALL GRAY DUCTS & GRAY 40×40cm GRILLS!)
+    // Displays 1:1 CAD Gray AC FCUs, Gray Solid Double-Line Ducts & Branches,
+    // Gray 40×40cm 4-Way & Return Grills, Real-Size Brass Sprinklers, Real-Size
+    // Smoke Detectors, 3-Hr Emergency Pods, GI Electrical Conduits & Cable Tray!
     // =========================================================================
     function createGrayConcreteTexture() {
       const s = 512;
@@ -5656,6 +6650,12 @@
 
     function buildOpenCeiling(ceilingH) {
       openCeilingGroup.clear();
+      ocAcGrillsSubGroup.clear();
+      ocSprinklerSubGroup.clear();
+      ocDetectorSubGroup.clear();
+      ocEmergSubGroup.clear();
+      openCeilingGroup.add(ocAcGrillsSubGroup, ocSprinklerSubGroup, ocDetectorSubGroup, ocEmergSubGroup);
+
       const roofH = Math.max(OPEN_ROOF_H, ceilingH + 0.50);
       const concreteTex = createGrayConcreteTexture();
 
@@ -5664,23 +6664,23 @@
       const ocBeamMat     = new THREE.MeshStandardMaterial({ color: 0x4f565f, emissive: 0x1a1e24, emissiveIntensity: 0.14, roughness: 0.90, metalness: 0.04 });
       const ocSoffitCap   = new THREE.MeshStandardMaterial({ color: 0x565e68, roughness: 0.88, metalness: 0.05 });
 
-      const ocGiDuctMat   = new THREE.MeshStandardMaterial({ color: 0xb2bcc5, roughness: 0.46, metalness: 0.66 });
-      const ocDuctFlange  = new THREE.MeshStandardMaterial({ color: 0x87929c, roughness: 0.42, metalness: 0.78 });
-      const ocFlexMat     = new THREE.MeshStandardMaterial({ color: 0xc2c9d0, roughness: 0.48, metalness: 0.55 });
-      const ocFcuBodyMat  = new THREE.MeshStandardMaterial({ color: 0x9aa4ae, roughness: 0.42, metalness: 0.65 });
-      const ocFcuTrimMat  = new THREE.MeshStandardMaterial({ color: 0x2a313a, roughness: 0.55, metalness: 0.45 });
+      // Architectural Matte/Satin GRAY Painted Ductwork, Flanges, FCUs & 40x40cm Diffuser Grills!
+      const ocGiDuctMat   = new THREE.MeshStandardMaterial({ color: 0x5b636e, roughness: 0.58, metalness: 0.22 });
+      const ocDuctFlange  = new THREE.MeshStandardMaterial({ color: 0x464e57, roughness: 0.54, metalness: 0.28 });
+      const ocFcuBodyMat  = new THREE.MeshStandardMaterial({ color: 0x525a64, roughness: 0.56, metalness: 0.24 });
+      const ocFcuTrimMat  = new THREE.MeshStandardMaterial({ color: 0x2a313a, roughness: 0.55, metalness: 0.40 });
+      const ocGrillGray   = new THREE.MeshStandardMaterial({ color: 0x68717c, roughness: 0.48, metalness: 0.20 });
       const ocBlueLabel   = new THREE.MeshStandardMaterial({ color: 0x0c6aa8, roughness: 0.40, metalness: 0.15 });
-      const ocRodMat      = new THREE.MeshStandardMaterial({ color: 0x727c86, roughness: 0.42, metalness: 0.78 });
+      const ocRodMat      = new THREE.MeshStandardMaterial({ color: 0x5e6772, roughness: 0.48, metalness: 0.65 });
       const ocRedPipeMat  = new THREE.MeshStandardMaterial({ color: 0xc42020, roughness: 0.34, metalness: 0.32 });
       const ocChwInsMat   = new THREE.MeshStandardMaterial({ color: 0x2d333b, roughness: 0.78, metalness: 0.08 });
       const ocChwsBandMat = new THREE.MeshStandardMaterial({ color: 0x1d78c8, roughness: 0.38, metalness: 0.18 });
       const ocChwrBandMat = new THREE.MeshStandardMaterial({ color: 0x45608a, roughness: 0.40, metalness: 0.18 });
-      const ocDrainMat    = new THREE.MeshStandardMaterial({ color: 0xd0d5dc, roughness: 0.62, metalness: 0.08 });
-      const ocBrassMat    = new THREE.MeshStandardMaterial({ color: 0xc29842, roughness: 0.32, metalness: 0.85 });
-      const ocWhiteMat    = new THREE.MeshStandardMaterial({ color: 0xf0f3f6, roughness: 0.38, metalness: 0.10 });
-      const ocDarkPlenum  = new THREE.MeshStandardMaterial({ color: 0x171b20, roughness: 0.90 });
-      const ocRedGlowMat  = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
-      const ocTrayMat     = new THREE.MeshStandardMaterial({ color: 0x484f58, roughness: 0.52, metalness: 0.68 });
+      const ocDrainMat    = new THREE.MeshStandardMaterial({ color: 0x6e7680, roughness: 0.62, metalness: 0.12 });
+      const ocBrassMat    = new THREE.MeshStandardMaterial({ color: 0xc29842, roughness: 0.30, metalness: 0.86 });
+      const ocWhiteMat    = new THREE.MeshStandardMaterial({ color: 0xe2e7ec, roughness: 0.42, metalness: 0.08 });
+      const ocDarkPlenum  = new THREE.MeshStandardMaterial({ color: 0x15191f, roughness: 0.92 });
+      const ocTrayMat     = new THREE.MeshStandardMaterial({ color: 0x484f58, roughness: 0.52, metalness: 0.62 });
       const ocCanBlack    = new THREE.MeshStandardMaterial({ color: 0x1d2228, roughness: 0.42, metalness: 0.58 });
 
       // 1) EXPOSED 3.20m GRAY CONCRETE ROOF SLAB
@@ -5843,11 +6843,11 @@
         }
       }
 
-      // 3) EXACT 1:1 CAD EXPOSED AC UNITS (2 × FCU-T3, 1,400 CFM)
+      // 3) EXACT 1:1 CAD GRAY EXPOSED AC UNITS (2 × FCU-T3, 1,400 CFM)
       addExposedFCU(-2.98, -9.20, 1.16, 0.72, 0);
       addExposedFCU(-1.90, -2.02, 0.96, 0.68, 0);
 
-      // 4) EXACT 1:1 CAD SOLID GALVANIZED SUPPLY AIR DUCTWORK & RIGID BRANCHES (NO FLEXIBLE DUCTS — OPEN CEILING CONCEPT!)
+      // 4) EXACT 1:1 CAD GRAY SOLID SUPPLY AIR DUCTWORK & RIGID BRANCHES -> GRAY 40×40cm DIFFUSER GRILLS!
       addGalvDuct(-2.30, -9.20, -1.00, -9.20, 0.52, 0.28, 2.98);
       addGalvDuct(-1.00, -9.20,  0.48, -9.20, 0.48, 0.24, 3.00);
       addGalvDuct( 0.48, -9.20,  1.95, -9.20, 0.36, 0.22, 3.01);
@@ -5857,53 +6857,42 @@
       addGalvDuct( 0.02, -2.02,  1.34, -2.02, 0.48, 0.24, 3.00);
       addGalvDuct( 1.34, -2.02,  4.14, -2.02, 0.36, 0.20, 3.02);
 
-      // Fresh Air Duct (150x100mm along West side per CAD AC-FAD)
+      // Gray Fresh Air Duct (150x100mm along West side per CAD AC-FAD)
       addGalvDuct(-3.50, -8.02, -3.50, -4.96, 0.16, 0.11, 3.06);
       addGalvDuct(-4.07, -6.72, -3.35, -6.72, 0.34, 0.16, 3.05, false);
 
-      // Solid Rectangular GI Branch Ducts + Square Vertical Plenum Drop Necks Directly into All 7 Open-Ceiling Supply Diffusers!
       function addOpenSupplyDiffuser(x, z, rotY, branchPts, branchY = 3.01) {
         const dy = 2.74;
-        // 1. Solid rectangular galvanized branch duct segments (320×150mm) from main trunk straight over diffuser center (x, z)
         for (let i = 0; i < branchPts.length - 1; i++) {
           const [bx1, bz1] = branchPts[i];
           const [bx2, bz2] = branchPts[i + 1];
-          addGalvDuct(bx1, bz1, bx2, bz2, 0.32, 0.15, branchY, true);
+          addGalvDuct(bx1, bz1, bx2, bz2, 0.30, 0.15, branchY, true);
         }
-        // End-cap collar box centered directly above diffuser at branchY
-        const capBox = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.38), ocGiDuctMat);
+        // Gray end-cap collar box + 32x32cm gray vertical drop neck into GRAY 40x40cm 4-way supply grill!
+        const capBox = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.16, 0.35), ocGiDuctMat);
         capBox.position.set(x, branchY, z);
         openCeilingGroup.add(capBox);
-        const capFlange = new THREE.Mesh(new THREE.BoxGeometry(0.41, 0.024, 0.41), ocDuctFlange);
+        const capFlange = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.022, 0.38), ocDuctFlange);
         capFlange.position.set(x, branchY - 0.075, z);
         openCeilingGroup.add(capFlange);
 
-        // 2. Solid rectangular vertical GI drop neck connecting bottom of rigid branch duct straight into diffuser plenum!
         const neckTop = branchY - 0.075;
-        const neckBot = dy + 0.01;
+        const neckBot = dy + 0.008;
         const neckH = Math.max(0.08, neckTop - neckBot);
-        const neck = new THREE.Mesh(new THREE.BoxGeometry(0.36, neckH, 0.36), ocGiDuctMat);
+        const neck = new THREE.Mesh(new THREE.BoxGeometry(0.32, neckH, 0.32), ocGiDuctMat);
         neck.position.set(x, neckBot + neckH / 2, z);
         neck.rotation.y = rotY;
         openCeilingGroup.add(neck);
 
-        // 3. 4-Way Square Supply Diffuser Face (SD1-300×300) mounted directly on the bottom of the solid GI drop neck
-        const g = new THREE.Group();
-        g.position.set(x, dy, z);
-        g.rotation.y = rotY;
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.018, 0.54), ocWhiteMat));
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.022, 0.42), ocDarkPlenum));
-        for (const frac of [0.64, 0.44, 0.22]) {
-          const ring = new THREE.Mesh(new THREE.BoxGeometry(0.54 * frac, 0.026, 0.54 * frac), ocWhiteMat);
-          ring.position.y = -0.005;
-          g.add(ring);
-        }
-        openCeilingGroup.add(g);
-        addHangerRod(x - 0.20, z - 0.20, branchY - 0.08, roofH, 0.0045, ocRodMat);
-        addHangerRod(x + 0.20, z + 0.20, branchY - 0.08, roofH, 0.0045, ocRodMat);
+        const grill = createDiffuser40x40Mesh(false, ocGrillGray, ocDarkPlenum);
+        grill.position.set(x, dy, z);
+        grill.rotation.y = rotY;
+        ocAcGrillsSubGroup.add(grill);
+
+        addHangerRod(x - 0.18, z - 0.18, branchY - 0.08, roofH, 0.0045, ocRodMat);
+        addHangerRod(x + 0.18, z + 0.18, branchY - 0.08, roofH, 0.0045, ocRodMat);
       }
 
-      // All 7 Open-Ceiling Supply Diffusers fed by 100% Solid Orthogonal Rectangular GI Branch Ducts!
       addOpenSupplyDiffuser(-2.588, -10.186, 0, [[-1.65, -9.20], [-1.65, -10.186], [-2.588, -10.186]], 2.98);
       addOpenSupplyDiffuser( 1.653, -10.302, 0, [[ 1.653, -9.20], [ 1.653, -10.302]], 3.01);
       addOpenSupplyDiffuser(-0.395,  -8.114, 0, [[-0.395, -9.20], [-0.395,  -8.114]], 3.01);
@@ -5912,30 +6901,21 @@
       addOpenSupplyDiffuser( 2.900,  -5.312, 0, [[ 2.900, -2.02], [ 2.900,  -5.312]], 3.02);
       addOpenSupplyDiffuser( 2.184,  -0.444, 0, [[ 2.184, -2.02], [ 2.184,  -0.444]], 3.01);
 
-      for (const [rx, rz, rrot] of [
-        [ 2.645,  -2.924, 1.465], [-0.133, -10.494, 1.465], [ 3.450, -10.086, 1.465],
-        [-2.781,  -8.400, 1.465], [ 1.388,  -7.908, 1.465], [-3.055,  -5.989, 1.465],
-        [-0.768,  -3.024, 1.465]
+      // 7 Open-Ceiling Gray 40×40cm Return Air Plenum Grills!
+      for (const [rx, rz] of [
+        [ 2.645,  -2.924], [-0.133, -10.494], [ 3.450, -10.086],
+        [-2.781,  -8.400], [ 1.388,  -7.908], [-3.055,  -5.989],
+        [-0.768,  -3.024]
       ]) {
         const ry = 2.76;
-        const rg = new THREE.Group();
-        rg.position.set(rx, ry, rz);
-        rg.rotation.y = rrot;
-        const pBox = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.14, 0.50), ocGiDuctMat);
-        pBox.position.y = 0.07;
-        rg.add(pBox);
-        rg.add(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.016, 0.56), ocWhiteMat));
-        const cav = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.020, 0.48), ocDarkPlenum);
-        cav.position.y = -0.003;
-        rg.add(cav);
-        for (let b = 0; b < 7; b++) {
-          const bl = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.022, 0.012), ocWhiteMat);
-          bl.position.set(0, -0.004, -0.20 + b * (0.40 / 6));
-          rg.add(bl);
-        }
-        openCeilingGroup.add(rg);
-        addHangerRod(rx - 0.22, rz - 0.22, ry + 0.12, roofH, 0.004, ocRodMat);
-        addHangerRod(rx + 0.22, rz + 0.22, ry + 0.12, roofH, 0.004, ocRodMat);
+        const pBox = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.13, 0.35), ocGiDuctMat);
+        pBox.position.set(rx, ry + 0.072, rz);
+        openCeilingGroup.add(pBox);
+        const rGrill = createDiffuser40x40Mesh(true, ocGrillGray, ocDarkPlenum);
+        rGrill.position.set(rx, ry, rz);
+        ocAcGrillsSubGroup.add(rGrill);
+        addHangerRod(rx - 0.17, rz - 0.17, ry + 0.13, roofH, 0.004, ocRodMat);
+        addHangerRod(rx + 0.17, rz + 0.17, ry + 0.13, roofH, 0.004, ocRodMat);
       }
 
       // 5) EXACT 1:1 CAD INSULATED CHILLED-WATER PIPING (CHWS / CHWR) + CONDENSATE DRAIN + BRASS VALVES
@@ -5959,7 +6939,7 @@
       addPipe3D(-3.12, 2.84, -8.90, -3.60, 2.78, -3.20, 0.017, ocDrainMat, true, ocRodMat);
       addPipe3D(-3.60, 2.78, -3.20, -3.60, 2.76, -2.86, 0.017, ocDrainMat);
 
-      // 6) EXACT 1:1 CAD DCD SIGNAL-RED FIREFIGHTING SPRINKLER PIPING (B.O.P. +2.912m)
+      // 6) EXACT 1:1 CAD DCD SIGNAL-RED FIREFIGHTING SPRINKLER PIPING + REAL-SIZE BRASS SPRINKLER HEADS!
       addPipe3D( 1.405, 2.928, -8.697,  1.405, 2.928,  1.943, 0.022, ocRedPipeMat, true, ocRedPipeMat);
       addPipe3D(-2.079, 2.928, -9.604, -2.079, 2.928, -2.857, 0.022, ocRedPipeMat, true, ocRedPipeMat);
       for (const [[bx1, bz1], [sx, sz]] of [
@@ -5971,20 +6951,15 @@
         [[ 1.405, -2.403], [ 1.975,  -2.403]],
         [[ 1.405,  1.570], [ 0.734,   1.570]]
       ]) {
-        addPipe3D(bx1, 2.928, bz1, sx, 2.928, sz, 0.017, ocRedPipeMat, false);
-        addPipe3D(sx, 2.928, sz, sx, 2.81, sz, 0.013, ocRedPipeMat, false);
-        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), ocRedPipeMat);
+        addPipe3D(bx1, 2.928, bz1, sx, 2.928, sz, 0.016, ocRedPipeMat, false);
+        addPipe3D(sx, 2.928, sz, sx, 2.815, sz, 0.011, ocRedPipeMat, false);
+        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.019, 10, 8), ocRedPipeMat);
         elbow.position.set(sx, 2.928, sz);
         openCeilingGroup.add(elbow);
-        const spBody = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.036, 12), ocBrassMat);
-        spBody.position.set(sx, 2.795, sz);
-        openCeilingGroup.add(spBody);
-        const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.018, 8), ocRedGlowMat);
-        bulb.position.set(sx, 2.775, sz);
-        openCeilingGroup.add(bulb);
-        const defl = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.005, 14), ocBrassMat);
-        defl.position.set(sx, 2.765, sz);
-        openCeilingGroup.add(defl);
+        // Real-size 1/2" pendent brass sprinkler head (Ø26mm deflector, tiny red 68°C glass bulb!)
+        const sp = createRealSizeSprinklerMesh(ocBrassMat, false);
+        sp.position.set(sx, 2.815, sz);
+        ocSprinklerSubGroup.add(sp);
       }
 
       // 7) EXPOSED PERFORATED ELECTRICAL CABLE TRAY + COMPLETE GALVANIZED ELECTRICAL CONDUIT PIPES (Ø25/Ø20mm GI)
@@ -6004,11 +6979,10 @@
           addHangerRod(tx + 0.11, hz, ty - 0.02, roofH, 0.0045, ocRodMat);
         }
 
-        // Satin-galvanized steel electrical conduit pipe & circular 4-way GI junction box materials
-        const ocElecPipeMat = new THREE.MeshStandardMaterial({ color: 0xd6dee6, roughness: 0.28, metalness: 0.82 });
-        const ocElecBoxMat  = new THREE.MeshStandardMaterial({ color: 0xc4cdd6, roughness: 0.34, metalness: 0.78 });
+        const ocElecPipeMat = new THREE.MeshStandardMaterial({ color: 0x7b848f, roughness: 0.42, metalness: 0.52 });
+        const ocElecBoxMat  = new THREE.MeshStandardMaterial({ color: 0x6b747f, roughness: 0.46, metalness: 0.48 });
         const ocIsolYellow  = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.40, metalness: 0.15 });
-        const eY = 3.082; // Cleanly below 3.09m concrete beams & above all 2.98..3.04m ducts/pipes!
+        const eY = 3.082;
 
         function addElecJB(jx, jz, jy = eY) {
           const jb = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.030, 14), ocElecBoxMat);
@@ -6029,7 +7003,6 @@
           }
         }
 
-        // A) 3-Pipe Main Ø25mm GI Electrical Trunk Bank along Central Spine (x = -1.04, -1.11, -1.18 from South Bulkhead z=+1.94 to z=-10.95)
         for (const mx of [-1.04, -1.11, -1.18]) {
           addElecConduit(mx, -10.95, mx, 1.94, 0.0145, true);
         }
@@ -6038,8 +7011,6 @@
           bar.position.set(-1.11, eY + 0.016, bz);
           openCeilingGroup.add(bar);
         }
-
-        // B) Ø20mm GI Lighting Branch Conduits feeding ALL 6 Linear LED Pendants (East islands + West rows)
         for (const lz of [-9.69, -6.69, -3.69, -0.69]) {
           addElecJB(-1.04, lz);
           addElecConduit(-1.04, lz, 3.13, lz, 0.0115);
@@ -6054,15 +7025,21 @@
           addElecJB(-2.22, wz);
           addPipe3D(-2.22, eY, wz, -2.22, roofH - 0.01, wz, 0.009, ocElecPipeMat, false);
         }
-
-        // C) Ø20mm GI Lighting Branch Conduits feeding ALL 10 Equal-Spaced Suspended Matte-Black COB Downlights
-        // - 4 Central Spine COBs (x = -0.82, exact 3.00m equal spacing: z = -10.20, -7.20, -4.20, -1.20)
         for (const cz of [-10.20, -7.20, -4.20, -1.20]) {
-          addElecConduit(-1.11, cz, -0.82, cz, 0.011, false);
+          addElecConduit(-1.11, cz, -0.45, cz, 0.011, false);
           addElecJB(-0.82, cz);
           addPipe3D(-0.82, eY, cz, -0.82, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
+          // 4 Conduit-Suspended 3-Hr Emergency LED Spitfire Pods (EM-07..EM-10) along Central Escape Spine!
+          const emDrop = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, eY - 2.75, 8), ocRedPipeMat);
+          emDrop.position.set(-0.45, (eY + 2.75) / 2, cz);
+          ocEmergSubGroup.add(emDrop);
+          const emCan = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.032, 18), ocGrillGray);
+          emCan.position.set(-0.45, 2.755, cz);
+          ocEmergSubGroup.add(emCan);
+          const emHead = createRealSizeEmergDownlightMesh(ocGrillGray);
+          emHead.position.set(-0.45, 2.74, cz);
+          ocEmergSubGroup.add(emHead);
         }
-        // - 3 West Pistachio Quote-Wall Washer COBs (x = -3.45, exact 2.00m equal spacing: z = -9.18, -7.18, -5.18)
         addElecJB(-1.11, -7.18);
         addElecConduit(-1.11, -7.18, -3.45, -7.18, 0.0115);
         addElecConduit(-3.45, -9.18, -3.45, -5.18, 0.0115);
@@ -6070,7 +7047,6 @@
           addElecJB(-3.45, cz);
           addPipe3D(-3.45, eY, cz, -3.45, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
-        // - 3 East Cabin-Promenade COBs (x = 3.68, exact 2.00m equal spacing north of Sports Room: z = -4.80, -2.80, -0.80)
         addElecJB(-1.11, -2.80);
         addElecConduit(-1.11, -2.80, 4.14, -2.80, 0.0115);
         addElecConduit( 3.68, -4.80, 3.68, -0.66, 0.0115);
@@ -6081,8 +7057,6 @@
           addPipe3D(3.68, eY, cz, 3.68, roofH - 0.01, cz, 0.009, ocElecPipeMat, false);
         }
 
-        // D) Ø20mm GI Power & Control Conduits to Both Exposed FCUs (with 20A Rotary Isolators), Speakers & Wall Drops!
-        // - FCU-T3 #1 (NW) power conduit + yellow/red 20A rotary isolator switch + TR-2 West wall conduit drop
         addElecJB(-1.18, -9.48);
         addElecConduit(-1.18, -9.48, -4.05, -9.48, 0.012);
         {
@@ -6093,10 +7067,9 @@
           dial1.position.set(-3.36, 3.01, -9.48);
           openCeilingGroup.add(dial1);
           addPipe3D(-3.36, eY, -9.48, -3.36, 3.06, -9.48, 0.010, ocElecPipeMat);
-          addPipe3D(-3.36, 2.98, -9.48, -3.12, 2.96, -9.32, 0.010, ocTrayMat); // Liquid-tight whip to FCU-T3 #1
-          addPipe3D(-4.05, eY, -9.48, -4.05, ceilingH, -9.48, 0.011, ocElecPipeMat); // Wall drop to TR-2
+          addPipe3D(-3.36, 2.98, -9.48, -3.12, 2.96, -9.32, 0.010, ocTrayMat);
+          addPipe3D(-4.05, eY, -9.48, -4.05, ceilingH, -9.48, 0.011, ocElecPipeMat);
         }
-        // - FCU-T3 #2 (South) power conduit + 20A rotary isolator + TR-3 / Server / Booth wall switch drops
         addElecJB(-1.18, -2.82);
         addElecConduit(-1.18, -2.82, -4.05, -2.82, 0.012);
         {
@@ -6106,47 +7079,39 @@
           const dial2 = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.095), ocRedPipeMat);
           dial2.position.set(-2.44, 3.01, -2.82);
           openCeilingGroup.add(dial2);
-          addPipe3D(-2.44, 2.98, -2.82, -2.18, 2.96, -2.35, 0.010, ocTrayMat); // Whip to FCU-T3 #2
-          addPipe3D(-4.05, eY, -2.82, -4.05, ceilingH, -2.82, 0.011, ocElecPipeMat); // Wall drop to TR-3
-          addPipe3D(-2.72, eY, -2.82, -2.72, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Server switch
-          addPipe3D(-2.31, eY, -2.82, -2.31, ceilingH, -2.82, 0.010, ocElecPipeMat); // Drop to Booth West wall switch & socket
+          addPipe3D(-2.44, 2.98, -2.82, -2.18, 2.96, -2.35, 0.010, ocTrayMat);
+          addPipe3D(-4.05, eY, -2.82, -4.05, ceilingH, -2.82, 0.011, ocElecPipeMat);
+          addPipe3D(-2.72, eY, -2.82, -2.72, ceilingH, -2.82, 0.010, ocElecPipeMat);
+          addPipe3D(-2.31, eY, -2.82, -2.31, ceilingH, -2.82, 0.010, ocElecPipeMat);
         }
-        // - ELV Audio GI Conduits feeding the 3 Suspended Speakers (x = 0.45)
         for (const sz of [-8.35, -4.25, -0.15]) {
           addElecConduit(-0.82, sz, 0.45, sz, 0.010, false);
           addElecJB(0.45, sz);
         }
       }
 
-      // 8) EXPOSED FIRE ALARM 20mm GI CONDUITS, JUNCTION BOXES & 4 OPTICAL SMOKE DETECTORS
+      // 8) EXPOSED FIRE ALARM 20mm GI CONDUITS, JUNCTION BOXES & 4 REAL-SIZE (Ø100mm) OPTICAL SMOKE DETECTORS!
       const faY = 3.12;
       addPipe3D( 0.45, faY, -11.50,  0.45, faY,  1.94, 0.011, ocRedPipeMat, false);
       addPipe3D( 0.45, faY,  -7.20, -4.07, faY, -7.20, 0.011, ocRedPipeMat, false);
       for (const [dx, dz] of [[0.45, -9.20], [0.45, -5.10], [0.45, -1.10], [-2.45, -7.20]]) {
-        const jb = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.042, 8), ocGiDuctMat);
-        jb.position.set(dx, roofH - 0.022, dz);
+        const jb = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.034, 12), ocGiDuctMat);
+        jb.position.set(dx, roofH - 0.018, dz);
         openCeilingGroup.add(jb);
-        addPipe3D(dx, roofH - 0.04, dz, dx, 2.88, dz, 0.010, ocRedPipeMat, false);
-        const sg = new THREE.Group();
-        sg.position.set(dx, 2.87, dz);
-        sg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.058, 0.020, 20), ocWhiteMat));
-        const vent = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.015, 18), ocDarkPlenum);
-        vent.position.y = -0.014; sg.add(vent);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.016, 18), ocWhiteMat);
-        cap.position.y = -0.026; sg.add(cap);
-        const led = new THREE.Mesh(new THREE.SphereGeometry(0.007, 8, 8), ocRedGlowMat);
-        led.position.set(0.028, -0.028, 0); sg.add(led);
-        openCeilingGroup.add(sg);
+        addPipe3D(dx, roofH - 0.034, dz, dx, 2.88, dz, 0.009, ocRedPipeMat, false);
+        const det = createRealSizeSmokeDetectorMesh(ocWhiteMat);
+        det.position.set(dx, 2.88, dz);
+        ocDetectorSubGroup.add(det);
       }
 
       // 9) 3 SUSPENDED MATTE-BLACK ARCHITECTURAL CEILING SPEAKERS
       for (const [sx, sz] of [[0.45, -8.35], [0.45, -4.25], [0.45, -0.15]]) {
         addHangerRod(sx, sz, 2.74, roofH, 0.004, ocCanBlack);
-        const can = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.12, 20), ocCanBlack);
+        const can = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.11, 20), ocCanBlack);
         can.position.set(sx, 2.74, sz);
         openCeilingGroup.add(can);
-        const grille = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.010, 20), ocFcuBodyMat);
-        grille.position.set(sx, 2.678, sz);
+        const grille = new THREE.Mesh(new THREE.CylinderGeometry(0.080, 0.080, 0.010, 20), ocFcuBodyMat);
+        grille.position.set(sx, 2.683, sz);
         openCeilingGroup.add(grille);
       }
 
@@ -6170,11 +7135,11 @@
         }
       }
 
-      // 11) 10 EQUAL-SPACED SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS (hung from 3.20m down to 2.68m; 0 in front of Sports Room!)
+      // 11) 10 EQUAL-SPACED SUSPENDED MATTE-BLACK ARCHITECTURAL COB DOWNLIGHT CANS
       for (const [wx, wz] of [
-        [-0.82, -10.20], [-0.82, -7.20], [-0.82, -4.20], [-0.82, -1.20], // Central Spine: 4 @ exact 3.00m spacing
-        [-3.45,  -9.18], [-3.45, -7.18], [-3.45, -5.18],                 // West Quote Wall: 3 @ exact 2.00m spacing
-        [ 3.68,  -4.80], [ 3.68, -2.80], [ 3.68, -0.80]                  // East Manager Promenade: 3 @ exact 2.00m spacing (clear of Sports Room!)
+        [-0.82, -10.20], [-0.82, -7.20], [-0.82, -4.20], [-0.82, -1.20],
+        [-3.45,  -9.18], [-3.45, -7.18], [-3.45, -5.18],
+        [ 3.68,  -4.80], [ 3.68, -2.80], [ 3.68, -0.80]
       ]) {
         const canY = ceilingH - 0.02;
         const canGrp = new THREE.Group();
@@ -6899,6 +7864,46 @@
       if (ceilingMesh) ceilingMesh.position.y = h;
     }
 
+    const mepState = {
+      ac: false,
+      thermo: false,
+      sprinkler: false,
+      detector: false,
+      exting: false,
+      emerg: false
+    };
+    let wtSavedMepState = { ...mepState };
+    let wtUserTouchedMep = { ac: false, thermo: false, sprinkler: false, detector: false, exting: false, emerg: false };
+
+    function syncMepVisibility(isWalk = false) {
+      mepGroup.visible = true;
+      mepAcEncGroup.visible         = mepState.ac;
+      mepAcOpenGroup.visible        = mepState.ac && !isWalk;
+      ocAcGrillsSubGroup.visible    = mepState.ac;
+
+      mepThermoGroup.visible        = mepState.thermo;
+
+      mepSprinklerEncGroup.visible  = mepState.sprinkler;
+      mepSprinklerOpenGroup.visible = mepState.sprinkler && !isWalk;
+      ocSprinklerSubGroup.visible   = mepState.sprinkler;
+
+      mepDetectorEncGroup.visible   = mepState.detector;
+      mepDetectorOpenGroup.visible  = mepState.detector && !isWalk;
+      ocDetectorSubGroup.visible    = mepState.detector;
+
+      mepExtingGroup.visible        = mepState.exting;
+
+      mepEmergEncGroup.visible      = mepState.emerg;
+      mepEmergOpenGroup.visible     = mepState.emerg && !isWalk;
+      ocEmergSubGroup.visible       = mepState.emerg;
+
+      const allBtn = document.getElementById('btn-all-mep');
+      if (allBtn) {
+        const anyOn = Object.values(mepState).some(Boolean);
+        allBtn.textContent = anyOn ? 'Disable All MEP Systems' : 'Enable All MEP Systems';
+      }
+    }
+
     let currentHeight = 2.7;
     let currentDoorAngle = 35;
     buildScene(currentHeight, currentDoorAngle);
@@ -6907,10 +7912,10 @@
     buildDimensions(currentHeight);
     dimensionGroup.visible = false; // Keep all CAD dimensions OFF by default (toggle ON via top "Dims" icon!)
     buildMEP(currentHeight);
-    mepGroup.visible = false; // Keep Firefighting, Fire Alarm & HVAC OFF by default (toggle ON via top "Fire/AC" icon!)
     buildLighting(currentHeight);
     buildOpenCeiling(currentHeight);
     openCeilingGroup.visible = false; // Strictly shown inside Walkthrough ONLY!
+    syncMepVisibility(false);
     syncCeilingHeight(currentHeight);
     setAllLights3000k(true);
     applyLightColorTemp(currentKelvin);
@@ -7024,7 +8029,33 @@
     bindIconToggle('ico-curtain',   (on) => { curtainGroup.visible = on; });
     bindIconToggle('ico-doors',     (on) => { doorGroup.visible = on; });
     bindIconToggle('ico-power',     (on) => { electricalGroup.visible = on; });
-    bindIconToggle('ico-mep',       (on) => { mepGroup.visible = on; });
+    const mepBtnMap = {
+      ac:        bindIconToggle('ico-ac',        (on) => { mepState.ac = on;        if (wtActive) wtUserTouchedMep.ac = true;        syncMepVisibility(wtActive); }),
+      thermo:    bindIconToggle('ico-thermo',    (on) => { mepState.thermo = on;    if (wtActive) wtUserTouchedMep.thermo = true;    syncMepVisibility(wtActive); }),
+      sprinkler: bindIconToggle('ico-sprinkler', (on) => { mepState.sprinkler = on; if (wtActive) wtUserTouchedMep.sprinkler = true; syncMepVisibility(wtActive); }),
+      detector:  bindIconToggle('ico-detector',  (on) => { mepState.detector = on;  if (wtActive) wtUserTouchedMep.detector = true;  syncMepVisibility(wtActive); }),
+      exting:    bindIconToggle('ico-exting',    (on) => { mepState.exting = on;    if (wtActive) wtUserTouchedMep.exting = true;    syncMepVisibility(wtActive); }),
+      emerg:     bindIconToggle('ico-emerg',     (on) => { mepState.emerg = on;     if (wtActive) wtUserTouchedMep.emerg = true;     syncMepVisibility(wtActive); })
+    };
+    function setMepToggleState(key, on) {
+      mepState[key] = on;
+      const btn = mepBtnMap[key];
+      if (btn) {
+        btn.dataset.on = on ? '1' : '0';
+        btn.classList.toggle('is-on', on);
+      }
+    }
+    const btnAllMep = document.getElementById('btn-all-mep');
+    if (btnAllMep) {
+      btnAllMep.addEventListener('click', () => {
+        const next = !Object.values(mepState).some(Boolean);
+        for (const k of Object.keys(mepState)) {
+          setMepToggleState(k, next);
+          if (wtActive) wtUserTouchedMep[k] = true;
+        }
+        syncMepVisibility(wtActive);
+      });
+    }
     bindIconToggle('ico-screens',   (on) => { setAllWorkstationsPower(on); });
     const icoDimsBtn = bindIconToggle('ico-dims', (on) => { dimensionGroup.visible = on; });
     bindIconToggle('ico-details',   (on) => { detailGroup.visible = on; });
@@ -7047,6 +8078,7 @@
       buildMEP(currentHeight);
       buildLighting(currentHeight);
       buildOpenCeiling(currentHeight);
+      syncMepVisibility(wtActive);
       syncCeilingHeight(currentHeight);
       syncRoomSwitchesAndZonesUI();
       applyLightColorTemp(currentKelvin);
@@ -7360,6 +8392,10 @@
       wtSavedTarget.copy(controls.target);
       wtSavedDims = icoDimsBtn.dataset.on === '1';
       wtSavedDoorDeg = currentDoorAngle;
+      wtSavedMepState = { ...mepState };
+      wtUserTouchedMep = { ac: false, thermo: false, sprinkler: false, detector: false, exting: false, emerg: false };
+      for (const k of Object.keys(mepState)) setMepToggleState(k, true);
+      syncMepVisibility(true);
 
       // Hide floating overhead room badges during eye-level immersion & smoothly open doors to 82° for clean passage
       dimensionGroup.visible = false;
@@ -7411,6 +8447,10 @@
       camera.updateProjectionMatrix();
       dimensionGroup.visible = wtSavedDims;
       updateDoorAngles(wtSavedDoorDeg);
+      for (const k of Object.keys(mepState)) {
+        if (!wtUserTouchedMep[k]) setMepToggleState(k, wtSavedMepState[k]);
+      }
+      syncMepVisibility(false);
 
       if (restoreCamera) {
         camera.position.copy(wtSavedCamPos);
@@ -7736,11 +8776,10 @@
         controls.update();
       }
 
-      // Show ceiling-mounted HVAC diffusers, fire sprinklers, smoke detectors & Reception Cove Lighting whenever viewing below ceiling!
+      // Show Reception Cove Lighting whenever viewing below ceiling!
       const showUnderCeiling = wtActive || (camera.position.y < currentHeight + 0.15);
-      mepCeilingGroup.visible = showUnderCeiling;
       receptionCoveGroup.visible = showUnderCeiling;
-      // Exposed 3.20m gray workstation open ceiling (FCUs, ducts, CHW/condensate piping, firefighting, fire alarm, cable tray & lighting drops) — strictly Walkthrough ONLY!
+      // Exposed 3.20m gray workstation open ceiling (gray FCUs, gray ducts, gray 40x40cm grills, piping, firefighting, fire alarm, cable tray & lighting drops) — strictly Walkthrough ONLY!
       openCeilingGroup.visible = wtActive;
 
       renderer.render(scene, camera);
